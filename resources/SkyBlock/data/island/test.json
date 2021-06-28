@@ -1,0 +1,20 @@
+{
+  "identifier": "is-605e5bb24ab78",
+  "locked": true,
+  "type": "Basic",
+  "blocks": 0,
+  "name": "NekxIsland",
+  "desc": "Bienvenue sur mon \u00eele",
+  "members": [
+    "nekxmc"
+  ],
+  "members-limit": 2,
+  "warps-limit": 2,
+  "hoppers-limit": 2,
+  "spawners-limit": 2,
+  "chests-limit": 2,
+  "minions-limit": 2,
+
+  "ch-id": "ch-01",
+  "ch-data": 40
+}

@@ -22,8 +22,9 @@ class Translate
 
     public function __construct(EloniaCore $core)
     {
-        $this->initData();
         $this->core = $core;
+        $core->getLogger()->info("§e|§r......EloniaTranslate.....§e|");
+        $this->initData();
         Server::getInstance()->getPluginManager()->registerEvents(new LangListener($this), $this->core);
         Server::getInstance()->getCommandMap()->register("Elonia", new LangCommand($this->core));
     }
@@ -36,6 +37,7 @@ class Translate
 
     private function initData(): void
     {
+        @mkdir($this->core->getDataFolder()."Translate");
         @mkdir($this->core->getDataFolder()."Translate/data");
     }
 
@@ -66,7 +68,7 @@ class Translate
         $form->setTitle("Elonia - Language");
         $form->setContent("Welcome to Elonia, please choose your language !");
         $form->addButton("§gEnglish - UK\n§8English language");
-        $form->addButton("§gFrançais - UK\n§8Langue française");
+        $form->addButton("§gFrançais - FR\n§8Langue française");
         $form->sendToPlayer($player);
     }
 

@@ -1,0 +1,9 @@
+name: EloniaCore
+version: 1.0.0
+author: M.A.T GAMING
+api: 3.0.0
+main: EloniaCore\EloniaCore
+
+permissions:
+  money.admin:
+    default: op

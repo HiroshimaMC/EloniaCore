@@ -1,0 +1,112 @@
+<?php
+
+
+namespace EloniaCore\EloniaChallenge;
+
+
+use EloniaCore\EloniaChallenge\listeners\ChallengeEvents;
+use EloniaCore\EloniaChallenge\utils\IslandAPI;
+use EloniaCore\EloniaChallenge\utils\MineAPI;
+use EloniaCore\EloniaChallenge\utils\NetherAPI;
+use EloniaCore\EloniaCore;
+use libs\xenialdan\apibossbar\DiverseBossBar;
+use pocketmine\Player;
+
+class Challenge
+{
+    private static IslandAPI $islandAPI;
+    private static NetherAPI $netherAPI;
+    private static MineAPI $mineAPI;
+    public static DiverseBossBar $islandBar;
+    public static DiverseBossBar $netherBar;
+    public static DiverseBossBar $mineBar;
+    private EloniaCore $core;
+
+    public function __construct(EloniaCore $core)
+    {
+        $this->core = $core;
+        $this->initData();
+        $core->getServer()->getPluginManager()->registerEvents(new ChallengeEvents(), $this->core);
+        self::$islandAPI = new IslandAPI();
+        self::$netherAPI = new NetherAPI();
+        self::$mineAPI = new MineAPI();
+        self::$islandBar = (new DiverseBossBar());
+        self::$netherBar = (new DiverseBossBar());
+        self::$mineBar = (new DiverseBossBar());
+    }
+
+    /**
+     * @return IslandAPI
+     */
+    public static function getIslandAPI(): IslandAPI
+    {
+        return self::$islandAPI;
+    }
+
+    public static function updateBossBar(Player $player): void
+    {
+        $elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
+        if ($elonien->getIsland() !== null){
+            $island = $elonien->getIsland();
+            if ($player->getLevel()->getName() === "Mine"){
+                self::$islandBar->removePlayer($player);
+                self::$netherBar->removePlayer($player);
+                if ($island->getMineChallenge() != 0) $chId = explode("-", $island->getMineChallenge())[1]; else return;
+                $ch = $island->getMineChallenge();
+                if ($elonien->getIsland()->getMineChallengeProgression() === 0) $pourcent = 1; else $pourcent = ($elonien->getIsland()->getMineChallengeProgression()/self::getMineAPI()->getCountChallenge($ch))*100;
+                $event = self::getMineAPI()->TranslateEvent($player, $ch);
+                $number =  self::getMineAPI()->getCountChallenge($ch);
+                $block = self::getMineAPI()->getBlockChallenge($ch);
+                $count = $elonien->getIsland()->getMineChallengeProgression();
+                $subtitle = "§g$event §f{$number}x §g$block";
+                self::$mineBar->setTitleFor([$player],"§gElonia §f- §gChallenge n°$chId §f- §g{$count}§f/§g$number")->setPercentageFor([$player], $pourcent/100)->setSubTitleFor([$player], $subtitle)->addPlayer($player);
+                return;
+            }
+            if ($player->getLevel()->getName() === $island->getNetherLevel()->getName()){
+                self::$islandBar->removePlayer($player);
+                self::$mineBar->removePlayer($player);
+                if ($island->getNetherChallenge() != 0) $chId = $island->getNetherChallenge(); else return;
+                $ch = $island->getNetherChallenge();
+                if ($elonien->getIsland()->getNetherChallengeProgression() === 0) $pourcent = 1; else $pourcent = ($elonien->getIsland()->getNetherChallengeProgression()/self::getNetherAPI()->getCountChallenge($ch))*100;
+                $event = self::getNetherAPI()->TranslateEvent($player, $ch);
+                $number =  self::getNetherAPI()->getCountChallenge($ch);
+                $block = self::getNetherAPI()->getBlockChallenge($ch);
+                $count = $elonien->getIsland()->getNetherChallengeProgression();
+                $subtitle = "§g$event §f{$number}x §g$block";
+                self::$netherBar->setTitleFor([$player],"§gElonia §f- §gChallenge n°$chId §f- §g{$count}§f/§g$number")->setPercentageFor([$player], $pourcent/100)->setSubTitleFor([$player], $subtitle)->addPlayer($player);
+                return;
+            }
+            self::$mineBar->removePlayer($player);
+            self::$netherBar->removePlayer($player);
+            $chId = $island->getIslandChallenge();
+            if ($island->getRank() !== "...") $ch = strtolower($island->getRank())."-".$chId; else $ch = "no-".$chId;
+            if ($elonien->getIsland()->getIslandChallengeProgression() === 0) $pourcent = 1; else $pourcent = ($elonien->getIsland()->getIslandChallengeProgression()/self::getIslandAPI()->getCountChallenge($ch))*100;
+            $event = self::getIslandAPI()->TranslateEvent($player, $ch);
+            $number =  self::getIslandAPI()->getCountChallenge($ch);
+            $block = self::getIslandAPI()->getBlockChallenge($ch);
+            $count = $elonien->getIsland()->getIslandChallengeProgression();
+            $subtitle = "§g$event §f{$number}x §g$block";
+            self::$islandBar->setTitleFor([$player],"§gElonia §f- §gChallenge n°$chId §f- §g{$count}§f/§g$number")->setPercentageFor([$player], $pourcent/100)->setSubTitleFor([$player], $subtitle)->addPlayer($player);
+        }
+        return; // meskine il a pas d'island
+    }
+
+    public static function getMineAPI(): MineAPI
+    {
+        return self::$mineAPI;
+    }
+
+    public static function getNetherAPI(): NetherAPI
+    {
+        return self::$netherAPI;
+    }
+
+    private function initData()
+    {
+        @mkdir($this->core->getDataFolder()."Challenge");
+        @mkdir($this->core->getDataFolder()."Challenge/Island");
+        @mkdir($this->core->getDataFolder()."Challenge/Nether");
+        @mkdir($this->core->getDataFolder()."Challenge/Mine");
+    }
+
+}

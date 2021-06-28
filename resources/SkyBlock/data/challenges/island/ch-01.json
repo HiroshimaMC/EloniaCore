@@ -1,0 +1,8 @@
+{
+  "event": "craft",
+  "block": "2:0",
+  "count": 10,
+  "reward-money": 1500,
+  "reward-item": "1:0:9",
+  "rank-reward": null
+}

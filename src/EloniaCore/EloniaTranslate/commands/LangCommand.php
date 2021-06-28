@@ -12,11 +12,14 @@ use pocketmine\Player;
 
 class LangCommand extends PluginCommand
 {
-    private Translate $translate;
+    /**
+     * @var EloniaCore
+     */
+    private EloniaCore $core;
 
     public function __construct(EloniaCore $core)
     {
-        $this->translate = $core->getTranslate();
+        $this->core = $core;
         parent::__construct("lang", $core);
         $this->setDescription("Change the default language.");
     }
@@ -24,7 +27,7 @@ class LangCommand extends PluginCommand
     public function execute(CommandSender $sender, string $commandLabel, array $args)
     {
         if ($sender instanceof Player){
-            $this->translate->LanguageForm($sender);
+            $this->core->getTranslate()->LanguageForm($sender);
         }else{
             $sender->sendMessage("Pas dans la console!");
         }

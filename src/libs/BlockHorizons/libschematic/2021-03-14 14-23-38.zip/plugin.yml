@@ -1,0 +1,11 @@
+name: EloniaCore
+version: 0.1
+author: M.A.T GAMING
+api: 3.0.0
+main: EloniaCore\Main
+
+permissions:
+  quest.create:
+    default: op
+  give.item:
+    default: op

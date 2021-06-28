@@ -1,0 +1,7 @@
+---
+1:
+  block: "123:14"
+  maxchance: 100
+  chance: 5
+  drop: "12:4"
+...

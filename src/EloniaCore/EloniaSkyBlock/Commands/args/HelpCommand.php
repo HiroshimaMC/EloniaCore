@@ -5,8 +5,9 @@ namespace EloniaCore\EloniaSkyBlock\Commands\args;
 
 
 use EloniaCore\EloniaSkyBlock\Commands\CommandMap;
-use EloniaCore\EloniaSkyBlock\Commands\Elonien;
 use EloniaCore\EloniaSkyBlock\Commands\SkyblockCommand;
+use EloniaCore\EloniaSkyBlock\Entities\elonien\Elonien;
+use EloniaCore\EloniaSkyBlock\Forms\MainUI;
 use EloniaCore\EloniaSkyBlock\Skyblock;
 
 class HelpCommand extends SkyblockCommand
@@ -32,7 +33,7 @@ class HelpCommand extends SkyblockCommand
 
     public function onCommand(Elonien $elonien, array $args): void
     {
-        Skyblock::getSkyblock()->getFormManager()->sendForm("HELP-UI");
+        MainUI::HelpUI($elonien->getPlayer());
     }
 
 }

@@ -7,7 +7,15 @@ namespace EloniaCore\EloniaSkyBlock;
 use EloniaCore\EloniaCore;
 use EloniaCore\EloniaSkyBlock\Commands\CommandMap;
 use EloniaCore\EloniaSkyBlock\Entities\elonien\ElonienManager;
+use EloniaCore\EloniaSkyBlock\Entities\island\IslandManager;
+use EloniaCore\EloniaSkyBlock\Generator\GeneratorManager;
+use EloniaCore\EloniaSkyBlock\Generator\NetherGenerator;
+use EloniaCore\EloniaSkyBlock\Providers\JsonProvider;
+use EloniaCore\EloniaSkyBlock\Utils\ChallengeManager;
 use EloniaCore\EloniaSkyBlock\Utils\MessageManager;
+use pocketmine\item\Item;
+use pocketmine\level\generator\hell\Nether;
+use pocketmine\Server;
 
 class Skyblock
 {
@@ -40,13 +48,14 @@ class Skyblock
      */
     private MessageManager $MessageManager;
     /**
-     * @var FormManager
+     * @var GeneratorManager
      */
-    private FormManager $FormManager;
+    private GeneratorManager $generator;
 
     public function __construct(EloniaCore $core)
     {
         $this->core = $core;
+        $core->getLogger()->info("§e|§r......EloniaSkyblock......§e|");
         $this->init();
     }
 
@@ -58,17 +67,29 @@ class Skyblock
         $this->ElonienManager = new ElonienManager($this);
         $this->commandManager = new CommandMap($this);
         $this->MessageManager = new MessageManager($this);
-        $this->FormManager = new FormManager($this);
         $this->provider = new JsonProvider($this);
+        $this->generator = new GeneratorManager($this);
         $this->commandManager->registerCommands();
+        \pocketmine\level\generator\GeneratorManager::addGenerator(NetherGenerator::class, "nethergenerator", true);
+        if (is_null($this->getCore()->getServer()->getLevelByName("NetherIsland"))){
+            Server::getInstance()->generateLevel("NetherIsland", 0, NetherGenerator::class);
+        }
     }
 
     private function initData(): void
     {
-        @mkdir($this->getCore()->getDataFolder()."Skyblock/data/elonien");
-        @mkdir($this->getCore()->getDataFolder()."Skyblock/data/island");
-        $this->core->saveResource("Skyblock/parametre.yml");
-        $this->core->saveResource("Skyblock/messages.yml");
+
+        @mkdir($this->getCore()->getDataFolder()."SkyBlock");
+        @mkdir($this->getCore()->getDataFolder()."SkyBlock/data");
+        @mkdir($this->getCore()->getDataFolder()."SkyBlock/data/island");
+        @mkdir($this->getCore()->getDataFolder()."SkyBlock/data/elonien");
+        @mkdir($this->getCore()->getDataFolder()."SkyBlock/data/challenges");
+        @mkdir($this->getCore()->getDataFolder()."SkyBlock/data/challenges/island");
+        @mkdir($this->getCore()->getDataFolder()."SkyBlock/data/challenges/nether");
+        @mkdir($this->getCore()->getDataFolder()."SkyBlock/data/challenges/mine");
+        $this->core->saveResource("SkyBlock/parametre.yml");
+        $this->core->saveResource("SkyBlock/messages.json");
+        $this->core->saveResource("SkyBlock/messages-en.json");
     }
 
     /**
@@ -121,11 +142,11 @@ class Skyblock
     }
 
     /**
-     * @return FormManager
+     * @return GeneratorManager
      */
-    public function getFormManager(): FormManager
+    public function getGenerator(): GeneratorManager
     {
-        return $this->FormManager;
+        return $this->generator;
     }
 
     /**
@@ -134,6 +155,11 @@ class Skyblock
     public function getCore(): EloniaCore
     {
         return $this->core;
+    }
+
+    public function getChatFormat(): string
+    {
+        return "§cIslandChat >> §8{rank} {name}: §c{msg}";
     }
 
 

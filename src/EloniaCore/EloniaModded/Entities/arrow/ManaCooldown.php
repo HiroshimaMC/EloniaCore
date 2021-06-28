@@ -1,0 +1,4 @@
+{
+    "name": "Kamoise",
+    "group": "Elonien"
+}
