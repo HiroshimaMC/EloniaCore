@@ -7,3 +7,38 @@ main: EloniaCore\EloniaCore
 permissions:
   money.admin:
     default: op
+
+party:
+  -
+    name: DropParty
+    description: Area WorldGuard where items appear randomly by timer.
+    version: 1.0.0
+    depend: WorldGuard
+    commands:
+      dropparty:
+        usage: /dropparty
+        description: See the DropParty timer
+      droppartyarea:
+        usage: /droppartyarea [add | remove | list]
+        description: manager drop party area (WorldGuard)
+        permission: droppartyarea.use
+  -
+    name: VoteParty
+    description: All x votes, give all rewards and broadcast message to say how many votes are missing.
+    version: 1.0.0
+  -
+    name: FarmParty
+    description: /
+    version: 1.0.0
+    commands:
+      farmparty:
+        usage: /farmparty
+        description: See the farmparty timer
+  -
+    name: BlockIdViewer
+    description: Get block id:meta
+    version: 1.0.0
+    commands:
+      dessous:
+        usage: /dessous
+        description: Voir id:meta du bloc en dessous

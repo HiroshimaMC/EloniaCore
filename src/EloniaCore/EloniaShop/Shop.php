@@ -6,6 +6,7 @@ namespace EloniaCore\EloniaShop;
 
 use EloniaCore\EloniaCore;
 use EloniaCore\EloniaEconomy\Economy;
+use EloniaCore\EloniaShop\Commands\BoutiqueCommand;
 use EloniaCore\EloniaShop\Commands\ShopCommand;
 use EloniaCore\EloniaSkyBlock\Utils\ShopManager;
 use pocketmine\item\Item;
@@ -35,7 +36,8 @@ class Shop
         $this->core = $core;
         $this->initData();
         Server::getInstance()->getCommandMap()->registerAll("Elonia", [
-            new ShopCommand($core)
+            new ShopCommand($core),
+			new BoutiqueCommand($core)
         ]);
         $this->category = ["Block", "Decoration", "Teinture", "Nourriture", "Speciaux", "Minerais", "Farm", "Spawner", "Loot"];
     }

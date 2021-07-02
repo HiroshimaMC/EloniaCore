@@ -56,7 +56,7 @@ class ClearLag extends Task
                 }
             }
             Server::getInstance()->broadcastMessage(str_replace("{clear}", $clear, $this->message[0]));
-            return;
+			$this->second = 300;
         }elseif (in_array($this->second, $this->time)){
             Server::getInstance()->broadcastMessage(str_replace("{time}", $this->second, $this->message[1]));
         }

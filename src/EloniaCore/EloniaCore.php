@@ -24,8 +24,10 @@ use EloniaCore\EloniaSkyBlock\Utils\ChallengeManager;
 use EloniaCore\EloniaStaff\Staff;
 use EloniaCore\EloniaTranslate\Translate;
 use EloniaCore\EloniaVanilla\Vanilla;
+use EloniaCore\Party\Loader;
 use pocketmine\plugin\PluginBase;
 use pocketmine\Server;
+use pocketmine\utils\Config;
 use slapper\entities\SlapperHuman;
 
 class EloniaCore extends PluginBase
@@ -96,9 +98,10 @@ class EloniaCore extends PluginBase
     private Shop $shop;
     private Box $box;
     private Events $events;
+	private Loader $party;
 
 
-    public function onEnable(): void
+	public function onEnable(): void
     {
         $this->initWorld();
         self::$instance = $this;
@@ -288,6 +291,7 @@ class EloniaCore extends PluginBase
         $this->shop = new Shop($this);
         $this->box = new Box($this);
         $this->events = new Events($this);
+        $this->party = new Loader();
         $this->getLogger()->info("§e+------EloniaSkyblock------+");
     }
 
@@ -315,4 +319,8 @@ class EloniaCore extends PluginBase
         Server::getInstance()->loadLevel("Arene");
         Server::getInstance()->loadLevel("Mine");
     }
+
+    public function getPluginConfig(){
+    	return new Config($this->getFile() . 'plugin.yml', Config::YAML);
+	}
 }
