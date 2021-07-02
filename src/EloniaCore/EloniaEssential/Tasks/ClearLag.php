@@ -1,0 +1,54 @@
+<?php
+
+
+namespace EloniaCore\EloniaEssential\Tasks;
+
+
+use EloniaCore\EloniaEssential\Essential;
+use EloniaCore\EloniaModded\Entities\CauldronEntity;
+use pocketmine\entity\Human;
+use pocketmine\entity\Monster;
+use pocketmine\entity\object\ItemEntity;
+use pocketmine\scheduler\Task;
+use pocketmine\Server;
+
+class ClearLag extends Task
+{
+    private array $message;
+    /**
+     * @var int[]
+     */
+    private array $time;
+    /**
+     * @var float|int
+     */
+    private $second;
+
+    public function __construct(array $message)
+    {
+        $this->message = $message;
+        $this->time = [60, 10, 3, 2, 1]; // peut être une config plus tard ?
+        $this->second = 300; // 5min
+    }
+
+    public function onRun(int $currentTick)
+    {
+        $this->second--;
+        if ($this->second === 0){
+            $clear = 0;
+            foreach (Server::getInstance()->getLevels() as $level){
+                foreach ($level->getEntities() as $entity){
+                    if (!($entity instanceof Human OR $entity instanceof CauldronEntity OR $entity instanceof Monster)){
+                        $entity->flagForDespawn();
+                        $clear++;
+                    }
+                }
+            }
+            Essential::$clearLag = time()+5*60;
+            Server::getInstance()->broadcastMessage(str_replace("{clear}", $clear, $this->message[0]));
+            return;
+        }elseif (in_array($this->second, $this->time)){
+            Server::getInstance()->broadcastMessage(str_replace("{time}", $this->second, $this->message[1]));
+        }
+    }
+}

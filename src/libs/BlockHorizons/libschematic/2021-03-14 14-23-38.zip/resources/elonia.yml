@@ -1,0 +1,46 @@
+---
+# Bienvenue dans la configuration de EloniaCore , voici quelque information :
+# Dans cette configuration vous trouverez :
+# - Un systeme d'activation / désactivation de Module
+# - Un systeme d'information editable
+# Merci de ne rien supprimez pour un fonctionnement correcte .
+# En cas de problème ou de question merci de contacter : M.A.T GAMING#8303 ou #0001 ( avec un peu de chance il aura un nitro ^^ ) .
+# Merci d'avoir passer commande chez M.A.T !
+
+
+
+version: V3 # Sélectionnez la version du serveur ( V1, V2 ect...) !
+
+mine: true # Changer True par False pour désactiver les Mines !
+
+generateur: true # Changer True par False pour désactiver les Generateur de plantes & de minerai ( + les arbres enfin a peu pres tout ) !
+
+islandportal: true # Changer True par False pour désactiver l'islandportal !
+
+customdrop: true # Changer True par False pour désactiver le customdrop !
+
+monde: world  # Nom du monde ou les mine et les generateur seront disponible
+
+netherite: true  # Changer True par false pour desactiver la Netherite !
+
+customquest: true
+
+protection:
+  pos1:
+    x: 100
+    y: 0
+    z: 100
+  pos2:
+    x: 50
+    y: 100
+    z: 50
+
+
+portal:
+  command: "is go" #  Afin que sa marche merci de mettre des "{MESSAGE}" ou '{MESSAGE}' .
+  block: 119 # Block qui téléporte le joueur / execute la commande ci dessus , 119 : Portail de l'ender
+
+
+
+versioncommande: Elonia {V} est executer sous EloniaCore {C} & PocketMine {P} ! # V = Version de Elonia , C = Version du Core , P = Version de pocketmine .
+...

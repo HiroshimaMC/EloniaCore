@@ -1,0 +1,13 @@
+{
+  "DEV_COMMAND": "Successful",
+  "!DEV_COMMAND": "Bad....",
+  "PREFIX": "§f[§gE§f] ",
+  "ISLAND-TELEPORT": "You have been teleported to your island.",
+  "ISLAND-CREATE": "Congratulation, your island has been successfully created !",
+  "HAS-ISLAND": "You already have an island",
+  "YOU-NEED-ISLAND": "You need to have an island.",
+  "ISLAND-NOT-DISBAND": "Your island has not been deleted.",
+  "ISLAND-DISBAND": "The island has been deleted.",
+  "NO-NAME": "You have not defined a name.",
+  "NAME-TAKEN": "This name is already taken !"
+}
