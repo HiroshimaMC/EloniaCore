@@ -62,7 +62,6 @@ class Essential
 {
     private static Config $data;
     private static Config $messages;
-    public static int $clearLag = 0;
     public static array $inCombat = [];
     public static array $combatMessage;
     private static array $deathMessage;
@@ -92,7 +91,6 @@ class Essential
         Server::getInstance()->getPluginManager()->registerEvents(new Message($this), $this->core);
         $core->getScheduler()->scheduleRepeatingTask(new BroadcastMessage($this->broadcastMessage), 20*60*7);
         $core->getScheduler()->scheduleRepeatingTask(new AtmTask(), 20*60);
-        self::$clearLag = time()+5*60;
         $core->getScheduler()->scheduleRepeatingTask(new ClearLag($this->clearLagMessage), 20);
         $core->getScheduler()->scheduleRepeatingTask(new CombatTask(), 20);
         Server::getInstance()->getCommandMap()->unregister(Server::getInstance()->getCommandMap()->getCommand("list"));
@@ -147,12 +145,15 @@ class Essential
 
     public static function getSpawn(): Position
     {
-        $spawn = explode(":", self::$data->get("spawn"));
-        $x = $spawn[0];
-        $z = $spawn[1];
-        $y = $spawn[2];
-        $level = Server::getInstance()->getLevelByName($spawn[3]);
-        return new Position($x, $y, $z, $level);
+        if(self::$data->get("spawn")){
+            $spawn = explode(":", self::$data->get("spawn"));
+            $x = $spawn[0];
+            $z = $spawn[1];
+            $y = $spawn[2];
+            $level = Server::getInstance()->getLevelByName($spawn[3]);
+            return new Position($x, $y, $z, $level);
+        }
+        return Server::getInstance()->getDefaultLevel()->getSpawnLocation();
     }
 
     public static function setEvent(Position $pos): void

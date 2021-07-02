@@ -15,7 +15,8 @@ class Forge
     public static function Forge(Player $player): void
     {
         $elonien = Skyblock::getSkyblock()->getElonienManager()->getElonien($player);
-        if ($elonien->getIsland()->getRank() === "Wizard" or "Legend") {
+        $elonienRank = $elonien->getIsland()->getRank();
+        if ($elonienRank === "Wizard" or $elonienRank === "Legend") {
             $form = new SimpleForm(function (Player $player, ?int $data) {
                 if (!isset($data)) return;
                 switch ($data) {

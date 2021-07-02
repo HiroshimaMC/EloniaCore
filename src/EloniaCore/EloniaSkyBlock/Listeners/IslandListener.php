@@ -181,7 +181,9 @@ class IslandListener implements Listener
         if($event instanceof EntityDamageByEntityEvent) {
             $this->onDamageByEntityInIsland($island, $event);
         } elseif($event->getCause() == EntityDamageByEntityEvent::CAUSE_VOID) {
-            $entity->teleport($island->getSpawnLocation());
+            $spawn = $island->getSpawnLocation();
+            $spawn->y += 5;
+            $entity->teleport($spawn);
             $event->setCancelled();
         }
     }

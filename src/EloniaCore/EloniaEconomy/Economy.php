@@ -39,75 +39,23 @@ class Economy
         $this->initData();
     }
 
-
-    public static function getMoneyMember(Player $player): int
+    private function initData(): void
     {
-        $member = $player->getName();
-        $data = new Config(EloniaCore::getInstance()->getDataFolder()."Economy/data/money.json", Config::JSON);
-        return (int)$data->get($member);
+        @mkdir(EloniaCore::getInstance()->getDataFolder() . "Economy");
+        @mkdir(EloniaCore::getInstance()->getDataFolder() . "Economy/data");
     }
 
     public static function getAllMoney(): array
     {
-        $data = new Config(EloniaCore::getInstance()->getDataFolder()."Economy/data/money.json", Config::JSON);
+        $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/money.json", Config::JSON);
         return $data->getAll();
-    }
-
-    public static function payMoneyMember(Player $sender, $num, Player $receiver): void
-    {
-        $SenderName = $sender->getName();
-        $ReceiverName = $receiver->getName();
-        if ($num <= self::getMoneyMember($sender)){
-            self::remMoneyMember($sender, $num);
-            self::addMoneyMember($receiver, $num);
-            if (EloniaCore::getInstance()->getTranslate()->getLanguage($sender) == "fr"){
-                $sender->sendMessage("§f[§gE§f] Vous avez envoyé $num à $ReceiverName.");
-            }else{
-                $sender->sendMessage("§f[§gE§f] You have sent $num to $ReceiverName.");
-            }
-            if (EloniaCore::getInstance()->getTranslate()->getLanguage($receiver) == "fr"){
-                $receiver->sendMessage("§f[§gE§f] Vous avez reçu $num de $SenderName.");
-            }else{
-                $receiver->sendMessage("§f[§gE§f] You received $num from $SenderName.");
-            }
-        }else {
-            if (EloniaCore::getInstance()->getTranslate()->getLanguage($sender) == "fr") {
-                $sender->sendMessage("§f[§gE§f] Vous n'avez pas les fonds pour lui envoyer $num.");
-            }else{
-                $sender->sendMessage("§f[§gE§f] You don't have the funds to send him $num.");
-            }
-        }
-    }
-
-    public static function remMoneyMember(string $name, int $num): void
-    {
-        $data = new Config(EloniaCore::getInstance()->getDataFolder()."Economy/data/money.json", Config::JSON);
-        $money = $data->get($name);
-        $data->set($name , $money -$num);
-        $data->save();
-    }
-
-    public static function addMoneyMember(string $name, float $num): void
-    {
-        $data = new Config(EloniaCore::getInstance()->getDataFolder()."Economy/data/money.json", Config::JSON);
-        $money = $data->get($name);
-        $data->set($name, $money +$num);
-        $data->save();
-    }
-
-    public static function setMoneyMember($player, int $num): void
-    {
-        $name = $player;
-        $data = new Config(EloniaCore::getInstance()->getDataFolder()."Economy/data/money.json", Config::JSON);
-        $data->set($name, $num);
-        $data->save();
     }
 
     public static function MoneyUI(Player $player): void
     {
-        $form = new SimpleForm(function(Player $player, ?int $data){
-            if(!isset($data)) return;
-            switch ($data){
+        $form = new SimpleForm(function (Player $player, ?int $data) {
+            if (!isset($data)) return;
+            switch ($data) {
                 case 0:
                     self::PayUI($player);
                     break;
@@ -123,7 +71,7 @@ class Economy
             $form->addButton("Payer un joueur");
             $form->addButton("Top Money");
             $form->addButton("§4Quitter");
-        }else{
+        } else {
             $form->setTitle("Elonia - Money - Skyblock");
             $form->setContent("§gYour money: $money ");
             $form->addButton("Pay a player");
@@ -136,29 +84,29 @@ class Economy
     public static function PayUI(Player $player): void
     {
         $members = [];
-        foreach (Server::getInstance()->getOnlinePlayers() as $members){
-            $members[] = $members->getName();
+        foreach (Server::getInstance()->getOnlinePlayers() as $onlinePlayer) {
+            $members[] = $onlinePlayer->getName();
         }
-        $form = new CustomForm(function(Player $player, $data) use($members){
-            if($data === null){
-                return ;
+        $form = new CustomForm(function (Player $player, $data) use ($members) {
+            if ($data === null) {
+                return;
             }
-            if ($data[0] !== null) {
-                if ($data[1] !== null){
+            if ($data[0] !== null || !is_numeric($data[0])) {
+                if ($data[1] !== null) {
                     $receiver = Server::getInstance()->getPlayer($members[$data[1]]);
                     self::payMoneyMember($player, $data[0], $receiver);
-                }else{
+                } else {
                     $player->sendMessage("No player");
                 }
-            }else{
+            } else {
                 $player->sendMessage("No amount");
             }
         });
-        if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr"){
+        if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
             $form->setTitle("Elonia - Payer un joueur - Skyblock");
             $form->addInput("Montant");
             $form->addDropdown("Joueurs", $members);
-        }else{
+        } else {
             $form->setTitle("Elonia - Pay a player - Skyblock");
             $form->addInput("Amount");
             $form->addDropdown("Players", $members);
@@ -166,9 +114,58 @@ class Economy
         $form->sendToPlayer($player);
     }
 
+    public static function payMoneyMember(Player $sender, $num, Player $receiver): void
+    {
+        $SenderName = $sender->getName();
+        $ReceiverName = $receiver->getName();
+        if ($num <= self::getMoneyMember($sender)) {
+            self::remMoneyMember($sender, $num);
+            self::addMoneyMember($receiver, $num);
+            if (EloniaCore::getInstance()->getTranslate()->getLanguage($sender) == "fr") {
+                $sender->sendMessage("§f[§gE§f] Vous avez envoyé $num à $ReceiverName.");
+            } else {
+                $sender->sendMessage("§f[§gE§f] You have sent $num to $ReceiverName.");
+            }
+            if (EloniaCore::getInstance()->getTranslate()->getLanguage($receiver) == "fr") {
+                $receiver->sendMessage("§f[§gE§f] Vous avez reçu $num de $SenderName.");
+            } else {
+                $receiver->sendMessage("§f[§gE§f] You received $num from $SenderName.");
+            }
+        } else {
+            if (EloniaCore::getInstance()->getTranslate()->getLanguage($sender) == "fr") {
+                $sender->sendMessage("§f[§gE§f] Vous n'avez pas les fonds pour lui envoyer $num.");
+            } else {
+                $sender->sendMessage("§f[§gE§f] You don't have the funds to send him $num.");
+            }
+        }
+    }
+
+    public static function getMoneyMember(Player $player): int
+    {
+        $member = $player->getName();
+        $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/money.json", Config::JSON);
+        return (int)$data->get($member);
+    }
+
+    public static function remMoneyMember(string $name, int $num): void
+    {
+        $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/money.json", Config::JSON);
+        $money = $data->get($name);
+        $data->set($name, $money - $num);
+        $data->save();
+    }
+
+    public static function addMoneyMember(string $name, float $num): void
+    {
+        $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/money.json", Config::JSON);
+        $money = $data->get($name);
+        $data->set($name, $money + $num);
+        $data->save();
+    }
+
     public static function TopUI(Player $player)
     {
-        $data = new Config(EloniaCore::getInstance()->getDataFolder()."Economy/data/money.json", Config::JSON);
+        $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/money.json", Config::JSON);
         $data = $data->getAll();
         arsort($data);
         $TopMoney = 1;
@@ -183,7 +180,7 @@ class Economy
                 $f->addButton("§g$TopName - Top $TopMoney\n§8$money ");
                 $TopMoney++;
             }
-        }else{
+        } else {
             $f->setTitle("Elonia - Top Money - Skyblock");
             $f->setContent("§gTop 10 richest players");
             foreach ($data as $TopName => $money) {
@@ -197,17 +194,11 @@ class Economy
         $f->sendToPlayer($player);
     }
 
-    private function initData(): void
-    {
-        @mkdir(EloniaCore::getInstance()->getDataFolder()."Economy");
-        @mkdir(EloniaCore::getInstance()->getDataFolder()."Economy/data");
-    }
-
     public static function AdminUI(Player $player): void
     {
-        $form = new SimpleForm(function(Player $player, ?int $data){
-            if(!isset($data)) return;
-            switch ($data){
+        $form = new SimpleForm(function (Player $player, ?int $data) {
+            if (!isset($data)) return;
+            switch ($data) {
                 case 0:
                     self::GiveMoney($player);
                     break;
@@ -219,21 +210,21 @@ class Economy
                     break;
             }
         });
-            $form->setTitle("Elonia - Admin - Skyblock");
-            $form->addButton("GiveMoney");
-            $form->addButton("TakeMoney");
-            $form->addButton("SetMoney");
+        $form->setTitle("Elonia - Admin - Skyblock");
+        $form->addButton("GiveMoney");
+        $form->addButton("TakeMoney");
+        $form->addButton("SetMoney");
         $form->sendToPlayer($player);
     }
 
     public static function GiveMoney(Player $player)
     {
-        $f = new CustomForm(function(Player $player, $data){
-            if($data === null){
-                return ;
+        $f = new CustomForm(function (Player $player, $data) {
+            if ($data === null) {
+                return;
             }
-            if (!$data[0] == null){
-                if (!$data[1] == null){
+            if (!$data[0] == null) {
+                if (!$data[1] == null) {
                     self::addMoneyMember($data[0], $data[1]);
                 }
             }
@@ -247,13 +238,13 @@ class Economy
 
     public static function TakeMoney(Player $player)
     {
-        $f = new CustomForm(function(Player $player, $data){
-            if($data === null){
-                return ;
+        $f = new CustomForm(function (Player $player, $data) {
+            if ($data === null) {
+                return;
             }
-            if (!$data[0] == null){
+            if (!$data[0] == null) {
                 if (!$data[1] == null) {
-                        self::remMoneyMember($data[0], $data[1]);
+                    self::remMoneyMember($data[0], $data[1]);
                 }
             }
         });
@@ -266,12 +257,12 @@ class Economy
 
     public static function SetMoney(Player $player)
     {
-        $f = new CustomForm(function(Player $player, $data){
-            if($data === null){
-                return ;
+        $f = new CustomForm(function (Player $player, $data) {
+            if ($data === null) {
+                return;
             }
-            if (!$data[0] == null){
-                if (!$data[1] == null){
+            if (!$data[0] == null) {
+                if (!$data[1] == null) {
                     self::setMoneyMember($data[0], $data[1]);
                 }
             }
@@ -282,31 +273,38 @@ class Economy
         $f->sendToPlayer($player);
     }
 
-    // CREDIT API
+    public static function setMoneyMember($player, int $num): void
+    {
+        $name = $player;
+        $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/money.json", Config::JSON);
+        $data->set($name, $num);
+        $data->save();
+    }
 
+    // CREDIT API
 
     public static function remCreditMember($player, int $num): void
     {
         $name = $player;
-        $data = new Config(EloniaCore::getInstance()->getDataFolder()."Economy/data/credit.json", Config::JSON);
+        $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/credit.json", Config::JSON);
         $money = $data->get($name);
-        $data->set($name , $money -$num);
+        $data->set($name, $money - $num);
         $data->save();
     }
 
     public static function addCreditMember(Player $player, int $num): void
     {
         $name = $player->getName();
-        $data = new Config(EloniaCore::getInstance()->getDataFolder()."Economy/data/credit.json", Config::JSON);
+        $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/credit.json", Config::JSON);
         $money = $data->get($name);
-        $data->set($name, $money +$num);
+        $data->set($name, $money + $num);
         $data->save();
     }
 
     public static function setCreditMember($player, int $num): void
     {
         $name = $player;
-        $data = new Config(EloniaCore::getInstance()->getDataFolder()."Economy/data/credit.json", Config::JSON);
+        $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/credit.json", Config::JSON);
         $data->set($name, $num);
         $data->save();
     }
@@ -314,13 +312,13 @@ class Economy
     public static function getCreditMember(Player $player): int
     {
         $member = $player->getName();
-        $data = new Config(EloniaCore::getInstance()->getDataFolder()."Economy/data/credit.json", Config::JSON);
+        $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/credit.json", Config::JSON);
         return (int)$data->get($member);
     }
 
     public static function getAllCredit(): array
     {
-        $data = new Config(EloniaCore::getInstance()->getDataFolder()."Economy/data/credit.json", Config::JSON);
+        $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/credit.json", Config::JSON);
         return $data->getAll();
     }
 

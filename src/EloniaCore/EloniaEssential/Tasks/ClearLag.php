@@ -14,6 +14,8 @@ use pocketmine\Server;
 
 class ClearLag extends Task
 {
+    private static ClearLag $instance;
+
     private array $message;
     /**
      * @var int[]
@@ -22,13 +24,22 @@ class ClearLag extends Task
     /**
      * @var float|int
      */
-    private $second;
+    public $second;
 
     public function __construct(array $message)
     {
         $this->message = $message;
         $this->time = [60, 10, 3, 2, 1]; // peut être une config plus tard ?
         $this->second = 300; // 5min
+        self::$instance = $this;
+    }
+
+    /**
+     * @return ClearLag
+     */
+    public static function getInstance(): ClearLag
+    {
+        return self::$instance;
     }
 
     public function onRun(int $currentTick)
@@ -44,11 +55,11 @@ class ClearLag extends Task
                     }
                 }
             }
-            Essential::$clearLag = time()+5*60;
             Server::getInstance()->broadcastMessage(str_replace("{clear}", $clear, $this->message[0]));
             return;
         }elseif (in_array($this->second, $this->time)){
             Server::getInstance()->broadcastMessage(str_replace("{time}", $this->second, $this->message[1]));
         }
     }
+
 }
