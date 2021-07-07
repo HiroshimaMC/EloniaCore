@@ -10,7 +10,7 @@ abstract class BaseCustomForm extends CustomForm
 {
     public function __construct(Player $player)
     {
-        parent::__construct();
+        parent::__construct(null);
         $this->send($player);
     }
 
