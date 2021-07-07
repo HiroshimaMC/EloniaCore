@@ -36,7 +36,7 @@ class GetVoteInformation extends AsyncTask
     public function onCompletion(Server $server)
     {
         /** @var Loader $loader */
-        $loader = $server->getPluginManager()->getPlugin(Core201::NAME);
+        $loader = Loader::getInstance();
         /** @var VotePartyManager $voteparty */
         $voteparty = $loader->getManagerLoader()->getManager(IContent::VOTEPARTY);
         $voteAmount = $this->getResult()['votes'] ?? 0;
