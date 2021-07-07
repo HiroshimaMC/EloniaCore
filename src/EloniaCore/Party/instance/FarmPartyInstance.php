@@ -115,7 +115,7 @@ class FarmPartyInstance implements TaskToDo
         $this->resetTimer();
 
         if (empty($this->playerScore)) {
-            $this->loader->getServer()->broadcastMessage(
+            Server::getInstance()->broadcastMessage(
                 $this->replacer->replace($this->resource->get('broadcastNoWinner'),
                     [
                         'prefix' => Core201::$prefix,
@@ -124,7 +124,7 @@ class FarmPartyInstance implements TaskToDo
         } else {
             $maxVal = max($this->playerScore);
             $winner = array_search($maxVal, $this->playerScore);
-            $this->loader->getServer()->broadcastMessage(
+            Server::getInstance()->broadcastMessage(
                 $this->replacer->replace($this->resource->get('broadcastWinner'),
                     [
                         'prefix' => Core201::$prefix,
@@ -158,7 +158,7 @@ class FarmPartyInstance implements TaskToDo
             if (intval($hourDay[0]) === $this->hourToStart && intval($hourDay[1]) !== $this->lastDayOfParty) {
                 $this->setStart(true);
                 $this->lastDayOfParty = intval($hourDay[1]);
-                $this->loader->getServer()->broadcastMessage(
+                Server::getInstance()->broadcastMessage(
                     $this->replacer->replace($this->resource->get('broadcastStart'),
                         [
                             'prefix' => Core201::$prefix,
@@ -168,7 +168,7 @@ class FarmPartyInstance implements TaskToDo
                 $this->timer--;
                 if ($this->timer <= 0) {
                     $time = $this->getRemainingTime();
-                    $this->loader->getServer()->broadcastMessage(
+                    Server::getInstance()->broadcastMessage(
                         $this->replacer->replace($this->resource->get('broadcastFarmParty'),
                             [
                                 'prefix' => Core201::$prefix,

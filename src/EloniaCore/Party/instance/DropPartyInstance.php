@@ -14,6 +14,7 @@ use MihaiChirculete\WorldGuard\WorldGuard;
 use pocketmine\item\Item;
 use pocketmine\level\Level;
 use pocketmine\math\Vector3;
+use pocketmine\Server;
 use pocketmine\utils\Config;
 
 class DropPartyInstance implements TaskToDo
@@ -77,7 +78,7 @@ class DropPartyInstance implements TaskToDo
         $hourDay = explode(":", date("H:d", time()));
         if (intval($hourDay[0]) === $this->hourToDrop && $hourDay[1] !== $lastTime) {
             $this->spawnItems();
-            $this->loader->getServer()->broadcastMessage(
+            Server::getInstance()->broadcastMessage(
                 $this->replacer->replace($this->resource->get('broadcastDropParty'),
                     [
                         'prefix' => Core201::$prefix
@@ -88,7 +89,7 @@ class DropPartyInstance implements TaskToDo
             $this->timer--;
             if ($this->timer <= 0) {
                 $time = $this->getRemainingTime();
-                $this->loader->getServer()->broadcastMessage(
+                Server::getInstance()->broadcastMessage(
                     $this->replacer->replace($this->resource->get('broadcastTimer'),
                         [
                             'prefix' => Core201::$prefix,
@@ -105,7 +106,7 @@ class DropPartyInstance implements TaskToDo
     {
         $areas = is_array($this->database->get(DropPartyManager::AREAS)) ? $this->database->get(DropPartyManager::AREAS): [];
         /** @var WorldGuard $worldguard */
-        $worldguard = $this->loader->getServer()->getPluginManager()->getPlugin('WorldGuard');
+        $worldguard = Server::getInstance()->getPluginManager()->getPlugin('WorldGuard');
         $allXZLevel = [];
         foreach ($areas as $area) {
             /** @var Region $region */
