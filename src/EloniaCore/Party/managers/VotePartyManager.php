@@ -11,6 +11,7 @@ use EloniaCore\Party\task\async\GetVoteInformation;
 use EloniaCore\Party\task\TaskToDo;
 use EloniaCore\utils\MessageReplacer;
 use pocketmine\item\Item;
+use pocketmine\Server;
 use pocketmine\utils\Config;
 use SQLite3;
 
@@ -55,7 +56,7 @@ class VotePartyManager implements TaskToDo
 
     public function taskToDo(): void
     {
-        $this->loader->getServer()->getAsyncPool()->submitTask(
+        Server::getInstance()->getAsyncPool()->submitTask(
             new GetVoteInformation(
                 $this->resource->get('serverApiKey')
             )
@@ -74,7 +75,7 @@ class VotePartyManager implements TaskToDo
         $lastVoteAmount = $this->getLastVoteAmount();
         $replacer = new MessageReplacer();
         if(($actualVoteAmount = $voteAmount - $lastVoteAmount) < ($voteToParty = $this->resource->get('voteAmountToParty'))){
-            $this->loader->getServer()->broadcastMessage($replacer->replace(
+           Server::getInstance()->broadcastMessage($replacer->replace(
                 $this->resource->get('broadcastVoteParty'),
                 [
                     'prefix' => Core201::$prefix,
@@ -82,7 +83,7 @@ class VotePartyManager implements TaskToDo
                 ]
             ));
         } else {
-            $this->loader->getServer()->broadcastMessage($replacer->replace(
+           Server::getInstance()->broadcastMessage($replacer->replace(
                 $this->resource->get('broadcastStart'),
                 [
                     'prefix' => Core201::$prefix,
