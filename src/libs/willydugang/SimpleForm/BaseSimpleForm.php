@@ -26,7 +26,7 @@ abstract class BaseSimpleForm extends SimpleForm
 
     final private function makeHandler(): ?callable{
         return function (Player $player, $data = null): void{
-            if($data){
+            if(!is_null($data)){
                 $this->handler($player, $data);
             }
         };

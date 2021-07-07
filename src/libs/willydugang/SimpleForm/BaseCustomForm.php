@@ -24,7 +24,7 @@ abstract class BaseCustomForm extends CustomForm
 
     private function makeHandler(): ?callable{
         return function (Player $player, ?array $data = null): void{
-            if ($data) {
+            if (!is_null($data)) {
                 $this->handler($player, $data);
             }
         };
