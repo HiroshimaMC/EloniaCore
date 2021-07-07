@@ -4,6 +4,7 @@
 namespace EloniaCore\Party\commands\dropparty;
 
 
+use EloniaCore\EloniaCore;
 use EloniaCore\Party\commands\BaseCommand;
 use EloniaCore\Party\Core201;
 use EloniaCore\Party\IContent;
@@ -23,7 +24,7 @@ class DropPartyAreaCommand extends BaseCommand
      * @param string $usage
      * @param string|null $permission
      */
-    public function __construct(Loader $loader, string $name, string $description, string $usage, ?string $permission)
+    public function __construct(EloniaCore $loader, string $name, string $description, string $usage, ?string $permission)
     {
         parent::__construct($loader, $name, $description, $usage, $permission);
     }
@@ -44,7 +45,7 @@ class DropPartyAreaCommand extends BaseCommand
         }
         $option = array_shift($args);
         /** @var DropPartyManager $manager */
-        $manager = $this->getPlugin()->getManagerLoader()->getManager(IContent::DROPPARTY);
+        $manager = Loader::getInstance()->getManagerLoader()->getManager(IContent::DROPPARTY);
         if ($option === 'list') {
             $sender->sendMessage(
                 Core201::$prefix .

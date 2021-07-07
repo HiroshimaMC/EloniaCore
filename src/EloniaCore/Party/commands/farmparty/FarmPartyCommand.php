@@ -2,6 +2,7 @@
 
 namespace EloniaCore\Party\commands\farmparty;
 
+use EloniaCore\EloniaCore;
 use EloniaCore\Party\commands\BaseCommand;
 use EloniaCore\Party\Core201;
 use EloniaCore\Party\IContent;
@@ -19,7 +20,7 @@ class FarmPartyCommand extends BaseCommand
      * @param string $usage
      * @param string|null $permission
      */
-    public function __construct(Loader $loader, string $name, string $description, string $usage, ?string $permission)
+    public function __construct(EloniaCore $loader, string $name, string $description, string $usage, ?string $permission)
     {
         parent::__construct($loader, $name, $description, $usage, $permission);
     }
@@ -31,7 +32,7 @@ class FarmPartyCommand extends BaseCommand
      */
     public function execute(CommandSender $sender, string $commandLabel, array $args)
     {
-        $loader = $this->getPlugin();
+        $loader = Loader::getInstance();
         /** @var FarmPartyManager $farmPartyManager */
         $farmPartyManager = $loader->getManagerLoader()->getManager(IContent::FARM_PARTY);
         $time = $farmPartyManager->getFarmParty()->getRemainingTime();

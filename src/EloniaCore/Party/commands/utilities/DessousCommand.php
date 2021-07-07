@@ -4,15 +4,15 @@
 namespace EloniaCore\Party\commands\utilities;
 
 
+use EloniaCore\EloniaCore;
 use EloniaCore\Party\commands\BaseCommand;
-use EloniaCore\Party\Loader;
 use pocketmine\command\CommandSender;
 use pocketmine\Player;
 
 class DessousCommand extends BaseCommand
 {
 
-    public function __construct(Loader $loader, string $name, string $description, string $usage, ?string $permission)
+    public function __construct(EloniaCore $loader, string $name, string $description, string $usage, ?string $permission)
     {
         parent::__construct($loader, $name, $description, $usage, $permission);
     }

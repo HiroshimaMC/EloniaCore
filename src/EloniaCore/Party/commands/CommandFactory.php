@@ -45,19 +45,19 @@ class CommandFactory
             if($commandInfo){
                 /** @var BaseCommand $commandInstance */
                 array_push($allCommands, new $commandInstance(
-                    $this->loader,
+                    EloniaCore::getInstance(),
                     $commandName,
                     $commandInfo['description'],
                     $commandInfo['usage'],
                     $commandInfo['permission'],
                 ));
             } else {
-                $this->loader->getLogger()->alert(
+				EloniaCore::getInstance()->alert(
                     "[Core201 | ERROR] The command $commandName cannot be load. Please verify plugin.yml !"
                 );
             }
         }
-        $this->loader->getServer()->getCommandMap()->registerAll(
+		EloniaCore::getInstance()->getServer()->getCommandMap()->registerAll(
             'Core201', $allCommands
         );
     }

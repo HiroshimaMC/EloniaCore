@@ -25,7 +25,7 @@ abstract class BaseCommand extends PluginCommand
      * @param string|null $permission
      */
     public function __construct(
-        Loader $loader,
+        EloniaCore $loader,
         string $name,
         string $description,
         string $usage,
