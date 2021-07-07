@@ -5,6 +5,7 @@ namespace EloniaCore\EloniaShop\Commands;
 
 
 use EloniaCore\EloniaCore;
+use EloniaCore\EloniaShop\Forms\Boutique\CategoryBoutiqueForm;
 use EloniaCore\EloniaShop\Forms\ShopForm;
 use pocketmine\command\CommandSender;
 use pocketmine\command\PluginCommand;
@@ -20,7 +21,7 @@ class BoutiqueCommand extends PluginCommand{
 	public function execute(CommandSender $sender, string $commandLabel, array $args)
 	{
 		if ($sender instanceof Player){
-			ShopForm::Category($sender);
+			new CategoryBoutiqueForm($sender);
 		}else $sender->sendMessage(EloniaCore::CONSOLE);
 	}
 }
