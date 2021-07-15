@@ -27,6 +27,7 @@ class BoardListener implements Listener
 
     public function onJoin(PlayerJoinEvent $event): void {
         Scoreboard::$scoreboards[$event->getPlayer()->getName()] = $event->getPlayer()->getName();
+        Scoreboard::updateScoreboard($event->getPlayer()->getName());
     }
 
 

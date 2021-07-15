@@ -29,8 +29,6 @@ class BoxClass
             $this->content[] = new Reward($item);
         }
         $this->pos = $pos->__toString();
-        $entity = new BoxEntity(Server::getInstance()->getLevelByName("Lobby"), Box::createBaseNBT($pos), $name, $this);
-        $entity->spawnToAll();
     }
 
     /**

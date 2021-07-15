@@ -18,12 +18,8 @@ class BoxListener implements Listener
         if ($player instanceof Player && $box instanceof BoxEntity){
             $event->setCancelled(true);
             $item = $player->getInventory()->getItemInHand();
-            if ($item->getId() === 131){
-                $item->pop(1);
-                $box->getClass()->lauch($player);
-            }else $player->sendMessage("§f[§gE§f] Vous n'avez pas de clé adapté pour.");
+            if (!$box->onInteract($player, $item))$player->sendMessage("§f[§gE§f] Vous n'avez pas de clé adapté pour.");
         }
-        //  && $item->getCustomName() === "Key ".$box->getNameTag()
     }
 
 }

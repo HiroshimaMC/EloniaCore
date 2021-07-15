@@ -5,6 +5,9 @@ namespace EloniaCore\EloniaEssential\Commands;
 
 
 use EloniaCore\EloniaCore;
+use EloniaCore\Party\IContent;
+use EloniaCore\Party\Loader;
+use EloniaCore\Party\managers\FarmPartyManager;
 use libs\jojoe77777\FormAPI\SimpleForm;
 use pocketmine\command\CommandSender;
 use pocketmine\command\PluginCommand;
@@ -57,6 +60,12 @@ class WarpCommand extends PluginCommand
         $form->setTitle("Elonia - Voyage Rapide");
         foreach (EloniaCore::getInstance()->getEssential()->warps as $warp){
             $name = explode(":", $warp)[0];
+            if($name === 'FarmParty'){
+				/** @var FarmPartyManager $farmPartyManager */
+				$farmPartyManager = Loader::getInstance()->getManagerLoader()->getManager(IContent::FARM_PARTY);
+				$farmParty = $farmPartyManager->getFarmParty();
+				if(!$farmParty->isStart()) continue;
+			}
             $form->addButton($name, -1, "", $warp);
         }
         $form->sendToPlayer($player);

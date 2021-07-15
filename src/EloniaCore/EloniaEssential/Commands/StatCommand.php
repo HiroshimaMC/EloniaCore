@@ -43,7 +43,7 @@ class StatCommand extends PluginCommand
         if (!is_null($data["is"])) $ile = $data["is"];
         $time = $data["time"];
         $money = $data["money"];
-        $credit = $data["credit"];
+        $credit = $data["credits"];
         $kill = $data["kill"];
         $dead = $data["mort"];
         $boss = $data["boss"];

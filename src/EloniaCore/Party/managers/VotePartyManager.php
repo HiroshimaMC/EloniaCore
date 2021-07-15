@@ -94,7 +94,7 @@ class VotePartyManager implements TaskToDo
                 $idMetaAmount = explode(':', $idMetaAmount);
                 return Item::get($idMetaAmount[0], $idMetaAmount[1],$idMetaAmount[2]);
             }, $this->resource->get('items'));
-            foreach ($this->loader->getServer()->getOnlinePlayers() as $player)
+            foreach (Server::getInstance()->getOnlinePlayers() as $player)
             {
                 $player->getInventory()->addItem(...$items);
             }
@@ -102,12 +102,16 @@ class VotePartyManager implements TaskToDo
         $this->resetTimer();
     }
 
-    private function getLastVoteAmount()
+    public function getLastVoteAmount()
     {
         $result = $this->db->query('SELECT voteAmount FROM voteParty WHERE id = 0;');
         $resultArr = $result->fetchArray(SQLITE3_ASSOC);
         return $resultArr['voteAmount'] ?? 0;
     }
+
+    public function getVoteAmountToStart(){
+		return $this->resource->get('voteAmountToParty');
+	}
 
     private function setLastVoteAmount(int $voteAmount)
     {

@@ -4,9 +4,10 @@
 namespace EloniaCore\EloniaBox;
 
 
+use EloniaCore\EloniaBox\commands\BoxCommand;
+use EloniaCore\EloniaBox\commands\RemoveBoxCommand;
 use EloniaCore\EloniaBox\Entities\BoxEntity;
 use EloniaCore\EloniaBox\Listeners\BoxListener;
-use EloniaCore\EloniaBox\Utils\BoxClass;
 use EloniaCore\EloniaCore;
 use pocketmine\entity\Entity;
 use pocketmine\entity\Skin;
@@ -14,31 +15,37 @@ use pocketmine\math\Vector3;
 use pocketmine\nbt\tag\ByteArrayTag;
 use pocketmine\nbt\tag\CompoundTag;
 use pocketmine\nbt\tag\StringTag;
-use pocketmine\Server;
+use pocketmine\utils\Config;
 
 class Box
 {
     private EloniaCore $core;
-    private array $box = [];
 
-    public function __construct(EloniaCore $core)
+	/**
+	 * @var Config
+	 */
+	private Config $boxConfig;
+
+	private $onRemoveBoxPlayer = [];
+
+
+	public function __construct(EloniaCore $core)
     {
         $this->core = $core;
         Entity::registerEntity(BoxEntity::class, true, ["box"]);
         $this->initData();
         $core->getServer()->getPluginManager()->registerEvents(new BoxListener(), $core);
+        $core->getServer()->getCommandMap()->register('box', new BoxCommand());
+        $core->getServer()->getCommandMap()->register('box', new RemoveBoxCommand());
     }
 
     private function initData(): void
     {
         $path = "EloniaData/Box/";
-        @mkdir($path);
-        foreach (glob("EloniaData/Box/*.*") as $file){
-            $data = json_decode(file_get_contents($file), true);
-            $class = new BoxClass($data["name"], $data["content"], new Vector3((int)$data["x"], (int)$data["y"], (int)$data["z"]));
-            $this->box[$data["name"]] = $class;
-        }
+        @mkdir($this->core->getFile() . '../../' . $path);
+        $this->boxConfig = new Config($this->core->getFile() . '../../' . $path . 'boxConfig.yml');
     }
+
 
     /**
      * @return EloniaCore
@@ -50,20 +57,26 @@ class Box
 
     public function save(): void
     {
-        foreach (Server::getInstance()->getLevelByName("Lobby")->getEntities() as $entity){
-            if ($entity instanceof BoxEntity) {
-                $entity->kill();
-            }
-        }
+    	//todo
+        //foreach (Server::getInstance()->getLevelByName("Lobby")->getEntities() as $entity){
+        //    if ($entity instanceof BoxEntity) {
+        //        $entity->kill();
+        //    }
+        //}
     }
 
-    /**
-     * @return array
-     */
-    public function getBox(): array
-    {
-        return $this->box;
-    }
+    public function isOnRemoveBox(string $player){
+    	return isset($this->onRemoveBoxPlayer[$player]);
+	}
+
+	public function setOnRemoveBox(string $player){
+    	$this->onRemoveBoxPlayer[$player] = true;
+	}
+
+	public function cancelOnRemovebox(string $player){
+    	unset($this->onRemoveBoxPlayer[$player]);
+	}
+
 
     public static function createBaseNBT(Vector3 $vector3): CompoundTag
     {
@@ -90,6 +103,13 @@ class Box
         ]));
         return $nbt;
     }
+
+	/**
+	 * @return Config
+	 */
+	public function getBoxConfig() : Config{
+		return $this->boxConfig;
+	}
 
 
 }

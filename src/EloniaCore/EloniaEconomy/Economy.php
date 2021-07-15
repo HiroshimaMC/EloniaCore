@@ -163,6 +163,16 @@ class Economy
         $data->save();
     }
 
+    public static function getOfflineMoney(string $playerName): int{
+		$data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/money.json", Config::JSON);
+		return $data->get($playerName) ?? 0;
+	}
+
+	public static function getOfflineCredit(string $playerName): int{
+		$data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/credit.json", Config::JSON);
+		return $data->get($playerName) ?? 0;
+	}
+
     public static function TopUI(Player $player)
     {
         $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/money.json", Config::JSON);

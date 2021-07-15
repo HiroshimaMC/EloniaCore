@@ -25,14 +25,14 @@ class KitsCategoryBoutiqueForm extends BaseSimpleForm{
 			case 0:
 				$price = 300;
 				if($playerCredit >= $price){
-					$manager->claimKit($player, 'viking'); //todo kit
+					$isClaim = $manager->claimKit($player, 'viking');
 					$canBuy = true;
 				}
 				break;
 			case 1:
 				$price = 200;
 				if($playerCredit >= $price){
-					$manager->claimKit($player, 'archer');
+					$isClaim = $manager->claimKit($player, 'archer');
 					$canBuy = true;
 				}
 				break;
@@ -40,7 +40,7 @@ class KitsCategoryBoutiqueForm extends BaseSimpleForm{
 				$price = 200;
 
 				if($playerCredit >= $price){
-					$manager->claimKit($player, 'druide');
+					$isClaim = $manager->claimKit($player, 'druide');
 					$canBuy = true;
 				}
 				break;
@@ -49,6 +49,10 @@ class KitsCategoryBoutiqueForm extends BaseSimpleForm{
 
 		if(!$canBuy){
 			$player->sendMessage("§f[§gE§f] §cTu n'as pas assez de crédit pour cet achat");
+		} else {
+			if($isClaim){
+				Economy::remCreditMember($player->getName(), $price);
+			}
 		}
 	}
 }

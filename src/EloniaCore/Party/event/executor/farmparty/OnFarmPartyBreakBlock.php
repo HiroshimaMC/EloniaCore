@@ -22,7 +22,7 @@ class OnFarmPartyBreakBlock
             if($farmParty->isStart()){
                 $playerName = $player->getName();
                 if($farmParty->playerBreakBlock($playerName, $event->getBlock())){
-                    $player->sendMessage((new MessageReplacer())->replace($farmPartyManager->getResource()->get('sendScoreToPlayer'), ['score' => $farmParty->getPlayerScore($playerName)]));
+                    $player->sendPopup((new MessageReplacer())->replace($farmPartyManager->getResource()->get('sendScoreToPlayer'), ['score' => $farmParty->getPlayerScore($playerName)]));
                     return;
                 }
             }

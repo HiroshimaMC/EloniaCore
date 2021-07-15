@@ -77,6 +77,15 @@ class Groups
         return $this->groups[$data->get("group")];
     }
 
+    public function getOfflinePlayerGroup(string $playerName): string{
+		$DataFolder = $this->core->getDataFolder();
+		if(!file_exists($DataFolder."Groups/data/players/$playerName.json")){
+			return $this->getDefaultGroup();
+		}
+		$data = new Config($DataFolder."Groups/data/players/$playerName.json", Config::JSON);
+		return $data->get('group');
+	}
+
     public function setPlayerGroup($player, GroupsEntity $groups): void
     {
         $DataFolder = $this->core->getDataFolder();

@@ -312,7 +312,11 @@ class EloniaCore extends PluginBase
         $this->getBox()->save();
     }
 
-    private function initWorld()
+    public function getFile() : string{
+		return parent::getFile();
+	}
+
+	private function initWorld()
     {
         Server::getInstance()->loadLevel("Spawn");
         Server::getInstance()->loadLevel("Lobby");

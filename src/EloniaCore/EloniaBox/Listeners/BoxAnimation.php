@@ -30,7 +30,7 @@ class BoxAnimation extends Entity
 
     public function __construct(BoxClass $class, Player $player)
     {
-        parent::__construct(Server::getInstance()->getLevelByName("Lobby"), Entity::createBaseNBT($class->getVector()));
+        parent::__construct($player->getLevel(), Entity::createBaseNBT($class->getVector()));
         $this->class = $class;
         $this->player = $player;
     }
@@ -109,7 +109,7 @@ class BoxAnimation extends Entity
                 $this->rewardItem->setNameTagAlwaysVisible(true);
             }
             $this->getPlayer()->getInventory()->addItem($reward->getItem());
-            $this->getPlayer()->sendMessage("§f[§gE§f] Vous avez obtenue{$count}x $itemName");
+            $this->getPlayer()->sendMessage("§f[§gE§f] Vous avez obtenue {$count} x $itemName");
 
         }
         if($this->time > (20 * 11)){

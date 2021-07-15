@@ -209,27 +209,31 @@ class Kits
         return "soon";
     }
 
-    public function claimKit(Player $player, $kit): void
+    public function claimKit(Player $player, $kit): bool
     {
         if (isset($this->timing[$player->getName()])) {
             if (isset($this->timing[$player->getName()][strtolower($kit)])) {
                 if ($this->timing[$player->getName()][strtolower($kit)] > time()) {
                     $timeRemaining = $this->timeRemaining($this->timing[$player->getName()][$kit]);
                     $player->sendMessage("§f[§gE§f] §cVous pourrez réutiliser votre kit dans $timeRemaining");
+                    return false;
                 } else {
                     $this->giveKit($player, $kit);
                     $player->sendMessage("§f[§gE§f] §aVous avez récupérer le kit $kit.");
                     $this->timing[$player->getName()][strtolower($kit)] = time()+$this->getTimeFor($kit);
+                    return true;
                 }
             }else {
                 $this->giveKit($player, $kit);
                 $player->sendMessage("§f[§gE§f] §aVous avez récupérer le kit $kit.");
                 $this->timing[$player->getName()][strtolower($kit)] = time()+$this->getTimeFor($kit);
+				return true;
             }
         }else{
             $this->giveKit($player, $kit);
             $player->sendMessage("§f[§gE§f] §aVous avez récupérer le kit $kit.");
             $this->timing[$player->getName()][strtolower($kit)] = time()+$this->getTimeFor($kit);
+			return true;
         }
     }
 
