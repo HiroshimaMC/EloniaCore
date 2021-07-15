@@ -113,7 +113,6 @@ class Groups
 
     public function openGroups(string $NameGroup, string $color, array $permissions = []): void
     {
-    	var_dump($permissions);
         $this->groups[$NameGroup] = new GroupsEntity($this, $NameGroup, $color, $permissions);
     }
 

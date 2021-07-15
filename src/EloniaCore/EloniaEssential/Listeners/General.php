@@ -7,6 +7,7 @@ namespace EloniaCore\EloniaEssential\Listeners;
 use EloniaCore\EloniaBoss\Entities\EloniaBoss;
 use EloniaCore\EloniaCore;
 use EloniaCore\EloniaEssential\Entities\EasterEgg;
+use EloniaCore\EloniaEssential\Entities\PirateEntity;
 use EloniaCore\EloniaEssential\Essential;
 use EloniaCore\EloniaSkyBlock\Utils\RanksManager;
 use pocketmine\event\block\LeavesDecayEvent;
@@ -154,21 +155,18 @@ class General implements Listener
     public function onEntityInterraction(EntityDamageByEntityEvent $event): void
     {
         $player = $event->getDamager();
-        if ($event->getEntity() instanceof EasterEgg && $player instanceof Player){
-            $position = $event->getEntity()->getDirectionVector();
-            if (in_array($position->getX().".".$position->getY().".".$position->getZ(), Essential::getEasterEgg()->get($player->getName()))){
-                $player->sendMessage("§f[§gE§f] Cet easter egg a déjà été récupérer.");
-            }else{
-                $player->sendMessage("§f[§gE§f] Vous avez récupérer l'easter egg.");
-                $data = Essential::getEasterEgg()->get($player->getName());
-                $data[] = $position->getX().".".$position->getY().".".$position->getZ();
-                Essential::getEasterEgg()->set($player->getName(), $data);
-                Essential::getEasterEgg()->save();
-                if (count($data) >= 50){
-                    $player->sendMessage("§f[§gE§f] Vous avez récupérer tous les easter eggs !");
-                }
-            }
+		$entity = $event->getEntity();
+        if (($entity instanceof EasterEgg || $entity instanceof PirateEntity) && $player instanceof Player){
+            $entity->onInteract($player, $player->getInventory()->getItemInHand());
+			$event->setCancelled(true);
         }
     }
+
+    public function entityDamage(EntityDamageEvent $event){
+		$entity = $event->getEntity();
+		if ($entity instanceof EasterEgg || $entity instanceof PirateEntity){
+			$event->setCancelled(true);
+		}
+	}
 
 }

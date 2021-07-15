@@ -15,6 +15,7 @@ use pocketmine\math\Vector3;
 use pocketmine\nbt\tag\ByteArrayTag;
 use pocketmine\nbt\tag\CompoundTag;
 use pocketmine\nbt\tag\StringTag;
+use pocketmine\Player;
 use pocketmine\utils\Config;
 
 class Box
@@ -78,9 +79,9 @@ class Box
 	}
 
 
-    public static function createBaseNBT(Vector3 $vector3): CompoundTag
+    public static function createBaseNBT(Player $player): CompoundTag
     {
-        $nbt = Entity::createBaseNBT($vector3);
+        $nbt = Entity::createBaseNBT($player, null, $player->getYaw(), $player->getPitch());
         $path = "EloniaData/skin/";
         $img = imagecreatefrompng($path."box.png");
         $byte = "";

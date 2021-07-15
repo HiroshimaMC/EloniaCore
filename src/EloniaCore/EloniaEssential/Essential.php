@@ -13,6 +13,7 @@ use EloniaCore\EloniaEssential\Commands\CraftCommand;
 use EloniaCore\EloniaEssential\Commands\DayCommand;
 use EloniaCore\EloniaEssential\Commands\DecraftCommand;
 use EloniaCore\EloniaEssential\Commands\DelEventCommand;
+use EloniaCore\EloniaEssential\Commands\EastereggCommand;
 use EloniaCore\EloniaEssential\Commands\EcCommand;
 use EloniaCore\EloniaEssential\Commands\EchangeRoom;
 use EloniaCore\EloniaEssential\Commands\EndCommand;
@@ -40,10 +41,12 @@ use EloniaCore\EloniaEssential\Commands\TimeBoss;
 use EloniaCore\EloniaEssential\Commands\TimeClear;
 use EloniaCore\EloniaEssential\Commands\WarpCommand;
 use EloniaCore\EloniaEssential\Commands\XYZCommand;
+use EloniaCore\EloniaEssential\Entities\EasterEgg;
 use EloniaCore\EloniaEssential\Entities\LeaderCredit;
 use EloniaCore\EloniaEssential\Entities\LeaderKill;
 use EloniaCore\EloniaEssential\Entities\LeaderMoney;
 use EloniaCore\EloniaEssential\Entities\LeaderVote;
+use EloniaCore\EloniaEssential\Entities\PirateEntity;
 use EloniaCore\EloniaEssential\Listeners\General;
 use EloniaCore\EloniaEssential\Listeners\Message;
 use EloniaCore\EloniaEssential\Tasks\AtmTask;
@@ -53,8 +56,12 @@ use EloniaCore\EloniaEssential\Tasks\CombatTask;
 use EloniaCore\EloniaSkyBlock\Skyblock;
 use EloniaCore\EloniaSkyBlock\Utils\ShopManager;
 use pocketmine\entity\Entity;
+use pocketmine\entity\Skin;
 use pocketmine\item\Item;
 use pocketmine\level\Position;
+use pocketmine\nbt\tag\ByteArrayTag;
+use pocketmine\nbt\tag\CompoundTag;
+use pocketmine\nbt\tag\StringTag;
 use pocketmine\Player;
 use pocketmine\Server;
 use pocketmine\utils\Config;
@@ -80,9 +87,16 @@ class Essential{
 	private Config $day;
 	private array $reward = [];
 
+	/**
+	 * @var Config
+	 */
+	private Config $easterEggData;
+
+
 	public function __construct(EloniaCore $core){
 		$this->core = $core;
 		$core->getLogger()->info("§e|§r......EloniaEssential.....§e|");
+		$this->easterEggData = new Config($core->getDataFolder() . 'databases/easterEggData.yml', Config::YAML);
 		$this->initData();
 		$this->initEntities();
 		Server::getInstance()->getPluginManager()->registerEvents(new General($this), $this->core);
@@ -127,7 +141,8 @@ class Essential{
 			new AtmCommand($this->core),
 			new LeaderboardCommand($this->core),
 			new InformationCommand($this->core),
-			new StatCommand($this->core)
+			new StatCommand($this->core),
+			new EastereggCommand($core)
 		]);
 	}
 
@@ -163,6 +178,8 @@ class Essential{
 		Entity::registerEntity(LeaderCredit::class, true, ["credittop"]);
 		Entity::registerEntity(LeaderVote::class, true, ["votetop"]);
 		Entity::registerEntity(LeaderMoney::class, true, ["moneytop"]);
+		Entity::registerEntity(EasterEgg::class, true, ["easteregg"]);
+		Entity::registerEntity(PirateEntity::class, true, ["pirate"]);
 	}
 
 	public static function setSpawn(Position $pos) : void{
@@ -326,4 +343,40 @@ class Essential{
 		$player->sendMessage("§f[§gE§f] Vous avez reçu votre récompense journalière, revenez dans 24H.");
 	}
 
+
+	public function getPieceNbt(Player $player){
+		$path = "EloniaData/skin/piece_skin/";
+		$img = @imagecreatefrompng($path . 'Piece.png');
+		$bytes = '';
+		for ($y = 0; $y < imagesy($img); $y++) {
+			for ($x = 0; $x < imagesx($img); $x++) {
+				$rgba = @imagecolorat($img, $x, $y);
+				$a = ((~((int)($rgba >> 24))) << 1) & 0xff;
+				$r = ($rgba >> 16) & 0xff;
+				$g = ($rgba >> 8) & 0xff;
+				$b = $rgba & 0xff;
+				$bytes .= chr($r) . chr($g) . chr($b) . chr($a);
+			}
+		}
+		@imagedestroy($img);
+		$skin = new Skin('PieceSkin', $bytes, '', 'geometry.Piece' , file_get_contents($path . 'Piece.geo.json'));
+		$nbt = Entity::createBaseNBT($player, null, $player->getYaw(), $player->getPitch());
+		$nbt->setTag(new CompoundTag("Skin", [
+			new StringTag("Name", $skin->getSkinId()),
+			new ByteArrayTag("Data", $skin->getSkinData()),
+			new ByteArrayTag("CapeData", $skin->getCapeData()),
+			new StringTag("GeometryName", $skin->getGeometryName()),
+			new ByteArrayTag("GeometryData", $skin->getGeometryData())
+		]));
+		return $nbt;
+	}
+
+	public function onRecoverEasterEggReward(Player $player){
+		$this->easterEggData->set($player->getName(), 1);
+		$this->easterEggData->save();
+	}
+
+	public function hasRecoverEasterEggReward(Player $player): bool{
+		return $this->easterEggData->get($player->getName());
+	}
 }

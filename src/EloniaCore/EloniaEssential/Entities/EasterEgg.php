@@ -5,8 +5,65 @@ namespace EloniaCore\EloniaEssential\Entities;
 
 
 use pocketmine\entity\Human;
+use pocketmine\item\Item;
+use pocketmine\level\Level;
+use pocketmine\nbt\tag\CompoundTag;
+use pocketmine\Player;
+use pocketmine\Server;
 
 class EasterEgg extends Human
 {
+	protected $gravity = 0;
+
+	public function __construct(Level $level, CompoundTag $nbt){
+		parent::__construct($level, $nbt);
+	}
+
+	public function initializeEntity(){
+		$this->y -= 0.40;
+	}
+
+	public function onInteract(Player $player, Item $itemHand){
+		if($itemHand->getId() === 271 and $player->isOp()){
+			$this->kill();
+			return;
+		}
+		$hasVisitedPirate = false;
+		foreach(Server::getInstance()->getLevels() as $level){
+			foreach($level->getEntities() as $entity){
+				if($entity instanceof PirateEntity){
+					if($entity->hasVisited($player)){
+						$hasVisitedPirate = true;
+						break 2;
+					}
+				}
+			}
+		}
+		if(!$hasVisitedPirate){
+			$player->sendMessage('§cVa voir le pirate pour débloquer la chasse au trésor');
+			return;
+		}
+
+		if($this->hasVisited($player)){
+			$player->sendMessage('§cTu as déjà récupéré ce easter egg');
+			return;
+		}
+		if(!$this->namedtag->hasTag('VisitedPlayer')){
+			$this->namedtag->setString('VisitedPlayer', $player->getName());
+		} else {
+			$visitedPlayer = explode(', ', $this->namedtag->getString('VisitedPlayer'));
+			$visitedPlayer[] = $player->getName();
+			$this->namedtag->setString(implode(', ', $visitedPlayer));
+		}
+		$player->sendMessage('§aTu as bien récupéré ce easter egg');
+    }
+
+    public function hasVisited(Player $player): bool{
+		if(!$this->namedtag->hasTag('VisitedPlayer')){
+			return false;
+		}
+		$visitedPlayer = explode(', ', $this->namedtag->getString('VisitedPlayer'));
+		return in_array($player->getName(), $visitedPlayer);
+	}
 
 }
