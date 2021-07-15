@@ -37,11 +37,12 @@ class ChallengeEvents implements Listener
                             $manager = Challenge::getMineAPI();
                             $challenge = $island->getMineChallenge();
                             $challengeId = explode("-", $challenge)[1];
+							$count = $elonien->getIsland()->getMineChallengeProgression();
                             if ($challengeId != 0) {
                                 if ($manager->getEventChallenge($challenge) === "kill" && $manager->getIdTarget($challenge) == $event->getEntity()->getId()) {
                                     $island->setMineChallengeProgression($island->getMineChallengeProgression() + 1);
-                                    $challengeId = explode("-", $island->getMineChallenge())[1];
-                                    if ($challengeId === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
+                                    //$challengeId = explode("-", $island->getMineChallenge())[1];
+                                    if ($count >= $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                                     Challenge::updateBossBar($player);
                                 }
                             }
@@ -53,7 +54,8 @@ class ChallengeEvents implements Listener
                                 if ($manager->getEventChallenge($challenge) === "kill" && $manager->getIdTarget($challenge) == $event->getEntity()->getId()) {
                                     $island->setNetherChallengeProgression($island->getNetherChallengeProgression() + 1);
                                     $challenge = $island->getNetherChallenge();
-                                    if ($challenge === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
+									$count = $elonien->getIsland()->getNetherChallengeProgression();
+                                    if ($count >= $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                                     Challenge::updateBossBar($player);
                                 }
                             }
@@ -64,8 +66,9 @@ class ChallengeEvents implements Listener
                             if ($island->getRank() !== "...") $challenge = strtolower($island->getRank() . "-" . $challengeId); else $challenge = "no-" . $challengeId;
                             if ($manager->getEventChallenge($challenge) === "kill" && $manager->getIdTarget($challenge) == $event->getEntity()->getId()) {
                                 $island->setIslandChallengeProgression($island->getIslandChallengeProgression() + 1);
-                                $challengeId = explode("-", $challenge)[1];
-                                if ($challengeId === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
+                                //$challengeId = explode("-", $challenge)[1];
+								$count = $elonien->getIsland()->getIslandChallengeProgression();
+                                if ($count >= $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                                 Challenge::updateBossBar($player);
                             }
                             return;

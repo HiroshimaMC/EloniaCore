@@ -4,7 +4,7 @@
 namespace EloniaCore\EloniaBoss;
 
 
-use EloniaCore\EloniaBoss\Commands\SpawnCommand;
+use EloniaCore\EloniaBoss\Commands\SpawnBossCommand;
 use EloniaCore\EloniaBoss\Entities\EloniaBoss;
 use EloniaCore\EloniaBoss\Tasks\SpawnTask;
 use EloniaCore\EloniaCore;
@@ -36,7 +36,7 @@ class Boss
         $this->core = $core;
         $core->getLogger()->info("§e|§r......EloniaBoss..........§e|");
         Server::getInstance()->getCommandMap()->registerAll("Elonia", [
-            new SpawnCommand($core)
+            new SpawnBossCommand($core)
         ]);
         $this->initData();
         Entity::registerEntity(EloniaBoss::class, true, ["EloniaBoss"]);

@@ -157,6 +157,20 @@ class JsonProvider
         ]);
     }
 
+    public function getElonienIslandName(string $username): ?string{
+    	$username = strtolower($username);
+    	$config = $this->getElonienConfig($username);
+    	$islandId = $config->get('island');
+    	if(!$islandId){
+    		return null;
+		}
+		$island = Skyblock::getSkyblock()->getIslandManager()->getIsland($islandId);
+    	if(!$island){
+    		return null;
+		}
+    	return $island->getName();
+	}
+
     private function getIslandConfig(string $islandId): Config
     {
         return new Config($this->skyblock->getCore()->getDataFolder()."SkyBlock/data/island/$islandId.json", Config::JSON);

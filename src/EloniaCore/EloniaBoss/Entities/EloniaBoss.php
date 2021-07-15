@@ -94,17 +94,15 @@ class EloniaBoss extends Monster
     public function updateNametag(): void{
         $name = EloniaCore::getInstance()->getBoss()->getName();
         $msg = str_replace("{vie}", $this->getHealth(), $name);
-        $this->setNameTag($msg);
+        if($this->getNameTag() !== $msg){
+			$this->setNameTag($msg);
+		}
     }
 
     public function checkAndAttackEntity(Entity $player){
         $this->attackEntity($player);
     }
 
-    public function getHealth(): float
-    {
-        return 2500;
-    }
 
     public function getMaxHealth(): int
     {

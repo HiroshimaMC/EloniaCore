@@ -10,7 +10,7 @@ use pocketmine\command\PluginCommand;
 use pocketmine\Player;
 use pocketmine\plugin\Plugin;
 
-class SpawnCommand extends PluginCommand
+class SpawnBossCommand extends PluginCommand
 {
     public function __construct(EloniaCore $core)
     {

@@ -28,7 +28,6 @@ class Kit
     private static function InfoKit(Player $player, $kit): void
     {
         $manager = EloniaCore::getInstance()->getKits();
-        $kitName = strtoupper($kit);
         if ($player->hasPermission("kit.$kit")){
             $form = new SimpleForm(function (Player $player, ?int $data)use($manager, $kit) {
                 if (is_null($data)) return;
@@ -43,7 +42,7 @@ class Kit
             $form->addButton("Récupérer le kit");
             $form->addButton("§4Quitter");
             $form->sendToPlayer($player);
-        }else $player->sendMessage("§f[§gE§f] Ce Kit nécessite le grade $kitName");
+        }else $player->sendMessage("§f[§gE§f] Ce Kit nécessite le grade " .strtoupper($kit));
     }
 
 }

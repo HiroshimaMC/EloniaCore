@@ -50,6 +50,7 @@ use EloniaCore\EloniaEssential\Tasks\AtmTask;
 use EloniaCore\EloniaEssential\Tasks\BroadcastMessage;
 use EloniaCore\EloniaEssential\Tasks\ClearLag;
 use EloniaCore\EloniaEssential\Tasks\CombatTask;
+use EloniaCore\EloniaSkyBlock\Skyblock;
 use EloniaCore\EloniaSkyBlock\Utils\ShopManager;
 use pocketmine\entity\Entity;
 use pocketmine\item\Item;
@@ -238,6 +239,8 @@ class Essential{
 	public static function getStatFor(string $name) : ?array{
 		if(file_exists("EloniaData/players/$name.json")){
 			$data = json_decode(file_get_contents("EloniaData/players/$name.json"), true);
+			$is = Skyblock::getSkyblock()->getProvider()->getElonienIslandName($name);
+
 			return [
 				"name" => $name,
 				"groups" => EloniaCore::getInstance()->getGroups()->getOfflinePlayerGroup($name),

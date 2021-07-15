@@ -94,7 +94,7 @@ class Economy
             if ($data[0] !== null || !is_numeric($data[0])) {
                 if ($data[1] !== null) {
                     $receiver = Server::getInstance()->getPlayer($members[$data[1]]);
-                    self::payMoneyMember($player, $data[0], $receiver);
+                    self::payMoneyMember($player, (int) $data[0], $receiver);
                 } else {
                     $player->sendMessage("No player");
                 }

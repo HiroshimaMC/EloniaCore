@@ -26,7 +26,6 @@ class BossTask extends Task
     {
         if ($this->boss->isAlive()){
             $this->boss->despawn();
-            $this->core->getScheduler()->cancelTask($this->getTaskId());
         }
     }
 

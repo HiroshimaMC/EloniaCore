@@ -18,7 +18,7 @@ class ListenerChat implements Listener
         $msg = $event->getMessage();
         $manager = EloniaCore::getInstance()->getEvents();
         if (!is_null($manager->chat)){
-            if ($msg === $manager->answer){
+            if ($msg === strval($manager->answer)){
                 $manager->chat = null;
                 $somme = mt_rand(500, 3500);
                 Server::getInstance()->broadcastMessage("§cEvents >>§f {$player->getName()} a été le/la premier a trouvé la bonne réponse ({$manager->answer}), il/elle gagne $somme$ !");

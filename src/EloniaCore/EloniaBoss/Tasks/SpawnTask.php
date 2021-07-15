@@ -26,12 +26,13 @@ class SpawnTask extends Task
     {
         $config = EloniaCore::getInstance()->getBoss()->getConfig();
         $date = new \DateTime("now");
+
         foreach ($config->get("heure") as $time){
             $time = explode(":", $time);
             if ($time[0] === $date->format("H") && $time[1] === $date->format("i")){
-                EloniaCore::getInstance()->getBoss()->spawn();
+				EloniaCore::getInstance()->getBoss()->spawn();
                 Server::getInstance()->broadcastMessage("[§gE§f] Un boss vient de spawn, /arene pour s'y tp !");
-                $this->core->getScheduler()->scheduleRepeatingTask(new BossTask($this->core), 20*60*10);
+                $this->core->getScheduler()->scheduleDelayedTask(new BossTask($this->core), 20*60*10);
             }
         }
 
