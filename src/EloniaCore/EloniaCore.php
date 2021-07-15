@@ -302,7 +302,7 @@ class EloniaCore extends PluginBase
         foreach ($this->getSkyblock()->getIslandManager()->getIslands() as $islands){
             $islands->save();
         }
-        $this->getGroups()->saveGroups();
+        //$this->getGroups()->saveGroups();
         /*foreach ($this->getQuest()->getManager()->getQuests() as $quest){
             $quest->save();
         }*/

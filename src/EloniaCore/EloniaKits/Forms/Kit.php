@@ -19,7 +19,7 @@ class Kit
         });
         $form->setTitle("Elonia - Kit");
         foreach ($manager->getKits() as $kit){
-            $status = $manager->getStatusFor($player, strtolower($kit));
+            $status = $manager->getStatusFor($player, $kit);
             $form->addButton("Kit $kit\n$status", -1, "", $kit);
         }
         $form->sendToPlayer($player);
@@ -28,7 +28,7 @@ class Kit
     private static function InfoKit(Player $player, $kit): void
     {
         $manager = EloniaCore::getInstance()->getKits();
-        if ($player->hasPermission("kit.$kit")){
+        if (EloniaCore::getInstance()->getGroups()->hasPermission($player, "kit.$kit")){
             $form = new SimpleForm(function (Player $player, ?int $data)use($manager, $kit) {
                 if (is_null($data)) return;
                 if ($data === 0){
@@ -36,7 +36,7 @@ class Kit
                 }
             });
             $form->setTitle("Elonia - Kit");
-            $status = $manager->getStatusFor($player, strtolower($kit));
+            $status = $manager->getStatusFor($player, $kit);
             $contenu = $manager->getContenuFor($kit);
             $form->setContent("§fStatut: $status\n\n§fContenu: $contenu");
             $form->addButton("Récupérer le kit");

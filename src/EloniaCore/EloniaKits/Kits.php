@@ -150,7 +150,7 @@ class Kits
 
     public function getStatusFor(Player $player, string $kit): string
     {
-        if ($player->hasPermission("kit.$kit")){
+        if (EloniaCore::getInstance()->getGroups()->hasPermission($player, "kit.$kit")){
             if (isset($this->timing[$player->getName()])) {
                 if (isset($this->timing[$player->getName()][$kit])) {
                     if ($this->timing[$player->getName()][$kit] > time()) {

@@ -105,7 +105,7 @@ class Scoreboard
 		Scoreboard::setLine($player, 7, "");
 		Scoreboard::setLine($player, 8, "§7» §gServeur");
 		Scoreboard::setLine($player, 9, "  §fJoueurs: §g{$PlNumber}");
-		Scoreboard::setLine($player, 10, "  §fVoteParty: §d".$votePartyManager->getLastVoteAmount()."/".$votePartyManager->getVoteAmountToStart()."");
+		Scoreboard::setLine($player, 10, "  §fVoteParty: §d".$votePartyManager->getActualVoteAmount()."/".$votePartyManager->getVoteAmountToStart()."");
 		Scoreboard::setLine($player, 11, "  §fPing: §b{$ping}");
 		Scoreboard::setLine($player, 12, "");
 	}

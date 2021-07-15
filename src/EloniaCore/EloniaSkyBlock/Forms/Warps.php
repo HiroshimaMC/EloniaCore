@@ -186,7 +186,7 @@ class Warps
                     $int++;
                 }
                 $island->removeWarpByName($warps[$data[1]]);
-                $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "WARP-DELETE", ["warp" => $warps[$data[0]]]));
+                $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "WARP-DELETE", ["warp" => $warps[$data[1]]]));
             }else{
                 $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "NO-DATA"));
             }

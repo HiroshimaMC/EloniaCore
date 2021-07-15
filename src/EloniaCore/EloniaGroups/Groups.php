@@ -113,6 +113,7 @@ class Groups
 
     public function openGroups(string $NameGroup, string $color, array $permissions = []): void
     {
+    	var_dump($permissions);
         $this->groups[$NameGroup] = new GroupsEntity($this, $NameGroup, $color, $permissions);
     }
 
@@ -133,23 +134,6 @@ class Groups
         }
     }
 
-    public function saveGroups(): void
-    {
-        foreach ($this->groups as $group){
-            $this->saveGroup($group);
-        }
-    }
-
-    public function saveGroup(GroupsEntity $groups): void
-    {
-        $name = strtolower($groups->getName());
-        $path = EloniaCore::getInstance()->getDataFolder()."Groups/data/groups";
-        $FileData = new Config($path . "/$name.yml", Config::YAML);
-        $FileData->set("name", $groups->getName());
-        $FileData->set("permissions", $groups->getPermissions());
-        $FileData->set("color", $groups->getColor());
-        $FileData->save();
-    }
 
     public function getColorGroup(GroupsEntity $group): string
     {

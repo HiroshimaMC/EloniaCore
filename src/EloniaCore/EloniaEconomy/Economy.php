@@ -114,13 +114,13 @@ class Economy
         $form->sendToPlayer($player);
     }
 
-    public static function payMoneyMember(Player $sender, $num, Player $receiver): void
+    public static function payMoneyMember(Player $sender, int $num, Player $receiver): void
     {
         $SenderName = $sender->getName();
         $ReceiverName = $receiver->getName();
         if ($num <= self::getMoneyMember($sender)) {
-            self::remMoneyMember($sender, $num);
-            self::addMoneyMember($receiver, $num);
+            self::remMoneyMember($SenderName, $num);
+            self::addMoneyMember($ReceiverName, $num);
             if (EloniaCore::getInstance()->getTranslate()->getLanguage($sender) == "fr") {
                 $sender->sendMessage("§f[§gE§f] Vous avez envoyé $num à $ReceiverName.");
             } else {
@@ -297,7 +297,7 @@ class Economy
     {
         $name = $player;
         $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/credit.json", Config::JSON);
-        $money = $data->get($name);
+        $money = (int)$data->get($name);
         $data->set($name, $money - $num);
         $data->save();
     }

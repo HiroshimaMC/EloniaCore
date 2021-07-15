@@ -40,13 +40,19 @@ class VotePartyManager implements TaskToDo
      */
     private $timer;
 
-    public function __construct(Loader $loader)
+	/**
+	 * @var int
+	 */
+	private $actualVoteAmount = 0;
+
+	public function __construct(Loader $loader)
     {
         $this->loader = $loader;
         $this->db = $this->loader->getDbManager()->getDatabase($this->database_id);
         $this->resource = $this->loader->getResourceManager()->getResource($this->id);
         $this->initDataBase();
         $this->resetTimer();
+        $this->taskToDo();
     }
 
     private function initDataBase()
@@ -74,12 +80,13 @@ class VotePartyManager implements TaskToDo
         }
         $lastVoteAmount = $this->getLastVoteAmount();
         $replacer = new MessageReplacer();
-        if(($actualVoteAmount = $voteAmount - $lastVoteAmount) < ($voteToParty = $this->resource->get('voteAmountToParty'))){
+		$this->actualVoteAmount = $voteAmount - $lastVoteAmount;
+        if($this->actualVoteAmount < ($voteToParty = $this->resource->get('voteAmountToParty'))){
            Server::getInstance()->broadcastMessage($replacer->replace(
                 $this->resource->get('broadcastVoteParty'),
                 [
                     'prefix' => Core201::$prefix,
-                    'amount' => $voteToParty - $actualVoteAmount
+                    'amount' => $voteToParty - $this->actualVoteAmount
                 ]
             ));
         } else {
@@ -90,6 +97,7 @@ class VotePartyManager implements TaskToDo
                 ]
             ));
             $this->setLastVoteAmount($voteAmount);
+			$this->actualVoteAmount = 0;
             $items = array_map(function ($idMetaAmount){
                 $idMetaAmount = explode(':', $idMetaAmount);
                 return Item::get($idMetaAmount[0], $idMetaAmount[1],$idMetaAmount[2]);
@@ -108,6 +116,10 @@ class VotePartyManager implements TaskToDo
         $resultArr = $result->fetchArray(SQLITE3_ASSOC);
         return $resultArr['voteAmount'] ?? 0;
     }
+
+    public function getActualVoteAmount(){
+		return $this->actualVoteAmount;
+	}
 
     public function getVoteAmountToStart(){
 		return $this->resource->get('voteAmountToParty');

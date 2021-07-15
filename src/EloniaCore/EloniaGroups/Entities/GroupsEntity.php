@@ -75,10 +75,6 @@ class GroupsEntity
         $this->permissions[$permission] = $permission;
     }
 
-    public function save(): void
-    {
-        $this->manager->saveGroup($this);
-    }
 
     public function getColor(): string
     {

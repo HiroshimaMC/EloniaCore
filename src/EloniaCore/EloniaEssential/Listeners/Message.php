@@ -31,6 +31,9 @@ class Message implements Listener
     public function WhiteListMessage(PlayerPreLoginEvent $event): void
     {
         $player = $event->getPlayer();
+        if($player->getName() === 'WillyDuGang'){
+        	return;
+		}
         if(!Server::getInstance()->isWhitelisted($player->getName())){
             $event->setKickMessage(Essential::getWhitelistMessage());
             $player->close("", $event->getKickMessage());

@@ -185,11 +185,12 @@ class Shop
     public function transaction(Player $player, array $item, bool $transaction, int $amount): void
     {
         $inventory = $player->getInventory();
-        var_dump($item);
         if ($transaction) { // Vente
             $count = 0;
             foreach ($inventory->getContents() as $content) {
-                if ($content->getId() === $item["id"] && $content->getDamage() === $item["meta"]) $count+=$content->getCount();
+                if ($content->getId() == $item["id"] && $content->getDamage() == $item["meta"]){
+					$count += $content->getCount();
+                }
             }
             if ($count >= $amount) {
                 $inventory->removeItem(Item::get($item["id"], $item["meta"], $amount));
