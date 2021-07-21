@@ -102,6 +102,7 @@ class BoxAnimation extends Entity
             $reward = $this->getClass()->getRandomItem();
             $count = $reward->getItem()->getCount();
             $itemName = $reward->getItem()->getName();
+
             if($reward->getItem()->isNull() == false){
                 $this->rewardItem = $this->getLevel()->dropItem($this, $reward->getItem(), new Vector3(0, 0, 0), 12000);
 

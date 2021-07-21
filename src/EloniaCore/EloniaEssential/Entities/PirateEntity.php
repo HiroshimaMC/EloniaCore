@@ -57,7 +57,7 @@ class PirateEntity extends Human{
 		} else {
 			$visitedPlayer = explode(', ', $this->namedtag->getString('VisitedPlayer'));
 			$visitedPlayer[] = $player->getName();
-			$this->namedtag->setString(implode(', ', $visitedPlayer));
+			$this->namedtag->setString('VisitedPlayer', implode(', ', $visitedPlayer));
 		}
 		$player->sendMessage('§aTu viens de débloquer la chasse au trésor !');
 	}

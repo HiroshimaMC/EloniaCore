@@ -17,11 +17,14 @@ class EasterEgg extends Human
 
 	public function __construct(Level $level, CompoundTag $nbt){
 		parent::__construct($level, $nbt);
+		$this->setScale(0.75);
+
 	}
 
 	public function initializeEntity(){
-		$this->y -= 0.40;
+		$this->y = $this->getFloorY() - 0.2;
 	}
+
 
 	public function onInteract(Player $player, Item $itemHand){
 		if($itemHand->getId() === 271 and $player->isOp()){
@@ -53,7 +56,7 @@ class EasterEgg extends Human
 		} else {
 			$visitedPlayer = explode(', ', $this->namedtag->getString('VisitedPlayer'));
 			$visitedPlayer[] = $player->getName();
-			$this->namedtag->setString(implode(', ', $visitedPlayer));
+			$this->namedtag->setString('VisitedPlayer', implode(', ', $visitedPlayer));
 		}
 		$player->sendMessage('§aTu as bien récupéré ce easter egg');
     }

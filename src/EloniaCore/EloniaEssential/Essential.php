@@ -41,6 +41,7 @@ use EloniaCore\EloniaEssential\Commands\TimeBoss;
 use EloniaCore\EloniaEssential\Commands\TimeClear;
 use EloniaCore\EloniaEssential\Commands\WarpCommand;
 use EloniaCore\EloniaEssential\Commands\XYZCommand;
+use EloniaCore\EloniaEssential\Entities\DropBox;
 use EloniaCore\EloniaEssential\Entities\EasterEgg;
 use EloniaCore\EloniaEssential\Entities\LeaderCredit;
 use EloniaCore\EloniaEssential\Entities\LeaderKill;
@@ -53,14 +54,21 @@ use EloniaCore\EloniaEssential\Tasks\AtmTask;
 use EloniaCore\EloniaEssential\Tasks\BroadcastMessage;
 use EloniaCore\EloniaEssential\Tasks\ClearLag;
 use EloniaCore\EloniaEssential\Tasks\CombatTask;
+use EloniaCore\EloniaEssential\Tasks\RunTreatmentTask;
+use EloniaCore\EloniaEssential\Tasks\SpawnDropBox;
 use EloniaCore\EloniaSkyBlock\Skyblock;
 use EloniaCore\EloniaSkyBlock\Utils\ShopManager;
+use MihaiChirculete\WorldGuard\WorldGuard;
 use pocketmine\entity\Entity;
 use pocketmine\entity\Skin;
 use pocketmine\item\Item;
 use pocketmine\level\Position;
+use pocketmine\math\Vector3;
 use pocketmine\nbt\tag\ByteArrayTag;
 use pocketmine\nbt\tag\CompoundTag;
+use pocketmine\nbt\tag\DoubleTag;
+use pocketmine\nbt\tag\FloatTag;
+use pocketmine\nbt\tag\ListTag;
 use pocketmine\nbt\tag\StringTag;
 use pocketmine\Player;
 use pocketmine\Server;
@@ -92,6 +100,10 @@ class Essential{
 	 */
 	private Config $easterEggData;
 
+	private WorldGuard $worldguard;
+
+	public array $onTreatmentAreaPlayers = [];
+
 
 	public function __construct(EloniaCore $core){
 		$this->core = $core;
@@ -103,6 +115,8 @@ class Essential{
 		Server::getInstance()->getPluginManager()->registerEvents(new Message($this), $this->core);
 		$core->getScheduler()->scheduleRepeatingTask(new BroadcastMessage($this->broadcastMessage), 20 * 60 * 7);
 		$core->getScheduler()->scheduleRepeatingTask(new AtmTask(), 20 * 60);
+		$core->getScheduler()->scheduleRepeatingTask(new SpawnDropBox(), 20 * 60);
+		$core->getScheduler()->scheduleRepeatingTask(new RunTreatmentTask(), 20 * 60);
 		$core->getScheduler()->scheduleRepeatingTask(new ClearLag($this->clearLagMessage), 20);
 		$core->getScheduler()->scheduleRepeatingTask(new CombatTask(), 20);
 		Server::getInstance()->getCommandMap()->unregister(Server::getInstance()->getCommandMap()->getCommand("list"));
@@ -144,6 +158,12 @@ class Essential{
 			new StatCommand($this->core),
 			new EastereggCommand($core)
 		]);
+		$worldguard = $core->getServer()->getPluginManager()->getPlugin("WorldGuard");
+		if(!$worldguard){
+			$core->getLogger()->warning('WorldGuard plugin not found');
+			$core->onDisable();
+		}
+		$this->worldguard = $worldguard;
 	}
 
 	private function initData() : void{
@@ -180,6 +200,7 @@ class Essential{
 		Entity::registerEntity(LeaderMoney::class, true, ["moneytop"]);
 		Entity::registerEntity(EasterEgg::class, true, ["easteregg"]);
 		Entity::registerEntity(PirateEntity::class, true, ["pirate"]);
+		Entity::registerEntity(DropBox::class, true, ["dropbox"]);
 	}
 
 	public static function setSpawn(Position $pos) : void{
@@ -371,6 +392,33 @@ class Essential{
 		return $nbt;
 	}
 
+	public function getDropBoxNbt(Vector3 $vector3): CompoundTag{
+		$path = "EloniaData/skin/drop_box_skin/";
+		$img = @imagecreatefrompng($path . 'Largage_1.png');
+		$bytes = '';
+		for ($y = 0; $y < imagesy($img); $y++) {
+			for ($x = 0; $x < imagesx($img); $x++) {
+				$rgba = @imagecolorat($img, $x, $y);
+				$a = ((~((int)($rgba >> 24))) << 1) & 0xff;
+				$r = ($rgba >> 16) & 0xff;
+				$g = ($rgba >> 8) & 0xff;
+				$b = $rgba & 0xff;
+				$bytes .= chr($r) . chr($g) . chr($b) . chr($a);
+			}
+		}
+		@imagedestroy($img);
+		$skin = new Skin('DropBoxSkin', $bytes, '', 'geometry.Largage' , file_get_contents($path . 'Largage.geo1.json'));
+		$nbt = Entity::createBaseNBT($vector3);
+		$nbt->setTag(new CompoundTag("Skin", [
+			new StringTag("Name", $skin->getSkinId()),
+			new ByteArrayTag("Data", $skin->getSkinData()),
+			new ByteArrayTag("CapeData", $skin->getCapeData()),
+			new StringTag("GeometryName", $skin->getGeometryName()),
+			new ByteArrayTag("GeometryData", $skin->getGeometryData())
+		]));
+		return $nbt;
+	}
+
 	public function onRecoverEasterEggReward(Player $player){
 		$this->easterEggData->set($player->getName(), 1);
 		$this->easterEggData->save();
@@ -379,4 +427,29 @@ class Essential{
 	public function hasRecoverEasterEggReward(Player $player): bool{
 		return $this->easterEggData->get($player->getName());
 	}
+
+	public function joinTreatmentArea(Player $player){
+		$this->onTreatmentAreaPlayers[$player->getName()] = 0;
+	}
+
+	public function quitTreatementArea(Player $player){
+		unset($this->onTreatmentAreaPlayers[$player->getName()]);
+	}
+
+	public function isOnTreatementArea(Player $player){
+		return isset($this->onTreatmentAreaPlayers[$player->getName()]);
+	}
+
+	public function &getOnTreatmentAreaPlayer(){
+		return $this->onTreatmentAreaPlayers;
+	}
+
+	/**
+	 * @return WorldGuard
+	 */
+	public function getWorldguard(): WorldGuard{
+		return $this->worldguard;
+	}
+
+
 }

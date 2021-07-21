@@ -3,11 +3,16 @@ version: 1.0.0
 author: M.A.T GAMING
 api: 3.0.0
 main: EloniaCore\EloniaCore
+depend: [WorldGuard]
 
 permissions:
   money.admin:
     default: op
-
+commands:
+  test:
+    permission: op
+    usage: /test
+    description: test command
 party:
   -
     name: DropParty

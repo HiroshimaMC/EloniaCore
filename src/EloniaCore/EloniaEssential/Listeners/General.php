@@ -6,6 +6,7 @@ namespace EloniaCore\EloniaEssential\Listeners;
 
 use EloniaCore\EloniaBoss\Entities\EloniaBoss;
 use EloniaCore\EloniaCore;
+use EloniaCore\EloniaEssential\config\TreatmentAreaConfig;
 use EloniaCore\EloniaEssential\Entities\EasterEgg;
 use EloniaCore\EloniaEssential\Entities\PirateEntity;
 use EloniaCore\EloniaEssential\Essential;
@@ -19,6 +20,7 @@ use pocketmine\event\player\PlayerCommandPreprocessEvent;
 use pocketmine\event\player\PlayerDeathEvent;
 use pocketmine\event\player\PlayerInteractEvent;
 use pocketmine\event\player\PlayerJoinEvent;
+use pocketmine\event\player\PlayerMoveEvent;
 use pocketmine\event\player\PlayerQuitEvent;
 use pocketmine\Player;
 use pocketmine\Server;
@@ -26,7 +28,10 @@ use pocketmine\utils\Config;
 
 class General implements Listener
 {
-    public function __construct(Essential $essential)
+
+	private $playerMotionCooldown = [];
+
+	public function __construct(Essential $essential)
     {
     }
 
@@ -169,4 +174,50 @@ class General implements Listener
 		}
 	}
 
+
+	public function moveEvent(PlayerMoveEvent $event){
+    	$essentialManager = EloniaCore::getInstance()->getEssential();
+		if (!$event->getFrom()->equals($event->getTo())) {
+			$player = $event->getPlayer();
+			$regions = $essentialManager->getWorldguard()->getRegionOf($player);
+			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
+			if ($regions === TreatmentAreaConfig::AREA_NAME) {
+				$canJoin = false;
+				$island = $elonien->getIsland();
+				if($island){
+					$rank = $island->getRank();
+					if(in_array($rank, TreatmentAreaConfig::RANKS_CAN_ACCESS)){
+						if($essentialManager->isOnTreatementArea($player)){
+							$essentialManager->joinTreatmentArea($player);
+						}
+						$canJoin = true;
+					}
+				}
+				if(!$canJoin){
+					if (!isset($this->playerMotionCooldown[$player->getName()]) or $this->playerMotionCooldown[$player->getName()] > 3) {
+						$player->setMotion($event->getFrom()->subtract($player->getLocation())->normalize()->multiply(2));
+						$this->playerMotionCooldown[$player->getName()] = 0;
+					} else{
+						$this->playerMotionCooldown[$player->getName()] = $this->playerMotionCooldown[$player->getName()] + 1;
+					}
+				}
+			} else {
+				if($essentialManager->isOnTreatementArea($player)){
+					$essentialManager->quitTreatementArea($player);
+				}
+			}
+		}
+	}
+
+	public function playerQuit(PlayerQuitEvent $event){
+		$player = $event->getPlayer();
+		$playerName = $player->getName();
+		if(isset($this->playerMotionCooldown[$playerName])){
+			unset($this->playerMotionCooldown[$playerName]);
+		}
+		$essentialManager = EloniaCore::getInstance()->getEssential();
+		if($essentialManager->isOnTreatementArea($player)){
+			$essentialManager->quitTreatementArea($player);
+		}
+	}
 }

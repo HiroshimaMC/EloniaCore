@@ -10,6 +10,7 @@ use EloniaCore\EloniaBox\Box;
 use EloniaCore\EloniaChallenge\Challenge;
 use EloniaCore\EloniaChat\EloniaChat;
 use EloniaCore\EloniaEconomy\Economy;
+use EloniaCore\EloniaEssential\Entities\DropBox;
 use EloniaCore\EloniaEssential\Essential;
 use EloniaCore\EloniaEvents\Events;
 use EloniaCore\EloniaGroups\Groups;
@@ -25,6 +26,8 @@ use EloniaCore\EloniaStaff\Staff;
 use EloniaCore\EloniaTranslate\Translate;
 use EloniaCore\EloniaVanilla\Vanilla;
 use EloniaCore\Party\Loader;
+use pocketmine\command\Command;
+use pocketmine\command\CommandSender;
 use pocketmine\plugin\PluginBase;
 use pocketmine\Server;
 use pocketmine\utils\Config;
@@ -326,5 +329,12 @@ class EloniaCore extends PluginBase
 
     public function getPluginConfig(){
     	return new Config($this->getFile() . 'plugin.yml', Config::YAML);
+	}
+
+	public function onCommand(CommandSender $sender, Command $command, string $label, array $args) : bool{
+		if($command->getName()  === 'test'){
+			new DropBox();
+		}
+		return true;
 	}
 }
