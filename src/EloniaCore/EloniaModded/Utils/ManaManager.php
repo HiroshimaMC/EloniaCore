@@ -36,7 +36,6 @@ class ManaManager
     private int $y;
     private int $z;
     public static int $id;
-    private bool $status = false; // true pour faire spawn l'entité (pensez a remettre sur false après)
 
     public function __construct(Modded $modded)
     {
@@ -45,7 +44,16 @@ class ManaManager
         $this->y = 93;
         $this->z = -28;
         self::$id = 0;
-        if ($this->status){
+
+        $lobby = Server::getInstance()->getLevelByName('Lobby');
+        $isAlreadySpawned = false;
+        foreach ($lobby->getEntities() as $entity){
+            if($entity instanceof CauldronEntity){
+                $isAlreadySpawned = true;
+                break;
+            }
+        }
+        if (!$isAlreadySpawned){
             $this->spawnCauldron();
         }
         EloniaCore::getInstance()->getScheduler()->scheduleRepeatingTask(new ManaTask($this), 20*1.5);
