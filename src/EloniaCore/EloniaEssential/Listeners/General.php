@@ -11,6 +11,7 @@ use EloniaCore\EloniaEssential\Entities\EasterEgg;
 use EloniaCore\EloniaEssential\Entities\PirateEntity;
 use EloniaCore\EloniaEssential\Essential;
 use EloniaCore\EloniaSkyBlock\Utils\RanksManager;
+use pocketmine\event\block\BlockBreakEvent;
 use pocketmine\event\block\LeavesDecayEvent;
 use pocketmine\event\entity\EntityDamageByEntityEvent;
 use pocketmine\event\entity\EntityDamageEvent;
@@ -218,6 +219,27 @@ class General implements Listener
 		$essentialManager = EloniaCore::getInstance()->getEssential();
 		if($essentialManager->isOnTreatementArea($player)){
 			$essentialManager->quitTreatementArea($player);
+		}
+	}
+
+	/**
+	 * @param BlockBreakEvent $event
+	 * @priority HIGHEST
+	 */
+	public function onBreak(BlockBreakEvent $event){
+		$player = $event->getPlayer();
+		if (!$event->isCancelled()){
+			$inv = $player->getInventory();
+			$extraDrop = [];
+			foreach($event->getDrops() as $drop) {
+				if(!$inv->canAddItem($drop)){
+					$extraDrop[] = $drop;
+					$player->sendMessage('§cTon inventaire est plein');
+					return;
+				}
+				$inv->addItem($drop);
+			}
+			$event->setDrops($extraDrop);
 		}
 	}
 }

@@ -272,6 +272,7 @@ class IslandAPI
         if (explode("-", $challenge)[1] !== 400){
             $island->setIslandChallenge(1);
             $island->setIslandChallengeProgression(0);
+            $island->save();
         }else{
             $island->sendMessage("§cIslandChat >> §fFélicitation ! Vous avez réalisé les 400 challenges disponible dans la category île ");
         }

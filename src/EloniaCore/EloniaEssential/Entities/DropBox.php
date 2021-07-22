@@ -10,7 +10,6 @@ use pocketmine\entity\Human;
 use pocketmine\event\entity\EntityDamageByEntityEvent;
 use pocketmine\event\entity\EntityDamageEvent;
 use pocketmine\item\Item;
-use pocketmine\level\Explosion;
 use pocketmine\level\Level;
 use pocketmine\level\particle\HugeExplodeSeedParticle;
 use pocketmine\math\Vector3;
@@ -19,50 +18,41 @@ use pocketmine\network\mcpe\protocol\LevelSoundEventPacket;
 use pocketmine\Server;
 
 class DropBox extends Human{
+	
 	protected $gravity = 0.02;
-
-	private const DROPS = [
-		'1:0:10',
-		'2:0:15'
-	];
-
-	private const LEVEL = 'Arrow-0';
-
-	private const POSITION = [
-		'x' => 253,
-		'y' => 150,
-		'z' => 260,
-	];
-
-	private const NAME = "Larguage\n{health} vie(s)";
-
-
-	public const TIME_TO_SPAWN = '20:00';
-
-	public function __construct(?Level $level = null, ?CompoundTag $nbt = null){
+	
+	private string $name;
+	
+	public function __construct(?Level $level = null, ?CompoundTag $nbt = null, ?array $data = null){
+		$this->name = EloniaCore::getInstance()->getEssential()->getDropBoxConfig()->get('dropBoxNameTag');
 		if(!$level || !$nbt){
-			$this->initializeEntity();
+			$this->initializeEntity($data);
 			return;
 		}
 		parent::__construct($level, $nbt);
 	}
 
-	private function initializeEntity(){
-		Server::getInstance()->loadLevel(self::LEVEL);
+	private function initializeEntity(array $data){
+		$xyzLevel = explode(':', $data['position']);
+		$level = Server::getInstance()->getLevelByName($xyzLevel[3]);
+		if(!$level){
+			if(!Server::getInstance()->loadLevel($xyzLevel[3])) return;
+			$level = Server::getInstance()->getLevelByName($xyzLevel[3]);
+		}
 		$this->__construct(
-			Server::getInstance()->getLevelByName(self::LEVEL),
+			$level,
 			EloniaCore::getInstance()->getEssential()->getDropBoxNbt(
-				new Vector3(self::POSITION['x'], self::POSITION['y'], self::POSITION['z'])
+				new Vector3((int)$xyzLevel[0], (int)$xyzLevel[1], (int)$xyzLevel[2])
 			));
 
 		$this->getInventory()->addItem(...array_map(function(string $endodedItem){
 			$explodedItem = explode(':', $endodedItem);
 			return Item::get($explodedItem[0], $explodedItem[1], $explodedItem[2]);
-		}, self::DROPS));
+		}, $data['items']));
 		$this->spawnToAll();
 		$this->setMaxHealth(50);
 		$this->setHealth(50);
-		$this->setNameTag((new MessageReplacer())->replace(self::NAME, [
+		$this->setNameTag((new MessageReplacer())->replace($this->name, [
 			'health' => $this->getHealth()
 		]));
 	}
@@ -72,13 +62,9 @@ class DropBox extends Human{
 		if($this->noDamageTicks > 0){
 			return;
 		}
-		$cause = $source->getCause();
-		$this->gravity === 0.02 && $this->gravity = 0.1;
-		if($cause === EntityDamageEvent::CAUSE_FALL)return;
 		if(!($source instanceof EntityDamageByEntityEvent)) return;
-		$source->setBaseDamage(1);
-		parent::attack($source);
-		$this->setNameTag((new MessageReplacer())->replace(self::NAME, [
+		$this->setHealth($this->getHealth() - 1);
+		$this->setNameTag((new MessageReplacer())->replace($this->name, [
 			'health' => $this->getHealth()
 		]));
 	}

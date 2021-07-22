@@ -4,6 +4,7 @@
 namespace EloniaCore\EloniaEssential\Tasks;
 
 
+use EloniaCore\EloniaCore;
 use EloniaCore\EloniaEssential\Entities\DropBox;
 use pocketmine\scheduler\Task;
 use pocketmine\Server;
@@ -15,10 +16,13 @@ class SpawnDropBox extends Task{
 
 	public function onRun(int $currentTick){
 		$date = new \DateTime("now");
-		$time = explode(":", DropBox::TIME_TO_SPAWN);
-		if ($time[0] === $date->format("H") && $time[1] === $date->format("i")){
-			new DropBox();
-			Server::getInstance()->broadcastMessage('§aUn larguage vient de tomber !');
+
+		$config =EloniaCore::getInstance()->getEssential()->getDropBoxConfig();
+		foreach($config->get('dropBox') as $data){
+			if($data['time'] === $date->format("H"). ':' .$date->format("i")){
+				new DropBox(null, null, $data);
+				Server::getInstance()->broadcastMessage($config->get('messageOnSpawn'));
+			}
 		}
 	}
 }

@@ -104,9 +104,16 @@ class Essential{
 
 	public array $onTreatmentAreaPlayers = [];
 
+	/**
+	 * @var Config
+	 */
+	private Config $dropBoxConfig;
+
 
 	public function __construct(EloniaCore $core){
 		$this->core = $core;
+		$core->saveResource('Essential/dropbox.yml');
+		$this->dropBoxConfig = new Config($core->getDataFolder() . 'Essential/dropbox.yml', Config::YAML);
 		$core->getLogger()->info("§e|§r......EloniaEssential.....§e|");
 		$this->easterEggData = new Config($core->getDataFolder() . 'databases/easterEggData.yml', Config::YAML);
 		$this->initData();
@@ -449,6 +456,13 @@ class Essential{
 	 */
 	public function getWorldguard(): WorldGuard{
 		return $this->worldguard;
+	}
+
+	/**
+	 * @return Config
+	 */
+	public function getDropBoxConfig() : Config{
+		return $this->dropBoxConfig;
 	}
 
 

@@ -333,7 +333,7 @@ class EloniaCore extends PluginBase
 
 	public function onCommand(CommandSender $sender, Command $command, string $label, array $args) : bool{
 		if($command->getName()  === 'test'){
-			new DropBox();
+			new DropBox(null, null, $this->getEssential()->getDropBoxConfig()->get('dropBox')[0]);
 		}
 		return true;
 	}

@@ -43,6 +43,7 @@ class LeaveCommand extends SkyblockCommand
                 $elonien->setRank(RankIds::MEMBER);
                 $elonien->setInChat(false);
                 $elonien->setIslandId(null);
+                $elonien->save();
                 $elonien->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "LEFT-ISLAND"));
                 $leftisland->sendMessage("§cIslandChat >>§f $name a quitté l'île.");
                 $leftisland->remMember($elonien->getOfflineElonien());

@@ -113,7 +113,10 @@ class FarmPartyInstance implements TaskToDo
     {
         $this->setStart(false);
         $this->resetTimer();
-
+        $level = Server::getInstance()->getLevelByName($this->resource->get('world'));
+        if ($level){
+        	Server::getInstance()->unloadLevel($level, true);
+		}
         if (empty($this->playerScore)) {
             Server::getInstance()->broadcastMessage(
                 $this->replacer->replace($this->resource->get('broadcastNoWinner'),
@@ -158,12 +161,14 @@ class FarmPartyInstance implements TaskToDo
             if (intval($hourDay[0]) === $this->hourToStart && intval($hourDay[1]) !== $this->lastDayOfParty) {
                 $this->setStart(true);
                 $this->lastDayOfParty = intval($hourDay[1]);
+
                 Server::getInstance()->broadcastMessage(
                     $this->replacer->replace($this->resource->get('broadcastStart'),
                         [
                             'prefix' => Core201::$prefix,
                         ])
                 );
+                Server::getInstance()->loadLevel($this->resource->get('world'));
             } else {
                 $this->timer--;
                 if ($this->timer <= 0) {

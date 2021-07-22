@@ -7,6 +7,7 @@ namespace EloniaCore\EloniaBox\Listeners;
 use EloniaCore\EloniaBox\Utils\BoxClass;
 use pocketmine\entity\Entity;
 use pocketmine\entity\Human;
+use pocketmine\event\entity\EntityDamageEvent;
 use pocketmine\level\particle\ExplodeParticle;
 use pocketmine\level\particle\HappyVillagerParticle;
 use pocketmine\level\particle\LavaParticle;
@@ -121,4 +122,6 @@ class BoxAnimation extends Entity
         }
         return parent::entityBaseTick($tickDiff);
     }
+
+    public function attack(EntityDamageEvent $source) : void { }
 }

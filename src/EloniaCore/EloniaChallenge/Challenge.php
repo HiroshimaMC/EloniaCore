@@ -58,11 +58,11 @@ class Challenge
                 $number =  self::getMineAPI()->getCountChallenge($ch);
                 $block = self::getMineAPI()->getBlockChallenge($ch);
 				$count = $elonien->getIsland()->getMineChallengeProgression();
-				if($count >= $number){
-					$manager = Challenge::getMineAPI();
-					$manager->sendReward($player, $island, $ch);
-					$count = 0;
-				}
+				//if($count >= $number){
+				//	$manager = Challenge::getMineAPI();
+				//	$manager->sendReward($player, $island, $ch);
+				//	$count = 0;
+				//}
                 $subtitle = "§g$event §f{$number}x §g$block";
                 self::$mineBar->setTitleFor([$player],"§gElonia §f- §gChallenge n°$chId §f- §g{$count}§f/§g$number")->setPercentageFor([$player], $pourcent/100)->setSubTitleFor([$player], $subtitle)->addPlayer($player);
                 return;
@@ -77,11 +77,11 @@ class Challenge
                 $number =  self::getNetherAPI()->getCountChallenge($ch);
                 $block = self::getNetherAPI()->getBlockChallenge($ch);
 				$count = $elonien->getIsland()->getNetherChallengeProgression();
-				if($count >= $number){
-					$manager = Challenge::getNetherAPI();
-					$manager->sendReward($player, $island, $ch);
-					$count = 0;
-				}
+				//if($count >= $number){
+				//	$manager = Challenge::getNetherAPI();
+				//	$manager->sendReward($player, $island, $ch);
+				//	$count = 0;
+				//}
                 $subtitle = "§g$event §f{$number}x §g$block";
                 self::$netherBar->setTitleFor([$player],"§gElonia §f- §gChallenge n°$chId §f- §g{$count}§f/§g$number")->setPercentageFor([$player], $pourcent/100)->setSubTitleFor([$player], $subtitle)->addPlayer($player);
                 return;
@@ -95,11 +95,11 @@ class Challenge
             $number =  self::getIslandAPI()->getCountChallenge($ch);
             $block = self::getIslandAPI()->getBlockChallenge($ch);
 			$count = $elonien->getIsland()->getIslandChallengeProgression();
-            if($count >= $number){
-				$manager = Challenge::getIslandAPI();
-				$manager->sendReward($player, $island, $ch);
-				$count = 0;
-			}
+            //if($count >= $number){
+			//	$manager = Challenge::getIslandAPI();
+			//	$manager->sendReward($player, $island, $ch);
+			//	$count = 0;
+			//}
             $subtitle = "§g$event §f{$number}x §g$block";
             self::$islandBar->setTitleFor([$player],"§gElonia §f- §gChallenge n°$chId §f- §g{$count}§f/§g$number")->setPercentageFor([$player], $pourcent/100)->setSubTitleFor([$player], $subtitle)->addPlayer($player);
         }

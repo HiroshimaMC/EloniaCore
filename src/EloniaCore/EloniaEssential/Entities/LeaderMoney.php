@@ -6,6 +6,9 @@ namespace EloniaCore\EloniaEssential\Entities;
 
 use EloniaCore\EloniaEconomy\Economy;
 use pocketmine\entity\Monster;
+use pocketmine\event\entity\EntityDamageByEntityEvent;
+use pocketmine\event\entity\EntityDamageEvent;
+use pocketmine\Player;
 
 class LeaderMoney extends Monster
 {
@@ -49,4 +52,13 @@ class LeaderMoney extends Monster
         }else $this->tick--;
         return parent::onUpdate($currentTick);
     }
+	public function attack(EntityDamageEvent $source) : void {
+		if(!($source instanceof EntityDamageByEntityEvent))return;
+		$player = $source->getDamager();
+		if(!($player instanceof Player))return;
+		$itemHand = $player->getInventory()->getItemInHand();
+		if($itemHand->getId() === 271 and $player->isOp()){
+			$this->kill();
+		}
+	}
 }
