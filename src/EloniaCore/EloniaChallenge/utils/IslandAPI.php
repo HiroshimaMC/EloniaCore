@@ -4,15 +4,13 @@
 namespace EloniaCore\EloniaChallenge\utils;
 
 
+use EloniaCore\EloniaChallenge\Challenge;
 use EloniaCore\EloniaCore;
 use EloniaCore\EloniaEconomy\Economy;
 use EloniaCore\EloniaSkyBlock\Entities\island\Island;
 use EloniaCore\EloniaSkyBlock\Utils\RanksManager;
-use pocketmine\entity\Entity;
 use pocketmine\item\ItemFactory;
-use pocketmine\level\Level;
 use pocketmine\Player;
-use pocketmine\utils\Config;
 
 class IslandAPI
 {
@@ -270,12 +268,13 @@ class IslandAPI
             RanksManager::giveRank($island, $rank);
         }
         if (explode("-", $challenge)[1] !== 400){
-            $island->setIslandChallenge(1);
+            $island->setIslandChallenge(explode("-", $challenge)[1] + 1);
             $island->setIslandChallengeProgression(0);
             $island->save();
         }else{
             $island->sendMessage("§cIslandChat >> §fFélicitation ! Vous avez réalisé les 400 challenges disponible dans la category île ");
         }
+		Challenge::updateBossBar($player);
     }
 
 

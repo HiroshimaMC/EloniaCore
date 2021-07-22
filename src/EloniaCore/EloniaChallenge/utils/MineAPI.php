@@ -4,6 +4,7 @@
 namespace EloniaCore\EloniaChallenge\utils;
 
 
+use EloniaCore\EloniaChallenge\Challenge;
 use EloniaCore\EloniaCore;
 use EloniaCore\EloniaEconomy\Economy;
 use EloniaCore\EloniaSkyBlock\Entities\island\Island;
@@ -218,6 +219,7 @@ class MineAPI
         }else{
             $island->sendMessage("§cIslandChat >> §fFélicitation ! Vous avez réalisé les 110 challenges disponible dans la category Mine ");
         }
+		Challenge::updateBossBar($player);
     }
 
     public function getRankByName(string $data): array

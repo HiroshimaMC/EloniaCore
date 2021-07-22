@@ -3,7 +3,7 @@
 namespace EloniaCore\Party\event;
 
 use EloniaCore\EloniaCore;
-use EloniaCore\Party\event\highest\OnBreakBlockHighest;
+use EloniaCore\Party\event\normal\OnBreakBlock;
 use pocketmine\event\block\BlockBreakEvent;
 use pocketmine\event\EventPriority;
 use pocketmine\Server;
@@ -31,9 +31,9 @@ class EventFactory
         return [
             [
                 BlockBreakEvent::class,
-                new OnBreakBlockHighest(),
-                EventPriority::HIGHEST,
-                new OnBreakBlockHighest()
+                new OnBreakBlock(),
+                EventPriority::NORMAL,
+                new OnBreakBlock()
             ]
         ];
     }

@@ -4,6 +4,7 @@
 namespace EloniaCore\EloniaChallenge\utils;
 
 
+use EloniaCore\EloniaChallenge\Challenge;
 use EloniaCore\EloniaCore;
 use EloniaCore\EloniaEconomy\Economy;
 use EloniaCore\EloniaSkyBlock\Entities\island\Island;
@@ -145,6 +146,7 @@ class NetherAPI
         } else {
             $island->sendMessage("§cIslandChat >> §fFélicitation ! Vous avez réalisé les 50 challenges disponible dans la category Nether ");
         }
+		Challenge::updateBossBar($player);
     }
 
     private function entityName(?int $getSpawner): string

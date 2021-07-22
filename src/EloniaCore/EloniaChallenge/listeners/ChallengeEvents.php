@@ -40,8 +40,7 @@ class ChallengeEvents implements Listener
                             if ($challengeId != 0) {
                                 if ($manager->getEventChallenge($challenge) === "kill" && $manager->getIdTarget($challenge) == $event->getEntity()->getId()) {
                                     $island->setMineChallengeProgression($island->getMineChallengeProgression() + 1);
-                                    $challengeId = explode("-", $island->getMineChallenge())[1];
-                                    if ($challengeId === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
+
                                     Challenge::updateBossBar($player);
                                 }
                             }
@@ -52,8 +51,6 @@ class ChallengeEvents implements Listener
                             if ($challenge != 0) {
                                 if ($manager->getEventChallenge($challenge) === "kill" && $manager->getIdTarget($challenge) == $event->getEntity()->getId()) {
                                     $island->setNetherChallengeProgression($island->getNetherChallengeProgression() + 1);
-                                    $challenge = $island->getNetherChallenge();
-                                    if ($challenge === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                                     Challenge::updateBossBar($player);
                                 }
                             }
@@ -64,8 +61,6 @@ class ChallengeEvents implements Listener
                             if ($island->getRank() !== "...") $challenge = strtolower($island->getRank() . "-" . $challengeId); else $challenge = "no-" . $challengeId;
                             if ($manager->getEventChallenge($challenge) === "kill" && $manager->getIdTarget($challenge) == $event->getEntity()->getId()) {
                                 $island->setIslandChallengeProgression($island->getIslandChallengeProgression() + 1);
-                                $challengeId = explode("-", $challenge)[1];
-                                if ($challengeId === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                                 Challenge::updateBossBar($player);
                             }
                             return;
@@ -90,8 +85,6 @@ class ChallengeEvents implements Listener
                     if ($challengeId != 0) {
                         if ($manager->getEventChallenge($challenge) === "place" && $manager->getIdTarget($challenge) == $event->getItem()->getId() . ":" . $event->getItem()->getDamage()) {
                             $island->setMineChallengeProgression($island->getMineChallengeProgression() + 1);
-                            $challengeId = explode("-", $island->getMineChallenge())[1];
-                            if ($challengeId === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                             Challenge::updateBossBar($player);
                         }
                     }
@@ -102,8 +95,6 @@ class ChallengeEvents implements Listener
                     if ($challenge != 0) {
                         if ($manager->getEventChallenge($challenge) === "place" && $manager->getIdTarget($challenge) == $event->getItem()->getId() . ":" . $event->getItem()->getDamage()) {
                             $island->setNetherChallengeProgression($island->getNetherChallengeProgression() + 1);
-                            $challenge = $island->getNetherChallenge();
-                            if ($challenge === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                             Challenge::updateBossBar($player);
                         }
                     }
@@ -114,8 +105,6 @@ class ChallengeEvents implements Listener
                     if ($island->getRank() !== "...") $challenge = strtolower($island->getRank() . "-" . $challengeId); else $challenge = "no-" . $challengeId;
                     if ($manager->getEventChallenge($challenge) === "place" && $manager->getIdTarget($challenge) == $event->getItem()->getId() . ":" . $event->getItem()->getDamage()) {
                         $island->setIslandChallengeProgression($island->getIslandChallengeProgression() + 1);
-                        $challengeId = explode("-", $challenge)[1];
-                        if ($challengeId === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                         Challenge::updateBossBar($player);
                     }
                     return;
@@ -138,8 +127,6 @@ class ChallengeEvents implements Listener
                     if ($challengeId != 0) {
                         if ($manager->getEventChallenge($challenge) === "break" && $manager->getIdTarget($challenge) == $event->getItem()->getId() . ":" . $event->getItem()->getDamage()) {
                             $island->setMineChallengeProgression($island->getMineChallengeProgression() + 1);
-                            $challengeId = explode("-", $challenge)[1];
-                            if ($challengeId === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                             Challenge::updateBossBar($player);
                         }
                     }
@@ -150,8 +137,6 @@ class ChallengeEvents implements Listener
                     if ($challenge != 0) {
                         if ($manager->getEventChallenge($challenge) === "break" && $manager->getIdTarget($challenge) == $event->getItem()->getId() . ":" . $event->getItem()->getDamage()) {
                             $island->setNetherChallengeProgression($island->getNetherChallengeProgression() + 1);
-                            $challenge = $island->getNetherChallenge();
-                            if ($challenge === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                             Challenge::updateBossBar($player);
                         }
                     }
@@ -162,8 +147,6 @@ class ChallengeEvents implements Listener
                     if ($island->getRank() !== "...") $challenge = strtolower($island->getRank() . "-" . $challengeId); else $challenge = "no-" . $challengeId;
                     if ($manager->getEventChallenge($challenge) === "break" && $manager->getIdTarget($challenge) == $event->getItem()->getId() . ":" . $event->getItem()->getDamage()) {
                         $island->setIslandChallengeProgression($island->getIslandChallengeProgression() + 1);
-                        $challengeId = explode("-", $challenge)[1];
-                        if ($challengeId === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                         Challenge::updateBossBar($player);
                     }
                     return;
@@ -188,8 +171,6 @@ class ChallengeEvents implements Listener
                         if ($challengeId != 0) {
                             if ($manager->getEventChallenge($challenge) === "craft" && $manager->getIdTarget($challenge) == $item->getId() . ":" . $item->getDamage()) {
                                 $island->setMineChallengeProgression($island->getMineChallengeProgression() + 1);
-                                $challengeId = explode("-", $challenge)[1];
-                                if ($challengeId === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                                 Challenge::updateBossBar($player);
                             }
                         }
@@ -200,8 +181,6 @@ class ChallengeEvents implements Listener
                         if ($challenge != 0) {
                             if ($manager->getEventChallenge($challenge) === "craft" && $manager->getIdTarget($challenge) == $item->getId() . ":" . $item->getDamage()) {
                                 $island->setNetherChallengeProgression($island->getNetherChallengeProgression() + 1);
-                                $challenge = $island->getNetherChallenge();
-                                if ($challenge === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                                 Challenge::updateBossBar($player);
                             }
                         }
@@ -212,8 +191,6 @@ class ChallengeEvents implements Listener
                         if ($island->getRank() !== "...") $challenge = strtolower($island->getRank() . "-" . $challengeId); else $challenge = "no-" . $challengeId;
                         if ($manager->getEventChallenge($challenge) === "craft" && $manager->getIdTarget($challenge) == $item->getId() . ":" . $item->getDamage()) {
                             $island->setIslandChallengeProgression($island->getIslandChallengeProgression() + 1);
-                            $challengeId = explode("-", $challenge)[1];
-                            if ($challengeId === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                             Challenge::updateBossBar($player);
                         }
                         return;
@@ -241,8 +218,6 @@ class ChallengeEvents implements Listener
                                 if ($challengeId != 0) {
                                     if ($manager->getEventChallenge($challenge) === "smelt" && $manager->getIdTarget($challenge) == $item->getId() . ":" . $item->getDamage()) {
                                         $island->setMineChallengeProgression($island->getMineChallengeProgression() + 1);
-                                        $challengeId = explode("-", $challenge)[1];
-                                        if ($challengeId === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                                         Challenge::updateBossBar($player);
                                     }
                                 }
@@ -253,8 +228,6 @@ class ChallengeEvents implements Listener
                                 if ($challenge != 0) {
                                     if ($manager->getEventChallenge($challenge) === "smelt" && $manager->getIdTarget($challenge) == $item->getId() . ":" . $item->getDamage()) {
                                         $island->setNetherChallengeProgression($island->getNetherChallengeProgression() + 1);
-                                        $challenge = $island->getNetherChallenge();
-                                        if ($challenge === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                                         Challenge::updateBossBar($player);
                                     }
                                 }
@@ -265,8 +238,7 @@ class ChallengeEvents implements Listener
                                 if ($island->getRank() !== "...") $challenge = strtolower($island->getRank() . "-" . $challengeId); else $challenge = "no-" . $challengeId;
                                 if ($manager->getEventChallenge($challenge) === "smelt" && $manager->getIdTarget($challenge) == $item->getId() . ":" . $item->getDamage()) {
                                     $island->setIslandChallengeProgression($island->getIslandChallengeProgression() + 1);
-                                    $challengeId = explode("-", $challenge)[1];
-                                    if ($challengeId === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
+
                                     Challenge::updateBossBar($player);
                                 }
                                 return;
@@ -293,7 +265,7 @@ class ChallengeEvents implements Listener
                         if ($manager->getEventChallenge($challenge) === "eat" && $manager->getIdTarget($challenge) == $item->getId() . ":" . $item->getDamage()) {
                             $island->setMineChallengeProgression($island->getMineChallengeProgression() + 1);
                             $challengeId = explode("-", $challenge)[1];
-                            if ($challengeId === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
+                            
                             Challenge::updateBossBar($player);
                         }
                     }
@@ -304,8 +276,6 @@ class ChallengeEvents implements Listener
                     if ($challenge != 0) {
                         if ($manager->getEventChallenge($challenge) === "eat" && $manager->getIdTarget($challenge) == $item->getId() . ":" . $item->getDamage()) {
                             $island->setNetherChallengeProgression($island->getNetherChallengeProgression() + 1);
-                            $challenge = $island->getNetherChallenge();
-                            if ($challenge === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                             Challenge::updateBossBar($player);
                         }
                     }
@@ -316,8 +286,6 @@ class ChallengeEvents implements Listener
                     if ($island->getRank() !== "...") $challenge = strtolower($island->getRank() . "-" . $challengeId); else $challenge = "no-" . $challengeId;
                     if ($manager->getEventChallenge($challenge) === "eat" && $manager->getIdTarget($challenge) == $item->getId() . ":" . $item->getDamage()) {
                         $island->setIslandChallengeProgression($island->getIslandChallengeProgression() + 1);
-                        $challengeId = explode("-", $challenge)[1];
-                        if ($challengeId === $manager->getCountChallenge($challenge)) $manager->sendReward($player, $island, $challenge);
                         Challenge::updateBossBar($player);
                     }
                     return;

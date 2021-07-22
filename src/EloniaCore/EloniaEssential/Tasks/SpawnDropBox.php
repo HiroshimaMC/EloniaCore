@@ -18,11 +18,11 @@ class SpawnDropBox extends Task{
 		$date = new \DateTime("now");
 
 		$config =EloniaCore::getInstance()->getEssential()->getDropBoxConfig();
-		foreach($config->get('dropBox') as $data){
-			if($data['time'] === $date->format("H"). ':' .$date->format("i")){
+		if($config->get('time') === $date->format("H"). ':' .$date->format("i")){
+			foreach($config->get('dropBox') as $data){
 				new DropBox(null, null, $data);
-				Server::getInstance()->broadcastMessage($config->get('messageOnSpawn'));
 			}
+			Server::getInstance()->broadcastMessage($config->get('messageOnSpawn'));
 		}
 	}
 }
