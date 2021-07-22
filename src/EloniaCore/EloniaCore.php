@@ -290,7 +290,7 @@ class EloniaCore extends PluginBase
         $this->vanilla = new Vanilla($this);
         $this->kits = new Kits($this);
         $this->mob = new Mob($this);
-        $this->mine = new Mine($this);
+        #$this->mine = new Mine($this);
         $this->shop = new Shop($this);
         $this->box = new Box($this);
         $this->events = new Events($this);

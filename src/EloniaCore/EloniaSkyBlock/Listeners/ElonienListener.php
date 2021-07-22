@@ -5,12 +5,14 @@ namespace EloniaCore\EloniaSkyBlock\Listeners;
 
 
 use EloniaCore\EloniaChallenge\Challenge;
+use EloniaCore\EloniaCore;
 use EloniaCore\EloniaSkyBlock\Entities\elonien\ElonienManager;
 use EloniaCore\EloniaSkyBlock\Skyblock;
 use EloniaCore\EloniaSkyBlock\Utils\ChallengeManager;
 use EloniaCore\EloniaSkyBlock\Utils\ShopManager;
 use pocketmine\event\block\BlockBreakEvent;
 use pocketmine\event\block\BlockPlaceEvent;
+use pocketmine\event\entity\EntityDamageByEntityEvent;
 use pocketmine\event\entity\EntityDeathEvent;
 use pocketmine\event\inventory\CraftItemEvent;
 use pocketmine\event\inventory\InventoryTransactionEvent;
@@ -58,4 +60,35 @@ class ElonienListener implements Listener
                 ShopManager::$players[$player][$block->getId().":".$block->getDamage()] = $amount+1;
         }
     }
+
+    public function onDamage(EntityDamageByEntityEvent $event){
+    	$damager = $event->getDamager();
+    	$victim = $event->getEntity();
+
+    	foreach([$damager, $victim] as $player){
+    		if(!($player instanceof Player)) return;
+		}
+
+    	$damagerElonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($damager);
+    	$victimElonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($victim);
+
+    	$damagerIsland = $damagerElonien->getIsland();
+    	$victimIsland = $victimElonien->getIsland();
+
+    	$canAttack = true;
+
+    	if($damagerIsland and $victimIsland){
+    		$victimIslandId = $victimIsland->getIdentifier();
+    		if(
+    			$damagerIsland->getIdentifier() === $victimIslandId or
+				$damagerIsland->getAlly()['id'] === $victimIslandId
+			){
+    			$canAttack = false;
+			}
+		}
+
+    	if(!$canAttack){
+    		$event->setCancelled();
+		}
+	}
 }
