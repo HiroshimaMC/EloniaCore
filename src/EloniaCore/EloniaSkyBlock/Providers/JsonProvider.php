@@ -171,7 +171,7 @@ class JsonProvider
     	return $island->getName();
 	}
 
-    private function getIslandConfig(string $islandId): Config
+    public function getIslandConfig(string $islandId): Config
     {
         return new Config($this->skyblock->getCore()->getDataFolder()."SkyBlock/data/island/$islandId.json", Config::JSON);
     }

@@ -127,9 +127,21 @@ class Island
         $this->desc = $desc;
     }
 
-    public function getMembers(): array {
+    public function getMembers(bool $reload = true): array {
+		if($reload){
+			$this->reloadCacheMembers();
+		}
         return $this->members;
     }
+
+    private function reloadCacheMembers(){
+		$config = Skyblock::getSkyblock()->getProvider()->getIslandConfig($this->identifier);
+		$members = [];
+		foreach ($config->get("members", []) as $username) {
+			$members[] = Skyblock::getSkyblock()->getElonienManager()->getOfflineSession($username);
+		}
+		$this->members = $members;
+	}
 
     public function getPlayersOnline(): array {
         return $this->level->getPlayers();
@@ -237,6 +249,7 @@ class Island
         $pos = $elonien->getPlayer();
         if ($elonien->getIsland() === $this){
             if ((min(GeneratorManager::getPos1X($this), GeneratorManager::getPos2X($this)) <= $pos->getX()) && (max(GeneratorManager::getPos1X($this), GeneratorManager::getPos2X($this)) >= $pos->getX()) && (min(GeneratorManager::getPos1Z($this), GeneratorManager::getPos2Z($this)) <= $pos->getZ()) && (max(GeneratorManager::getPos1Z($this), GeneratorManager::getPos2Z($this)) >= $pos->getZ())){
+            	var_dump(PermManager::hasPerm($elonien->getPlayer(), "place"));
                 return PermManager::hasPerm($elonien->getPlayer(), "place");
             }else{
                 $elonien->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "AREA"));
@@ -314,7 +327,7 @@ class Island
 
     public function updateMembers(): void
     {
-        foreach($this->getElonienOnline() as $member) {
+		foreach($this->getElonienOnline() as $member) {
             if($member->getIsland() !== $this) {
                 unset($this->members[$member->getLowerCaseName()]);
             }
