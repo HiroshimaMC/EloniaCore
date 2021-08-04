@@ -28,8 +28,8 @@ class Visit
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Iles - Skyblock");
-            $form->setContent("§gListe des iles à visiter");
+            $form->setTitle("Elonia | Visiter");
+            $form->setContent("§g> §fListe des île à visiter");
             $form->addButton("Chercher une île", 0, "textures/ui/loop", "search");
             foreach (Skyblock::getSkyblock()->getIslandManager()->getIslands() as $island) {
                 if (!$island->isLocked()) {
@@ -38,8 +38,8 @@ class Visit
                 }
             }
         }else{
-            $form->setTitle("Elonia - Island - Skyblock");
-            $form->setContent("§gList of online island");
+            $form->setTitle("Elonia | Visit");
+            $form->setContent("§g> §fList of islands to visit");
             $form->addButton("Search a island", 0, "textures/ui/loop", "search");
             foreach (Skyblock::getSkyblock()->getIslandManager()->getIslands() as $island) {
                 if (!$island->isLocked()) {
@@ -76,12 +76,12 @@ class Visit
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr"){
-            $form->setTitle("Elonia - Visiter - Skyblock");
-            $form->addLabel("§gDéfinissez le nom d'un des joueurs de l'île en question.");
+            $form->setTitle("Elonia | Visiter");
+            $form->addLabel("§g> §fRentrer le nom d'un des joueurs de l'île en question.");
             $form->addInput("Nom du joueur");
         }else{
-            $form->setTitle("Elonia - Visit - Skyblock");
-            $form->addInput("Name of player");
+            $form->setTitle("Elonia | Visit");
+            $form->addInput("§g> §fEnter the name of one of the players from the island in question");
         }
         $form->sendToPlayer($player);
     }

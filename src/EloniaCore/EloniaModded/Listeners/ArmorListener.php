@@ -155,7 +155,7 @@ class ArmorListener implements Listener
             if ($damager instanceof MercureBoss) {
                 $ownerboss = $damager->getPlayer();
                 $ownerboss->addEffect(new EffectInstance(Effect::getEffect(Effect::REGENERATION), 3 * 20));
-                $ownerboss->sendPopup("§cVotre Gnome a tué un joueur !");
+                $ownerboss->sendPopup("§dVotre Gnome a tué un joueur !");
             }
             if ($this->hasMercureBoss($victim) !== false){
                 $MercureBoss = $this->hasMercureBoss($victim);
@@ -173,7 +173,7 @@ class ArmorListener implements Listener
         $entity = $event->getEntity();
         if ($entity instanceof MercureBoss){
             $player = $entity->getPlayer();
-            $player->sendPopup("§cVotre Gnome est mort au combat !");
+            $player->sendPopup("§dVotre Gnome est mort au combat !");
             unset(Modded::$MercureBoss[$player->getName()]);
         }
     }
@@ -207,17 +207,17 @@ class ArmorListener implements Listener
                         $nbt->setTag($skinTag);
                         $entity = Entity::createEntity("MercureBoss", $player->getLevel(), $nbt, $player);
                         if ($entity instanceof MercureBoss) {
-                            #$entity->setSkin(new Skin("BossSkin", $skin[0], "", "geometry.mercureBoss", $skin[1]));
-                            #$entity->sendSkin();
-                            $entity->setHealth(20);
-                            $entity->setMaxHealth(20);
+                            $entity->setSkin(new Skin("BossSkin", $skin[0], "", "geometry.Gnome", $skin[1]));
+                            $entity->sendSkin();
+                            $entity->setHealth(30);
+                            $entity->setMaxHealth(150);
                             $entity->setScale(1);
                             $entity->spawnToAll();
                             $entity->setPlayer($player);
                             $entity->sendData($entity->getViewers());
                         }
                         Modded::$MercureBoss[$player->getName()] = $entity->getId();
-                        $player->sendTip("§cUn Gnome est apparu pour vous aider !");
+                        $player->sendTip("§dVotre gnome est apparus !");
                     }
                 }
             }

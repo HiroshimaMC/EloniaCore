@@ -29,6 +29,11 @@ class SwordMercure extends TieredTool
         return 1;
     }
 
+    public function getAttackPoints(): int
+    {
+        return 24;
+    }
+
     protected function getBaseMiningEfficiency(): float
     {
         return parent::getBaseMiningEfficiency() * 1.5;
@@ -49,7 +54,7 @@ class SwordMercure extends TieredTool
 
     public function applyDamage(int $amount): bool
     {
-        return parent::applyDamage(1);
+        return parent::applyDamage(24);
     }
 
 }

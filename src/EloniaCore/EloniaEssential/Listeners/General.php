@@ -23,6 +23,8 @@ use pocketmine\event\player\PlayerInteractEvent;
 use pocketmine\event\player\PlayerJoinEvent;
 use pocketmine\event\player\PlayerMoveEvent;
 use pocketmine\event\player\PlayerQuitEvent;
+use pocketmine\event\player\PlayerToggleFlightEvent;
+use pocketmine\network\mcpe\protocol\types\GameMode;
 use pocketmine\Player;
 use pocketmine\Server;
 use pocketmine\utils\Config;
@@ -53,6 +55,16 @@ class General implements Listener
         }
     }
 
+    public function onFLy(PlayerToggleFlightEvent $event): void
+    {
+        if ($event->getPlayer()->getLevel()->getName() === "Lobby"){
+            if ($event->getPlayer()->getGamemode() !== GameMode::CREATIVE){
+                $event->setCancelled(true);
+            }
+            $event->getPlayer()->sendMessage("§cLe fly n'est pas autorisée dans le spawn.");
+        }
+    }
+
     public function onQuit(PlayerQuitEvent $event): void
     {
         $name = $event->getPlayer()->getName();
@@ -65,9 +77,11 @@ class General implements Listener
     public function EntityDamageEvent(EntityDamageByEntityEvent $event): void
     {
         if (!$event->isCancelled()){
-            if ($event->getDamager() instanceof Player && $event->getEntity() instanceof Player) {
-                foreach ([$event->getDamager(), $event->getEntity()] as $entity){
-                    Essential::setInCombat($entity);
+            if ($event->getDamager()->getLevel()->getName() === "Arene"){
+                if ($event->getDamager() instanceof Player && $event->getEntity() instanceof Player) {
+                    foreach ([$event->getDamager(), $event->getEntity()] as $entity) {
+                        Essential::setInCombat($entity);
+                    }
                 }
             }
         }

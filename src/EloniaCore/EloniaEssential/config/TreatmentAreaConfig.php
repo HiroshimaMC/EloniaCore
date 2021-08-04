@@ -3,7 +3,7 @@
 namespace EloniaCore\EloniaEssential\config;
 
 class TreatmentAreaConfig{
-	public const AREA_NAME = 'area';
+	public const AREA_NAME = 'Treatment';
 
 	public const RANKS_CAN_ACCESS = [
 		'Knight',
@@ -23,5 +23,5 @@ class TreatmentAreaConfig{
 
 	public const START_ITEM = '468:0';
 
-	public const FINAL_ITEM = '443:0';
+	public const FINAL_ITEM = '433:0';
 }

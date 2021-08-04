@@ -225,9 +225,7 @@ class ModdedListener implements Listener
             }else{
                 $player->sendMessage("§f[§cE§f] §cCette bouteille d'expérience ne contient aucun niveaux d'expérience.");
                 $player->getInventory()->removeItem(Item::get(Item::EXPERIENCE_BOTTLE, 0, 1));
-                if ($player->isOp()){
-                    $player->addXpLevels(100);
-                }
+                    $player->addXp(rand(3, 10));
             }
             return;
         }

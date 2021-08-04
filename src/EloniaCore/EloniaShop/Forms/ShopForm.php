@@ -54,7 +54,7 @@ class ShopForm
         $form->setTitle("Elonia - Shop");
         $form->addLabel("§gItem:§f {$item["name"]}\n§gPrix:§f {$item["buy"]}/u\n§gVente:§f {$item["sell"]}/u");
         $form->addToggle("Acheter/Vendre", false);
-        $form->addSlider("Quantité", 1, 10000, -1, 1);
+        $form->addSlider("Quantité", 1, 2304, -1, 1);
         $form->sendToPlayer($player);
     }
 }

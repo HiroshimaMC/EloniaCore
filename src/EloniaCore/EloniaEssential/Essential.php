@@ -145,7 +145,7 @@ class Essential{
 			new ListCommand("list"),
 			new ClearCommand($this->core),
 			new EchangeRoom($this->core),
-			new EndCommand($this->core),
+			#new EndCommand($this->core),
 			new TimeBoss($this->core),
 			new RepairCommand($this->core),
 			new RepairAllCommand($this->core),

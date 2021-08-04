@@ -12,7 +12,7 @@ class LeggingMercure extends GoldLeggings
 {
     public function getMaxDurability(): int
     {
-        return 2500;
+        return 15000;
     }
 
     public function isUnbreakable(): bool

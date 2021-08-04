@@ -66,14 +66,14 @@ class Economy
         });
         $money = self::getMoneyMember($player);
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Money - Skyblock");
-            $form->setContent("§gVotre argent: $money ");
+            $form->setTitle("Elonia | Monnaie");
+            $form->setContent("§g> §fVotre argent:§g $money ");
             $form->addButton("Payer un joueur");
-            $form->addButton("Top Money");
+            $form->addButton("Top Monnaie");
             $form->addButton("§4Quitter");
         } else {
-            $form->setTitle("Elonia - Money - Skyblock");
-            $form->setContent("§gYour money: $money ");
+            $form->setTitle("Elonia | Money");
+            $form->setContent("§g> §fYour money:§g $money ");
             $form->addButton("Pay a player");
             $form->addButton("Top Money");
             $form->addButton("§4Exit");
@@ -103,11 +103,11 @@ class Economy
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Payer un joueur - Skyblock");
+            $form->setTitle("Elonia | Payer un Joueur");
             $form->addInput("Montant");
             $form->addDropdown("Joueurs", $members);
         } else {
-            $form->setTitle("Elonia - Pay a player - Skyblock");
+            $form->setTitle("Elonia | Pay a player");
             $form->addInput("Amount");
             $form->addDropdown("Players", $members);
         }
@@ -183,16 +183,16 @@ class Economy
             if (!isset($data)) return;
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $f->setTitle("Elonia - Top Money - Skyblock");
-            $f->setContent("§gTop 10 des joueurs les plus riches.");
+            $f->setTitle("Elonia | Top Monnaie");
+            $f->setContent("§g> §fTop 10 des joueurs les plus riches.");
             foreach ($data as $TopName => $money) {
                 if ($TopMoney == 11) break;
                 $f->addButton("§g$TopName - Top $TopMoney\n§8$money ");
                 $TopMoney++;
             }
         } else {
-            $f->setTitle("Elonia - Top Money - Skyblock");
-            $f->setContent("§gTop 10 richest players");
+            $f->setTitle("Elonia | Top Money");
+            $f->setContent("§g> §fTop 10 richest players");
             foreach ($data as $TopName => $money) {
 
 

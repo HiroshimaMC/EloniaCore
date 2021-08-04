@@ -33,7 +33,8 @@ class Ally
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Alliance - Skyblock");
+            $form->setTitle("Elonia | Alliance");
+            $form->setcontent("§g> §fVous souhaitez faire une alliance avec une autre île ?\nCliquez alors sur le bouton ci dessou !");
             $form->addButton("§8Proposez une alliance", 0,"textures/ui/plus", "ally-propose");
             foreach ($island->getAllyinvitation() as $item => $value){
                 Skyblock::getSkyblock()->getProvider()->loadIsland($item);
@@ -41,7 +42,8 @@ class Ally
                 $form->addButton("§8Demande d'aliance\n§g$islandname", 0,"textures/ui/ally", $item);
             }
         }else{
-            $form->setTitle("Elonia - Alliance - Skyblock");
+            $form->setTitle("Elonia | Ally");
+            $form->setcontent("§g> §fDo you want to make an alliance with another island?\nClick on the button below!");
             $form->addButton("§8Invite to a ally", 0,"textures/ui/plus", "ally-propose");
             foreach ($island->getAllyinvitation() as $item => $value){
                 $islandname = Skyblock::getSkyblock()->getIslandManager()->getIsland($item)->getName();
@@ -80,14 +82,14 @@ class Ally
             $hours = $hours["H"]-$send["H"]."H";
         }
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Alliance - Skyblock");
+            $form->setTitle("Elonia | Alliance");
             $form->setContent("§gNom: §f$name\n§gDurée: §f$hours\n§gPermissions:\n  - Casser => $break\n  - Placer => $place\n  - Interagir => $interact");
             $form->addButton("Accepter");
             $form->addButton("Refuser");
 
         }else{
-            $form->setTitle("Elonia - Alliance - Skyblock");
-            $form->setContent("§gName: §f$name\n§gTime: §f$hours\n§gPermissions:\n  - break => $break\n  - place => $place\n  - interact => $interact");
+            $form->setTitle("Elonia | Ally");
+            $form->setContent("§gName: §f$name\n§gTime: §f$hours\n§gPermissions:\n  - break => $break\n  - Place => $place\n  - Interact => $interact");
             $form->addButton("Accept");
             $form->addButton("Decline");
         }
@@ -157,15 +159,15 @@ class Ally
 
         }
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Alliances - SkyBlock");
-            $form->addLabel("§gChoisissez l'ile avec laquelle vous voulez faire une alliance.");
+            $form->setTitle("Elonia | Alliance");
+            $form->addLabel("§g> §fChoisissez l'ile avec laquelle vous voulez faire une alliance.");
             $form->addDropdown("§8Iles", $islands);
             $form->addStepSlider("Durée (en heure)", ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "illimiter"]);
         } else {
-            $form->setTitle("Elonia - Ally  - SkyBlock");
-            $form->addLabel("§gChoose the island you want to make an ally");
+            $form->setTitle("Elonia | Ally");
+            $form->addLabel("§g> §fChoose the island you want to make an ally");
             $form->addDropdown("§8Islands", $islands);
-            $form->addStepSlider("Timing (in hours)", ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "illimiter"], "1", );
+            $form->addStepSlider("Timing (in hours)", ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "unlimited"], "1", );
         }
         $form->sendToPlayer($player);
     }
@@ -209,13 +211,13 @@ class Ally
             $hours = $hours["H"]-$send["H"]."H";
         }
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Alliance - Skyblock");
+            $form->setTitle("Elonia | Alliance");
             $form->setContent("§gNom de l'ile allié: §f$name\n§gTemp restant: §f$hours\n§gPermission:\n  Casser: $break\n  §gPlacer: §f$place\n  §gInterragir: §f$interact");
             $form->addButton("Se téléporter à leur île");
             $form->addButton("Quitter l'alliance");
         }else{
-            $form->setTitle("Elonia - Alliance - Skyblock");
-            $form->setContent("§gName of ally island: §f$name\n§gRemaining time: §f$hours\n§gPermission:\n  break: §f$break\n  §gplace: §f$place\n  §ginteract: §f$interact");
+            $form->setTitle("Elonia | Ally");
+            $form->setContent("§gName of ally island: §f$name\n§gRemaining time: §f$hours\n§gPermission:\n  Break: §f$break\n  §gPlace: §f$place\n  §gInteract: §f$interact");
             $form->addButton("Teleport to their island");
             $form->addButton("Quit the ally");
 
@@ -255,17 +257,17 @@ class Ally
 
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Aliance - SkyBlock");
-            $form->addLabel("§gSélectionnez les permissions !");
-            $form->addToggle("Casser des blocks");
-            $form->addToggle("Placer des blocks");
-            $form->addToggle("Interragir (coffres, portes...)");
+            $form->setTitle("Elonia | Alliance");
+            $form->addLabel("§g> §fSélectionnez les permissions !");
+            $form->addToggle("Casser des blocs");
+            $form->addToggle("Placer des blocs");
+            $form->addToggle("Interragir (coffres, portes ...)");
         } else {
-            $form->setTitle("Elonia - Invite a player - SkyBlock");
-            $form->addLabel("§gSelect Permission");
+            $form->setTitle("Elonia | Ally");
+            $form->addLabel("§g> §fSelect the permission");
             $form->addToggle("Breaks blocks");
             $form->addToggle("Place blocks");
-            $form->addToggle("Interact (chests, doors...)");
+            $form->addToggle("Interact (chests, doors ...)");
         }
         $form->sendToPlayer($player);
     }

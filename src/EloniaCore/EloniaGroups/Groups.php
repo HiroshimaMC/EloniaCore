@@ -49,6 +49,7 @@ class Groups
         EloniaCore::getInstance()->saveResource("Groups/data/groups/suprême.yml");
         EloniaCore::getInstance()->saveResource("Groups/data/groups/vip.yml");
         EloniaCore::getInstance()->saveResource("Groups/data/groups/you§ftubeur.yml");
+        EloniaCore::getInstance()->saveResource("Groups/data/groups/booster.yml");
     }
 
     public function checkPlayerFileExist(Player $player): bool

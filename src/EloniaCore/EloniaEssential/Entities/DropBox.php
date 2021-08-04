@@ -52,6 +52,7 @@ class DropBox extends Human{
 		$this->spawnToAll();
 		$this->setMaxHealth(50);
 		$this->setHealth(50);
+		$this->setScale(2);
 		$this->setNameTag((new MessageReplacer())->replace($this->name, [
 			'health' => $this->getHealth()
 		]));

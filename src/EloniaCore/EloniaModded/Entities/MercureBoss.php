@@ -37,8 +37,8 @@ class MercureBoss extends Human
     public $lastUpdate = 0;
 
     public $width = 0.6;
-    public $height = 1.8;
-    public $eyeHeight = 1.62;
+    public $height = 0.6;
+    public $eyeHeight = 0.6;
 
     protected $moveTime = 0;
     protected $friendly = false;

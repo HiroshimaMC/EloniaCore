@@ -29,8 +29,8 @@ class Warps
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Iles - Skyblock");
-            $form->setContent("§gListe des iles en ligne");
+            $form->setTitle("Elonia | Warps");
+            $form->setContent("§g> §fListe des îles en ligne");
             if ($elonien->hasIsland()){
                 if (PermManager::hasPerm($player, "warps")){
                     $form->addButton("§8Warps de l'île\n§gGerer les warps", 0, "textures/ui/warp", "warps-manage");
@@ -43,8 +43,8 @@ class Warps
                 }
             }
         }else{
-            $form->setTitle("Elonia - Island - Skyblock");
-            $form->setContent("§gSelect a online island");
+            $form->setTitle("Elonia | Warps");
+            $form->setContent("§g> §fList of islands online");
             if ($elonien->hasIsland()){
                 if (PermManager::hasPerm($player, "warps")){
                     $form->addButton("§8Island Warps\n§gManage warps", 0, "textures/ui/warp", "warps-manage");
@@ -75,11 +75,11 @@ class Warps
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Warps - Skyblock");
+            $form->setTitle("Elonia | Warps");
             $form->addButton("§8Ajouter un warp");
             $form->addButton("§8Supprimer un warp");
         }else{
-            $form->setTitle("Elonia - Warps - Skyblock");
+            $form->setTitle("Elonia | Warps");
             $form->addButton("§8Add warp");
             $form->addButton("§8Remove warp");
         }
@@ -124,10 +124,10 @@ class Warps
             $warps[]= $warp["name"];
         }
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Warps - SkyBlock");
+            $form->setTitle("Elonia | Warps");
             $form->addDropdown("Warps disponible", $warps);
         } else {
-            $form->setTitle("Elonia - Warps - SkyBlock");
+            $form->setTitle("Elonia | Warps");
             $form->addDropdown("Warps available", $warps);
         }
         $form->sendToPlayer($player);
@@ -157,15 +157,15 @@ class Warps
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Warps - SkyBlock");
-            $form->addLabel("§gLes positions de votre warp sont les votres.");
+            $form->setTitle("Elonia | Warps");
+            $form->addLabel("§g> §fLe warp sera placer sur votre position.");
             $form->addInput("§8Nom du warp");
             $form->addToggle("Inaccesible lorsque l'île est fermée ?");
         } else {
-            $form->setTitle("Elonia - Warps - SkyBlock");
-            $form->addLabel("§gLes positions de votre warp sont les votres.");
+            $form->setTitle("Elonia | Warps");
+            $form->addLabel("§g> §fThe warp will be placed on your position.");
             $form->addInput("§8Name of warp");
-            $form->addToggle("Inaccesible lorsque l'île est fermée ?");
+            $form->addToggle("Inaccessible when the island is closed ?");
         }
         $form->sendToPlayer($player);
     }
@@ -196,12 +196,12 @@ class Warps
             $warps[]= $warp["name"];
         }
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Warps - SkyBlock");
-            $form->addLabel("§gSélectionnez le warp que vous voulez supprimer");
+            $form->setTitle("Elonia | Warps");
+            $form->addLabel("§g> §fSélectionnez le warp que vous voulez supprimer");
             $form->addDropdown("§8Warps", $warps);
         } else {
-            $form->setTitle("Elonia - Warps - SkyBlock");
-            $form->addLabel("§gSelect the warp you want delete");
+            $form->setTitle("Elonia | Warps");
+            $form->addLabel("§g> §fSelect the warp you want delete");
             $form->addDropdown("§8Warps", $warps);
         }
         $form->sendToPlayer($player);

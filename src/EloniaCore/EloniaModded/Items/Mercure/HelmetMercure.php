@@ -13,7 +13,7 @@ class HelmetMercure extends ChainHelmet
 
     public function getMaxDurability(): int
     {
-        return 2500;
+        return 15000;
     }
 
     public function getDefensePoints(): int

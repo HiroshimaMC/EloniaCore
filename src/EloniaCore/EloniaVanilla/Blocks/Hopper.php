@@ -60,7 +60,6 @@ class Hopper extends Transparent
         if ($tile instanceof HopperTile){
             $chest = Item::get(Item::HOPPER, 0, 1);
             $chest->setNamedTagEntry(new IntTag("HopperUpgrade", (int)$tile->getUpgrade()));
-            $this->getLevel()->dropItem($this->add(0.5, 0.5, 0.5), $chest);
             $tile->getInventory()->dropContents($this->level, $this);
             $tile->close();
         }

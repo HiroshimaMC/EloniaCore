@@ -59,8 +59,11 @@ class Island
     private string $MineChallenge;
     private int $MineChallengeProgression;
     private Level $netherLevel;
+    private int $spawner;
+    private int $chest;
+    private int $hopper;
 
-    public function __construct(IslandManager $manager, string $identifier, array $members, bool $locked, string $type, Level $level, int $blocksBuilt, string $name, string $desc, int $membersLimit, int $warpsLimit, int $hoppersLimit, int $spawnersLimit,  int $chestsLimit, int $minionsLimit, int $IslandChallenge, int $IslandChallengeProgression, int $bank, string $rank, bool $traitement, bool $nether, bool $mine, bool $end, array $OfficierPerm, array $LeaderPerm, array $MemberPerm, int $reset, array $ally, array $warps, int $NetherChallenge, string $MineChallenge, int $NetherChallengeProgression, int  $MineChallengeProgression, int $oreUpgrade, Level $netherLevel) {
+    public function __construct(IslandManager $manager, string $identifier, array $members, bool $locked, string $type, Level $level, int $blocksBuilt, string $name, string $desc, int $membersLimit, int $warpsLimit, int $hoppersLimit, int $spawnersLimit,  int $chestsLimit, int $minionsLimit, int $IslandChallenge, int $IslandChallengeProgression, int $bank, string $rank, bool $traitement, bool $nether, bool $mine, bool $end, array $OfficierPerm, array $LeaderPerm, array $MemberPerm, int $reset, array $ally, array $warps, int $NetherChallenge, string $MineChallenge, int $NetherChallengeProgression, int  $MineChallengeProgression, int $oreUpgrade, Level $netherLevel, int $chest, int $hopper, int $spawner) {
         $this->manager = $manager;
         $this->identifier = $identifier;
         $this->locked = $locked;
@@ -75,6 +78,11 @@ class Island
         $this->chestLimit = $chestsLimit;
         $this->spawnersLimit = $spawnersLimit;
         $this->minionsLimit = $minionsLimit;
+
+        $this->hopper = $hopper;
+        $this->chest = $chest;
+        $this->spawner = $spawner;
+
         $this->bank = $bank;
         $this->rank = $rank;
         $this->traitement = $traitement;
@@ -127,21 +135,9 @@ class Island
         $this->desc = $desc;
     }
 
-    public function getMembers(bool $reload = true): array {
-		if($reload){
-			$this->reloadCacheMembers();
-		}
+    public function getMembers(): array {
         return $this->members;
     }
-
-    private function reloadCacheMembers(){
-		$config = Skyblock::getSkyblock()->getProvider()->getIslandConfig($this->identifier);
-		$members = [];
-		foreach ($config->get("members", []) as $username) {
-			$members[] = Skyblock::getSkyblock()->getElonienManager()->getOfflineSession($username);
-		}
-		$this->members = $members;
-	}
 
     public function getPlayersOnline(): array {
         return $this->level->getPlayers();
@@ -201,56 +197,10 @@ class Island
 
     public function canInteract(Elonien $elonien): bool
     {
-        if ($elonien->getIsland() === $this){
-            return PermManager::hasPerm($elonien->getPlayer(), "interact");
-        }else {
-            if ($elonien->hasIsland() === true) {
-                $ally = $elonien->getIsland()->getAlly();
-                if ($ally !== []) {
-                    if ($ally["id"] == $this->getIdentifier()) {
-                        $perms = $ally["perm"];
-                        return $perms["interact"];
-                    } else {
-                        return false;
-                    }
-                } else {
-                    return false;
-                }
-            }else{
-                return false;
-            }
-        }
-    }
-
-    public function canbreak(Elonien $elonien): bool
-    {
-        if ($elonien->getIsland() === $this){
-            return PermManager::hasPerm($elonien->getPlayer(), "break");
-        }else {
-            if ($elonien->hasIsland() === true) {
-                $ally = $elonien->getIsland()->getAlly();
-                if ($ally !== []) {
-                    if ($ally["id"] == $this->getIdentifier()) {
-                        $perms = $ally["perm"];
-                        return $perms["interact"];
-                    } else {
-                        return false;
-                    }
-                } else {
-                    return false;
-                }
-            }else{
-                return false;
-            }
-        }
-    }
-    public function canPlace(Elonien $elonien): bool
-    {
         $pos = $elonien->getPlayer();
         if ($elonien->getIsland() === $this){
             if ((min(GeneratorManager::getPos1X($this), GeneratorManager::getPos2X($this)) <= $pos->getX()) && (max(GeneratorManager::getPos1X($this), GeneratorManager::getPos2X($this)) >= $pos->getX()) && (min(GeneratorManager::getPos1Z($this), GeneratorManager::getPos2Z($this)) <= $pos->getZ()) && (max(GeneratorManager::getPos1Z($this), GeneratorManager::getPos2Z($this)) >= $pos->getZ())){
-            	var_dump(PermManager::hasPerm($elonien->getPlayer(), "place"));
-                return PermManager::hasPerm($elonien->getPlayer(), "place");
+                return PermManager::hasPerm($elonien->getPlayer(), "interact");
             }else{
                 $elonien->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "AREA"));
                 return false;
@@ -267,16 +217,69 @@ class Island
                             $elonien->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "AREA"));
                             return false;
                         }
-                    } else {
-                        return false;
                     }
-                } else {
-                    return false;
                 }
-            }else{
-                return false;
             }
         }
+        return false;
+    }
+
+    public function canbreak(Elonien $elonien): bool
+    {
+        $pos = $elonien->getPlayer();
+        if ($elonien->getIsland() === $this){
+            if ((min(GeneratorManager::getPos1X($this), GeneratorManager::getPos2X($this)) <= $pos->getX()) && (max(GeneratorManager::getPos1X($this), GeneratorManager::getPos2X($this)) >= $pos->getX()) && (min(GeneratorManager::getPos1Z($this), GeneratorManager::getPos2Z($this)) <= $pos->getZ()) && (max(GeneratorManager::getPos1Z($this), GeneratorManager::getPos2Z($this)) >= $pos->getZ())){
+                return PermManager::hasPerm($elonien->getPlayer(), "break");
+            }else{
+                $elonien->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "AREA"));
+                return false;
+            }
+        }else {
+            if ($elonien->hasIsland() === true) {
+                $ally = $elonien->getIsland()->getAlly();
+                if ($ally !== []) {
+                    if ($ally["id"] == $this->getIdentifier()) {
+                        $perms = $ally["perm"];
+                        if ((min(GeneratorManager::getPos1X($this), GeneratorManager::getPos2X($this)) <= $pos->getX()) && (max(GeneratorManager::getPos1X($this), GeneratorManager::getPos2X($this)) >= $pos->getX()) && (min(GeneratorManager::getPos1Z($this), GeneratorManager::getPos2Z($this)) <= $pos->getZ()) && (max(GeneratorManager::getPos1Z($this), GeneratorManager::getPos2Z($this)) >= $pos->getZ())) {
+                            return $perms["break"];
+                        } else {
+                            $elonien->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "AREA"));
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public function canPlace(Elonien $elonien): bool
+    {
+        $pos = $elonien->getPlayer();
+        if ($elonien->getIsland() === $this){
+            if ((min(GeneratorManager::getPos1X($this), GeneratorManager::getPos2X($this)) <= $pos->getX()) && (max(GeneratorManager::getPos1X($this), GeneratorManager::getPos2X($this)) >= $pos->getX()) && (min(GeneratorManager::getPos1Z($this), GeneratorManager::getPos2Z($this)) <= $pos->getZ()) && (max(GeneratorManager::getPos1Z($this), GeneratorManager::getPos2Z($this)) >= $pos->getZ())){
+                return PermManager::hasPerm($elonien->getPlayer(), "place");
+            }else{
+                $elonien->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "AREA"));
+                return false;
+            }
+        }else {
+            if ($elonien->hasIsland() === true) {
+                $ally = $elonien->getIsland()->getAlly();
+                if ($ally !== []) {
+                    if ($ally["id"] == $this->getIdentifier()) {
+                        $perms = $ally["perm"];
+                        if ((min(GeneratorManager::getPos1X($this), GeneratorManager::getPos2X($this)) <= $pos->getX()) && (max(GeneratorManager::getPos1X($this), GeneratorManager::getPos2X($this)) >= $pos->getX()) && (min(GeneratorManager::getPos1Z($this), GeneratorManager::getPos2Z($this)) <= $pos->getZ()) && (max(GeneratorManager::getPos1Z($this), GeneratorManager::getPos2Z($this)) >= $pos->getZ())) {
+                            return $perms["place"];
+                        } else {
+                            $elonien->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "AREA"));
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     public function setLocked(bool $locked = true): void
@@ -865,6 +868,55 @@ class Island
             $this->closed = true;
             $this->manager->closeIsland($this);
         }
+    }
+
+
+    /**
+     * @return int
+     */
+    public function getChest(): int
+    {
+        return $this->chest;
+    }
+
+    /**
+     * @return int
+     */
+    public function getHopper(): int
+    {
+        return $this->hopper;
+    }
+
+    /**
+     * @return int
+     */
+    public function getSpawner(): int
+    {
+        return $this->spawner;
+    }
+
+    /**
+     * @param int $chest
+     */
+    public function setChest(int $chest): void
+    {
+        $this->chest = $chest;
+    }
+
+    /**
+     * @param int $hopper
+     */
+    public function setHopper(int $hopper): void
+    {
+        $this->hopper = $hopper;
+    }
+
+    /**
+     * @param int $spawner
+     */
+    public function setSpawner(int $spawner): void
+    {
+        $this->spawner = $spawner;
     }
 
 }

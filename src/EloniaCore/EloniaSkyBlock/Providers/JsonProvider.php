@@ -100,7 +100,10 @@ class JsonProvider
             $config->get("data-nether"),
             $config->get("data-mine"),
             $config->get("oreUpgrade"),
-            $server->getLevelByName("nether-".$identifier)
+            $server->getLevelByName("nether-".$identifier),
+            $config->get("chest"),
+            $config->get("hopper"),
+            $config->get("spawner")
         );
     }
 
@@ -140,6 +143,10 @@ class JsonProvider
         $config->set("data-mine", $island->getMineChallengeProgression());
         $config->set("oreUpgrade", $island->getOreUpgrade());
 
+        $config->set("chest", $island->getChest());
+        $config->set("hopper", $island->getHopper());
+        $config->set("spawner", $island->getSpawner());
+
         $members = [];
         foreach($island->getMembers() as $member) {
             $members[] = $member->getLowerCaseName();
@@ -171,7 +178,7 @@ class JsonProvider
     	return $island->getName();
 	}
 
-    public function getIslandConfig(string $islandId): Config
+    private function getIslandConfig(string $islandId): Config
     {
         return new Config($this->skyblock->getCore()->getDataFolder()."SkyBlock/data/island/$islandId.json", Config::JSON);
     }

@@ -5,11 +5,13 @@ namespace EloniaCore\EloniaSkyBlock\Forms;
 
 
 use EloniaCore\EloniaCore;
+use EloniaCore\EloniaSkyBlock\Entities\elonien\Elonien;
 use EloniaCore\EloniaSkyBlock\Entities\elonien\OfflineElonien;
 use EloniaCore\EloniaSkyBlock\Entities\island\Island;
 use EloniaCore\EloniaSkyBlock\Skyblock;
 use EloniaCore\EloniaSkyBlock\Utils\PermManager;
 use EloniaCore\EloniaSkyBlock\Utils\RankIds;
+use EloniaCore\EloniaSkyBlock\Utils\RanksManager;
 use libs\jojoe77777\FormAPI\CustomForm;
 use libs\jojoe77777\FormAPI\ModalForm;
 use libs\jojoe77777\FormAPI\SimpleForm;
@@ -23,7 +25,7 @@ class Members
         $members = $island->getMembers();
         $form = new SimpleForm(function(Player $player, $data = null) use($island){
             $target = $data;
-            if ($target !== null) {
+            if ($target != null) {
                 if ($target == "invite") {
                     Server::getInstance()->dispatchCommand($player, "is invite");
                 } else {
@@ -46,8 +48,8 @@ class Members
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Membres -Skyblock");
-            $form->setContent("§gListe des membres de l'île");
+            $form->setTitle("Elonia | Membres");
+            $form->setContent("§g> §fListe des membres de l'île");
             $form->addButton("Invitez un joueur", 0, "textures/ui/invite", "invite");
             $visitor = [];
             foreach ($members as $member){
@@ -67,8 +69,8 @@ class Members
                 $form->addButton($value->getName()."- Visiteur\n§cExclure", 0, "textures/ui/online", $value->getName());
             }
         }else{
-            $form->setTitle("Elonia - Members - Skyblock");
-            $form->setContent("§gList of island members");
+            $form->setTitle("Elonia | Members");
+            $form->setContent("§g> §fList of island members");
             $form->addButton("Invite a player", 0, "textures/ui/invite", "invite");
             $visitor = [];
             foreach ($members as $member){
@@ -150,13 +152,13 @@ class Members
         $grade = RankIds::TranslateRank($player, $elonien->getRank());
         $status = self::checkStatus($player, $elonien);
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Membres -Skyblock");
+            $form->setTitle("Elonia | Membres");
             $form->setContent("§gNom: §f$name\n§gGrade: §f$grade\n§gStatut: §f$status\n§gJoin: §f". strftime("%A %d %b %Y à %H:%M:%S").".");
             $form->addButton("Ejecter", 0, "textures/ui/leave");
             $form->addButton("Promouvoir",0, "textures/ui/promote");
             $form->addButton("Rétrograder", 0, "textures/ui/demote");
         }else{
-            $form->setTitle("Elonia - Members - Skyblock");
+            $form->setTitle("Elonia | Member");
             $form->setContent("§gName: §f$name\n§gGrade: §f$grade\n§gStatus: §f$status\n§gJoin: §f". strftime("%A %d %b %Y à %H:%M:%S").".");
             $form->addButton("Kick",  0, "textures/ui/leave");
             $form->addButton("Promote", 0, "textures/ui/promote");
@@ -189,17 +191,16 @@ class Members
                 return ;
             }
             $plElonien = Skyblock::getSkyblock()->getElonienManager()->getElonien($player);
-            if ($data[1] !== null) {
+            if ($data[1] != null) {
                 if ($data[1] === 3) {
                     if ($plElonien->getRank() === 3) {
                         $plElonien->setRank(0);
-                        $plElonien->save();
                         if ($elonien->getOnlineElonien() != null) {
                             $rank = RankIds::TranslateRank($player, $data[1]);
                             $elonien->getOnlineElonien()->getIsland()->sendMessage("§cIslandChat >> §f{$elonien->getOnlineElonien()->getName()} a été promu {$rank} par {$plElonien->getName()}");
                             $elonien->getOnlineElonien()->setRank($data[1]);
                             $elonien->getOnlineElonien()->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien->getOnlineElonien(), "PROMOTE", ["rank" => RankIds::TranslateRank($elonien->getOnlineElonien()->getPlayer(), $data[1]), "player" => $player->getName()]));
-							$elonien->getOnlineElonien()->save();
+                            $elonien->getOnlineElonien()->save();
                         } else {
                             $rank = RankIds::TranslateRank($player, $data[1]);
                             $plElonien->getIsland()->sendMessage("§cIslandChat >> §f{$elonien->getLowerCaseName()} a été promu {$rank} par {$plElonien->getName()}");
@@ -228,15 +229,16 @@ class Members
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr"){
+            $grade = [];
             $grade = ["Membre", "Officier", "Chef", "Fondateur"];
-            $form->setTitle("Elonia - Promouvoir - Skyblock");
-            $form->addLabel("§gSélectionnez à quel rang vous voulez le promouvoir");
+            $form->setTitle("Elonia | Promouvoir");
+            $form->addLabel("§g> §fSélectionnez à quel rang vous voulez le promouvoir");
             $form->addDropdown("Rang", $grade);
         }else{
             $grade = [];
             $grade = ["Member", "Officer", "Leader", "Founder"];
-            $form->setTitle("Elonia - Promote - Skyblock");
-            $form->addLabel("§gSelect to which rank you want to promote it");
+            $form->setTitle("Elonia| Promote");
+            $form->addLabel("§g> §fSelect to which rank you want to promote it");
             $form->addDropdown("Rank", $grade);
         }
         $form->sendToPlayer($player);
@@ -249,14 +251,14 @@ class Members
                 return ;
             }
             $plElonien = Skyblock::getSkyblock()->getElonienManager()->getElonien($player);
-            if ($data[1] !== null) {
+            if ($data[1] != null) {
                 if ($data[1] <= $plElonien->getRank()) {
                     if ($elonien->getOnlineElonien() != null) {
                         $rank = RankIds::TranslateRank($player, $data[1]);
                         $plElonien->getIsland()->sendMessage("§cIslandChat >> §f{$elonien->getOnlineElonien()->getName()} a été rétrogradé {$rank} par {$plElonien->getName()}");
                         $elonien->getOnlineElonien()->setRank($data[1]);
                         $elonien->getOnlineElonien()->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien->getOnlineElonien(), "DEMOTE", ["rank" => RankIds::TranslateRank($elonien->getOnlineElonien()->getPlayer(), $data[1]), "player" => $player->getName()]));
-						$elonien->getOnlineElonien()->save();
+                        $elonien->getOnlineElonien()->save();
                     } else {
                         $rank = RankIds::TranslateRank($player, $data[1]);
                         $plElonien->getIsland()->sendMessage("§cIslandChat >> §f{$elonien->getLowerCaseName()} a été promu {$rank} par {$plElonien->getName()}");
@@ -271,14 +273,14 @@ class Members
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr"){
             $grade = [];
             $grade = ["Membre", "Officier"];
-            $form->setTitle("Elonia - Promouvoir - Skyblock");
-            $form->addLabel("§gSélectionnez à quel rang vous voulez le rétrograder");
+            $form->setTitle("Elonia | Rétrograder");
+            $form->addLabel("§g> §fSélectionnez à quel rang vous voulez le rétrograder");
             $form->addDropdown("Rang", $grade);
         }else{
             $grade = [];
             $grade = ["Member", "Officer"];
-            $form->setTitle("Elonia - Promote - Skyblock");
-            $form->addLabel("§gSelect to which rank you want to demote it");
+            $form->setTitle("Elonia | Demote");
+            $form->addLabel("§g> §fSelect to which rank you want to demote it");
             $form->addDropdown("Rank", $grade);
         }
         $form->sendToPlayer($player);
@@ -298,7 +300,7 @@ class Members
                     $elonien->setRank(RankIds::MEMBER);
                     $elonien->getOnlineElonien()->setIsland(null);
                     $elonien->getOnlineElonien()->getPlayer()->teleport(Server::getInstance()->getDefaultLevel()->getSpawnLocation());
-					$elonien->getOnlineElonien()->save();
+                    $elonien->getOnlineElonien()->save();
                 } else {
                     $plElonien->getIsland()->sendMessage("§cIslandChat >> §f{$elonien->getLowerCaseName()} a été éjecter par {$plElonien->getName()}");
                     $elonien->setRank(0);
@@ -311,13 +313,13 @@ class Members
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Ejecter - Skyblock");
-            $form->setContent("§gÊtes-vous sûr de vouloir éjecter ce joueur de votre île ?");
+            $form->setTitle("Elonia | Exclure");
+            $form->setContent("§g> §fÊtes-vous sûr de vouloir exclure ce joueur de votre île ?");
             $form->setButton1("§8Oui");
             $form->setButton2("§8Non");
         }else{
-            $form->setTitle("Elonia - Kick - Skyblock");
-            $form->setContent("§gAre you sure you want to kick this player of your island ?");
+            $form->setTitle("Elonia | Kick");
+            $form->setContent("§g> §fAre you sure you want to kick this player of your island ?");
             $form->setButton1("§8Yes");
             $form->setButton2("§8No");
         }

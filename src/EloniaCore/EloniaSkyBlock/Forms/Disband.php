@@ -25,13 +25,13 @@ class Disband
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Supression - 1/1");
-            $form->setContent("§gÊtes-vous sûr de vouloir supprimer votre île ?\n§gVous ne pourrez pas la récupérer.");
+            $form->setTitle("Elonia | Supression");
+            $form->setContent("§fÊtes-vous sûr de vouloir supprimer votre île ?\n§fAprès cette action votre île sera irrécupérable.");
             $form->setButton1("§8Oui");
             $form->setButton2("§8Non");
         }else{
-            $form->setTitle("Elonia - Disband your island - 1/1");
-            $form->setContent("§gAre you sure you want to delete your island ?\n§gYou won't be able to get it back.");
+            $form->setTitle("Elonia | Disband your island - 1/1");
+            $form->setContent("§fAre you sure you want to delete your island ?\n§fAfter this action your island will be unrecoverable.");
             $form->setButton1("§8Yes");
             $form->setButton2("§8No");
         }
