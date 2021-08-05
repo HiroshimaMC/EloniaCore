@@ -4,9 +4,11 @@
 namespace EloniaCore\EloniaModded\Listeners;
 
 
+use EloniaCore\EloniaCore;
 use EloniaCore\EloniaModded\Entities\CauldronEntity;
 use EloniaCore\EloniaModded\Modded;
 use EloniaCore\EloniaModded\Utils\CraftManager;
+use EloniaCore\EloniaSkyBlock\Utils\RanksManager;
 use pocketmine\entity\Entity;
 use pocketmine\event\block\BlockBreakEvent;
 use pocketmine\event\Listener;
@@ -28,11 +30,17 @@ class PacketListener implements Listener
         $packet = $event->getPacket();
         if ($packet instanceof PlayerActionPacket){
             $player = $event->getPlayer();
-            if ($packet->action == PlayerActionPacket::ACTION_START_BREAK) {
+			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
+
+			if ($packet->action == PlayerActionPacket::ACTION_START_BREAK) {
                 // mercure pickaxe
                 if ($event->getPlayer()->getInventory()->getItemInHand()->getId() == Item::GOLD_PICKAXE) {
+
                     $ev = new BlockBreakEvent($event->getPlayer(), $event->getPlayer()->getLevel()->getBlockAt($packet->x, $packet->y, $packet->z), Item::get(Item::GOLD_PICKAXE), false, [], 0);
                     $ev->call();
+					if(!RanksManager::elonienHasRank($elonien, 'Legend')){
+						$ev->setCancelled();
+					}
                     if (!$ev->isCancelled(true)) {
                         Modded::$Pickaxe[$player->getName()] = "2:{$packet->x}:{$packet->y}:{$packet->z}";
                     }
@@ -41,6 +49,9 @@ class PacketListener implements Listener
                 if ($event->getPlayer()->getInventory()->getItemInHand()->getId() == Item::GOLD_AXE) {
                     $ev = new BlockBreakEvent($event->getPlayer(), $event->getPlayer()->getLevel()->getBlockAt($packet->x, $packet->y, $packet->z), Item::get(Item::GOLD_AXE), false, [], 0);
                     $ev->call();
+					if(!RanksManager::elonienHasRank($elonien, 'Legend')){
+						$ev->setCancelled();
+					}
                     if (!$ev->isCancelled(true)) {
                         Modded::$Pickaxe[$player->getName()] = "2:{$packet->x}:{$packet->y}:{$packet->z}";
                     }

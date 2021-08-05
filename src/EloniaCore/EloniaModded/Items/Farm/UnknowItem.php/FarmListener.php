@@ -4,6 +4,7 @@
 namespace EloniaCore\EloniaModded\Listeners;
 
 
+use EloniaCore\EloniaCore;
 use EloniaCore\EloniaModded\Blocks\FarmeurChest;
 use EloniaCore\EloniaModded\Blocks\MaisBlock;
 use EloniaCore\EloniaModded\Blocks\TotemFarm;
@@ -13,6 +14,7 @@ use EloniaCore\EloniaModded\Tiles\ChestTile;
 use EloniaCore\EloniaModded\Tiles\FertileTile;
 use EloniaCore\EloniaModded\Tiles\TotemTile;
 use EloniaCore\EloniaModded\Utils\FarmManager;
+use EloniaCore\EloniaSkyBlock\Utils\RanksManager;
 use pocketmine\block\Block;
 use pocketmine\block\Dirt;
 use pocketmine\block\NetherWartPlant;

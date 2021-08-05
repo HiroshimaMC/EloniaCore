@@ -209,7 +209,7 @@ class General implements Listener
 					}
 				}
 				if(!$canJoin){
-					if (!isset($this->playerMotionCooldown[$player->getName()]) or $this->playerMotionCooldown[$player->getName()] > 3) {
+					if (!isset($this->playerMotionCooldown[$player->getName()]) or $this->playerMotionCooldown[$player->getName()] > 2) {
 						$player->setMotion($event->getFrom()->subtract($player->getLocation())->normalize()->multiply(2));
 						$this->playerMotionCooldown[$player->getName()] = 0;
 					} else{

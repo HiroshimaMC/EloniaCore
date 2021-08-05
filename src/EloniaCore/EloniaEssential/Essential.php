@@ -289,7 +289,8 @@ class Essential{
 			return [
 				"name" => $name,
 				"groups" => EloniaCore::getInstance()->getGroups()->getOfflinePlayerGroup($name),
-				"is" => $is ?? "Aucune", "time" => self::timePass($data["timing"]),
+				"is" => $is ?? "Aucune",
+				"time" => isset($data["timing"]) ? self::timePass($data["timing"]) : '0 secondes',
 				"money" => Economy::getOfflineMoney($name),
 				"credits" => Economy::getOfflineCredit($name),
 				"votePoint" => $data["pointVote"],

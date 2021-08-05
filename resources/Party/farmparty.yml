@@ -1,0 +1,33 @@
+world: 'Arrow-0'
+
+#20 o'clock
+hourToStart: 20
+
+#Duration of the party in minute
+partyDuration: 10
+
+#every 60 minute
+timerToBroadcast: 60
+
+#Random time restore block in seconde
+minTimeRestoreBlock: 25
+maxTimeRestoreBlock: 60
+
+sendScoreToPlayer: 'Your farm party score is {score}'
+
+broadcastFarmParty: '{prefix} Farm Party in {hour} hour(s) {minute} minute(s)'
+broadcastStart: '{prefix} A farm party has begin ! Go /warp farmparty'
+broadcastWinner: '{prefix} {player} won with a score of {score}'
+broadcastNoWinner: '{prefix} there was no participant'
+
+farmBlocks:
+  - '1:0'
+  - '2:0'
+  - '3:0'
+  - '4:0'
+
+#ID:META:AMOUNT
+winnerReward:
+  - '152:0:1'
+  - '25:0:1'
+  - '152:0:1'

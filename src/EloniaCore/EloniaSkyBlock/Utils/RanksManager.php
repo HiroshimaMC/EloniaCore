@@ -4,6 +4,7 @@
 namespace EloniaCore\EloniaSkyBlock\Utils;
 
 
+use EloniaCore\EloniaSkyBlock\Entities\elonien\Elonien;
 use EloniaCore\EloniaSkyBlock\Entities\island\Island;
 use EloniaCore\EloniaSkyBlock\Generator\GeneratorManager;
 use EloniaCore\EloniaSkyBlock\Skyblock;
@@ -11,6 +12,19 @@ use pocketmine\Player;
 
 class RanksManager
 {
+	const RANK_LEVEL = [
+		'...' => 0,
+		'Starter' => 1,
+		'Adventurer' => 2,
+		'Knight' => 3,
+		'Viking' => 4,
+		'Expert' => 5,
+		'Warrior' => 6,
+		'King' => 7,
+		'Lord' => 8,
+		'Wizard' => 9,
+		'Legend' => 10,
+	];
 
     public static function getRank(Player $player): string
     {
@@ -25,15 +39,15 @@ class RanksManager
     public static function giveRank(Island $island, string $rank): void
     {
         switch ($rank){
-            case "Starter":
-                $island->sendMessage("§cIslandChat >>§f Votre île a débloqué le Rank $rank !\nVous pouvez désormais avoir accés aux Prunes, Oranges, Pommes et Pêches !");
-                GeneratorManager::generateStarter($island);
-                break;
-            case "Adventurer":
+			case "Starter":
+				$island->sendMessage("§cIslandChat >>§f Votre île a débloqué le Rank $rank !\nVous pouvez désormais avoir accés aux Prunes, Oranges, Pommes et Pêches !");
+				GeneratorManager::generateStarter($island);
+				break;
+			case "Adventurer":
                 $island->sendMessage("§cIslandChat >>§f Votre île a débloqué le Rank $rank !\nVous pouvez désormais avoir accés aux FarmeurChest, SellChest et Soupe Magique !");
                 GeneratorManager::generateAdventurer($island);
                 break;
-            case "Knight":
+			case "Knight":
                 $island->sendMessage("§cIslandChat >>§f Votre île a débloqué le Rank $rank !\nVous pouvez désormais avoir accés aux Graines de Maïs, Terre Fertile et Popcorn !");
                 GeneratorManager::generateKnight($island);
                 self::unlockTraitement($island);
@@ -93,5 +107,26 @@ class RanksManager
         $island->setEnd(true);
     }
 
+
+	/**
+	 * @param Elonien $elonien
+	 * @param string  $rank
+	 *
+	 * @return bool
+	 */
+    public static function elonienHasRank(Elonien $elonien, string $rank): bool{
+		$island = $elonien->getIsland();
+		if($island){
+			$elonienRank = $island->getRank();
+			$rankLevel = isset(RanksManager::RANK_LEVEL[$elonienRank]) ? RanksManager::RANK_LEVEL[$elonienRank] : 0;
+			if($rankLevel < RanksManager::RANK_LEVEL[$rank]){
+				return false;
+			} else {
+				return true;
+			}
+		} else {
+			return false;
+		}
+	}
 
 }

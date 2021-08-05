@@ -5,15 +5,16 @@ namespace EloniaCore\EloniaModded\Listeners;
 
 
 use EloniaCore\EloniaCore;
+use EloniaCore\EloniaModded\Items\Food\ManaBucket;
 use EloniaCore\EloniaModded\Items\Food\Orange;
 use EloniaCore\EloniaModded\Items\Food\Peach;
 use EloniaCore\EloniaModded\Items\Food\Plum;
 use EloniaCore\EloniaModded\Items\Food\Pomme;
 use EloniaCore\EloniaModded\Modded;
 use EloniaCore\EloniaModded\Tasks\SoupeTask;
+use EloniaCore\EloniaSkyBlock\Utils\RanksManager;
 use pocketmine\event\block\LeavesDecayEvent;
 use pocketmine\event\player\PlayerInteractEvent;
-use pocketmine\event\player\PlayerItemConsumeEvent;
 use pocketmine\item\Item;
 
 class FoodListener implements \pocketmine\event\Listener
@@ -45,12 +46,45 @@ class FoodListener implements \pocketmine\event\Listener
     public function onEat(PlayerInteractEvent $event): void
     {
         $item = $event->getItem();
-        if ($item->getId() === 464){
-            Modded::setFlyEffect($event->getPlayer());
-            EloniaCore::getInstance()->getScheduler()->scheduleDelayedTask(new SoupeTask($event->getPlayer()), 20*60*5);
-            $event->getPlayer()->sendMessage("§f[§gE§f] §fVous avez obtenue le fly pendant 5 minutes.");
-            $event->getPlayer()->getInventory()->remove($item->setCount(1));
-        }
+        $player = $event->getPlayer();
+
+		$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
+
+		switch($item->getId()){
+			case Item::RAW_RABBIT:
+			case Item::RABBIT_STEW:
+			case 400:
+			case Item::COOKIE:
+				if(!RanksManager::elonienHasRank($elonien, 'Starter')){
+					$event->setCancelled();
+				}
+				break;
+			case 464:
+				if(RanksManager::elonienHasRank($elonien, 'Starter')){
+					Modded::setFlyEffect($event->getPlayer());
+					EloniaCore::getInstance()->getScheduler()->scheduleDelayedTask(new SoupeTask($event->getPlayer()), 20*60*5);
+					$event->getPlayer()->sendMessage("§f[§gE§f] §fVous avez obtenue le fly pendant 5 minutes.");
+					$event->getPlayer()->getInventory()->remove($item->setCount(1));
+				} else {
+					$event->setCancelled();
+
+				}
+				break;
+			case Item::APPLE_ENCHANTED:
+				if(!RanksManager::elonienHasRank($elonien, 'Expert')){
+					$event->setCancelled();
+				}
+				break;
+		}
+		if($item instanceof ManaBucket){
+			if(RanksManager::elonienHasRank($elonien, 'King')){
+				foreach($item->getAdditionalEffects() as $effect){
+					$player->addEffect($effect);
+				}
+				$player->getInventory()->removeItem($item->setCount(1));
+				$player->getInventory()->addItem($item->getResidue());
+			}
+		}
     }
 
 }

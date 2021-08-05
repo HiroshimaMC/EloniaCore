@@ -28,6 +28,7 @@ use EloniaCore\EloniaVanilla\Blocks\SpawnerBlock;
 use EloniaCore\EloniaVanilla\Entities\Other\SpawnerEntity;
 use EloniaCore\EloniaVanilla\Inventory\Beacon\BeaconInventory;
 use EloniaCore\EloniaVanilla\Items\SpawnEgg;
+use EloniaCore\EloniaVanilla\Listeners\BlockListener;
 use EloniaCore\EloniaVanilla\Listeners\EntityListener;
 use EloniaCore\EloniaVanilla\Packets\InventoryTransactionPacket;
 use EloniaCore\EloniaVanilla\Tiles\BeaconTile;
@@ -63,6 +64,7 @@ class Vanilla
         $this->initPacket();
         $this->initCraft();
         $core->getServer()->getPluginManager()->registerEvents(new EntityListener(), $core);
+        $core->getServer()->getPluginManager()->registerEvents(new BlockListener(), $core);
     }
 
     private function initBlock(): void

@@ -1,0 +1,22 @@
+
+dropBoxNameTag: "Larguage{line}{health} vie(s)"
+
+time: '20:00'
+messageOnSpawn: '§aUn larguage vient de tomber !'
+
+dropBox:
+  -
+    position: '253:150:260:Arrow-0'
+    items:
+      - '1:0:2'
+      - '2:0:1'
+  -
+    position: '253:150:260:Arrow-0'
+    items:
+      - '1:0:2'
+      - '2:0:1'
+  -
+    position: '253:150:260:Arrow-0'
+    items:
+      - '1:0:2'
+      - '2:0:1'
