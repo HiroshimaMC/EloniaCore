@@ -285,7 +285,11 @@ class Essential{
 		if(file_exists("EloniaData/players/$name.json")){
 			$data = json_decode(file_get_contents("EloniaData/players/$name.json"), true);
 			$is = Skyblock::getSkyblock()->getProvider()->getElonienIslandName($name);
-
+			$player = Server::getInstance()->getPlayer($name);
+			if($player){
+				$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
+				$elonien->save();
+			}
 			return [
 				"name" => $name,
 				"groups" => EloniaCore::getInstance()->getGroups()->getOfflinePlayerGroup($name),
