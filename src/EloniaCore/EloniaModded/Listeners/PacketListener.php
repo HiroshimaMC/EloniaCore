@@ -40,6 +40,7 @@ class PacketListener implements Listener
                     $ev->call();
 					if(!RanksManager::elonienHasRank($elonien, 'Legend')){
 						$ev->setCancelled();
+						$player->sendTip('§cTu dois posséder le rank Legend');
 					}
                     if (!$ev->isCancelled(true)) {
                         Modded::$Pickaxe[$player->getName()] = "2:{$packet->x}:{$packet->y}:{$packet->z}";
@@ -51,6 +52,7 @@ class PacketListener implements Listener
                     $ev->call();
 					if(!RanksManager::elonienHasRank($elonien, 'Legend')){
 						$ev->setCancelled();
+						$player->sendTip('§cTu dois posséder le rank Legend');
 					}
                     if (!$ev->isCancelled(true)) {
                         Modded::$Pickaxe[$player->getName()] = "2:{$packet->x}:{$packet->y}:{$packet->z}";

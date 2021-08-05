@@ -60,6 +60,7 @@ class ModdedListener implements Listener
 				$player = $event->getPlayer();
 				$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
 				if(!RanksManager::elonienHasRank($elonien, 'Legend')){
+					$player->sendTip('§cTu dois posséder le rank Legend');
 					return;
 				}
                 if (!$this->modded->PickaxePowerAvaible($event->getPlayer())) {
@@ -112,6 +113,7 @@ class ModdedListener implements Listener
 			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
 			if(!RanksManager::elonienHasRank($elonien, 'Wizard')){
 				$event->setCancelled();
+				$player->sendTip('§cTu dois posséder le rank Wizard');
 			}
 		}
 	}
@@ -134,6 +136,7 @@ class ModdedListener implements Listener
 			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
 			if(!RanksManager::elonienHasRank($elonien, 'Expert')){
 				$event->setCancelled();
+				$player->sendTip('§cTu dois posséder le rank Expert');
 			}
 		}
 	}
@@ -231,6 +234,7 @@ class ModdedListener implements Listener
     	if($block instanceof ExpBank){
 			if(!RanksManager::elonienHasRank($elonien, 'King')){
 				$event->setCancelled();
+				$player->sendTip('§cTu dois posséder le rank King');
 			}
 		}
 	}
@@ -249,6 +253,9 @@ class ModdedListener implements Listener
                 if (!$tile instanceof ExpBankTile) return;
 				if(RanksManager::elonienHasRank($elonien, 'King')){
 					ExpBankUI::Main($player, $tile);
+
+				} else {
+					$player->sendTip('§cTu dois posséder le rank King');
 				}
                 return;
             }
@@ -313,6 +320,7 @@ class ModdedListener implements Listener
     		$player = $event->getPlayer();
 			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
 			if(!RanksManager::elonienHasRank($elonien, 'Warrior')){
+				$player->sendTip('§cTu dois posséder le rank Warrior');
 				$event->setCancelled();
 			}
 		}
@@ -327,6 +335,7 @@ class ModdedListener implements Listener
 			$player = $event->getPlayer();
 			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
 			if(!RanksManager::elonienHasRank($elonien, 'Lord')){
+				$player->sendTip('§cTu dois posséder le rank Lord');
 				$event->setCancelled();
 			}
 		}
@@ -338,6 +347,7 @@ class ModdedListener implements Listener
 			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
 			if(!RanksManager::elonienHasRank($elonien, 'Legend')){
 				$event->setCancelled();
+				$player->sendTip('§cTu dois posséder le rank Legend');
 			}
 		}
 

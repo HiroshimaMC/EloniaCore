@@ -26,6 +26,8 @@ class Grappin extends FishingRod{
 				$hook->handleHookRetraction();
 			}
 			$player->broadcastEntityEvent(AnimatePacket::ACTION_SWING_ARM);
+		} else {
+			$player->sendTip('§cTu dois posséder le rank Viking');
 		}
 		return true;
 	}

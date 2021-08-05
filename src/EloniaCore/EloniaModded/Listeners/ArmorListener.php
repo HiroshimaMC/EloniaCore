@@ -61,6 +61,7 @@ class ArmorListener implements Listener{
 						if($inventory instanceof ArmorInventory){
 							$inventoryAction->onExecuteFail($event->getTransaction()->getSource());
 							$cancel = true;
+							$player->sendTip('§cTu dois posséder le rank Expert');
 							break 2;
 						}
 					}
@@ -85,6 +86,7 @@ class ArmorListener implements Listener{
 						if($inventory instanceof ArmorInventory){
 							$inventoryAction->onExecuteFail($event->getTransaction()->getSource());
 							$cancel = true;
+							$player->sendTip('§cTu dois posséder le rank Legend');
 							break 2;
 						}
 					}

@@ -53,9 +53,11 @@ class FarmListener implements Listener
 				$rankLevel = isset(RanksManager::RANK_LEVEL[$rank]) ? RanksManager::RANK_LEVEL[$rank] : 0;
 				if($rankLevel < RanksManager::RANK_LEVEL['Adventurer']){
 					$event->setCancelled();
+					$player->sendTip('§cTu dois posséder le rank Adventurer');
 				}
 			} else {
 				$event->setCancelled();
+				$player->sendTip('§cTu dois posséder le rank Adventurer');
 			}
 		}
 	}
@@ -72,9 +74,11 @@ class FarmListener implements Listener
 				$rankLevel = isset(RanksManager::RANK_LEVEL[$rank]) ? RanksManager::RANK_LEVEL[$rank] : 0;
 				if($rankLevel < RanksManager::RANK_LEVEL['Knight']){
 					$event->setCancelled();
+					$player->sendTip('§cTu dois posséder le rank Knight');
 				}
 			} else {
 				$event->setCancelled();
+				$player->sendTip('§cTu dois posséder le rank Knight');
 			}
 		}
 	}
@@ -119,6 +123,8 @@ class FarmListener implements Listener
 						$rankLevel = isset(RanksManager::RANK_LEVEL[$rank]) ? RanksManager::RANK_LEVEL[$rank] : 0;
 						if($rankLevel >= RanksManager::RANK_LEVEL['Knight']){
 							FarmUI::Fertile($player, $tile);
+						} else {
+							$player->sendTip('§cTu dois posséder le rank Knight');
 						}
 					}
 				}
@@ -151,6 +157,7 @@ class FarmListener implements Listener
 			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
 			if(!RanksManager::elonienHasRank($elonien, 'Viking')){
 				$event->setCancelled();
+				$player->sendTip('§cTu dois posséder le rank Viking');
 				return;
 			}
 		}
@@ -182,6 +189,7 @@ class FarmListener implements Listener
 			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
 			if(!RanksManager::elonienHasRank($elonien, 'Viking')){
 				$event->setCancelled();
+				$player->sendTip('§cTu dois posséder le rank Viking');
 			}
 		}
 	}
@@ -207,6 +215,7 @@ class FarmListener implements Listener
 		$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
 		if ($block->getId() === Item::DOUBLE_PLANT && $block->getDamage() === 5) {
 			if(!RanksManager::elonienHasRank($elonien, 'Viking')){
+				$player->sendTip('§cTu dois posséder le rank Viking');
 				$event->setCancelled();
 			}
 		}
@@ -223,6 +232,8 @@ class FarmListener implements Listener
 				if(RanksManager::elonienHasRank($elonien, 'Viking')){
 					$event->setCancelled();
 					FarmUI::Totem($player, $tile);
+				} else {
+					$player->sendTip('§cTu dois posséder le rank Viking');
 				}
             }
         }

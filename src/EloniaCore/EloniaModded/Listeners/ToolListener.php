@@ -27,6 +27,7 @@ class ToolListener implements Listener
 					$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
 					if(!RanksManager::elonienHasRank($elonien, 'King')){
 						$event->setCancelled();
+						$player->sendTip('§cTu dois posséder le rank King');
 						return;
 					}
                     if ($manager->checkHammerPower($player, $item) === true) {

@@ -57,6 +57,7 @@ class FoodListener implements \pocketmine\event\Listener
 			case Item::COOKIE:
 				if(!RanksManager::elonienHasRank($elonien, 'Starter')){
 					$event->setCancelled();
+					$player->sendTip('§cTu dois posséder le rank Starter');
 				}
 				break;
 			case 464:
@@ -67,12 +68,13 @@ class FoodListener implements \pocketmine\event\Listener
 					$event->getPlayer()->getInventory()->remove($item->setCount(1));
 				} else {
 					$event->setCancelled();
-
+					$player->sendTip('§cTu dois posséder le rank Starter');
 				}
 				break;
 			case Item::APPLE_ENCHANTED:
 				if(!RanksManager::elonienHasRank($elonien, 'Expert')){
 					$event->setCancelled();
+					$player->sendTip('§cTu dois posséder le rank Expert');
 				}
 				break;
 		}
@@ -83,6 +85,8 @@ class FoodListener implements \pocketmine\event\Listener
 				}
 				$player->getInventory()->removeItem($item->setCount(1));
 				$player->getInventory()->addItem($item->getResidue());
+			} else {
+				$player->sendTip('§cTu dois posséder le rank King');
 			}
 		}
     }

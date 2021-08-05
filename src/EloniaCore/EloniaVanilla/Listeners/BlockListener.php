@@ -16,6 +16,7 @@ class BlockListener implements Listener{
 			$player = $event->getPlayer();
 			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
 			if(!RanksManager::elonienHasRank($elonien, 'King')){
+				$player->sendTip('§cTu dois posséder le rank King');
 				$event->setCancelled();
 			}
 		}
