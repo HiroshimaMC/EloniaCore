@@ -30,7 +30,15 @@ class CraftManager
         $pk->cleanRecipes = true;
         foreach ($datas->getShapelessRecipes() as $list) {
             foreach ($list as $recipe) {
-                $pk->addShapelessRecipe($recipe);
+
+				$delete = false;
+				$results = $recipe->getResults();
+				foreach ($results as $result) {
+					if (in_array($result->getID().":".$result->getDamage(), $this->BlockedCraft)) {
+						$delete = true;
+					}
+				}
+				if (!$delete) $pk->addShapelessRecipe($recipe);
             }
         }
         foreach ($datas->getFurnaceRecipes() as $recipe) {

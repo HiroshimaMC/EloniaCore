@@ -192,7 +192,7 @@ class General implements Listener
 
 	public function moveEvent(PlayerMoveEvent $event){
     	$essentialManager = EloniaCore::getInstance()->getEssential();
-		if (!$event->getFrom()->equals($event->getTo())) {
+		//if (!$event->getFrom()->equals($event->getTo())) {
 			$player = $event->getPlayer();
 			$regions = $essentialManager->getWorldguard()->getRegionOf($player);
 			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
@@ -209,7 +209,7 @@ class General implements Listener
 					}
 				}
 				if(!$canJoin){
-					if (!isset($this->playerMotionCooldown[$player->getName()]) or $this->playerMotionCooldown[$player->getName()] > 2) {
+					if (!isset($this->playerMotionCooldown[$player->getName()]) or $this->playerMotionCooldown[$player->getName()] > 3) {
 						$player->setMotion($event->getFrom()->subtract($player->getLocation())->normalize()->multiply(2));
 						$this->playerMotionCooldown[$player->getName()] = 0;
 					} else{
@@ -221,7 +221,7 @@ class General implements Listener
 					$essentialManager->quitTreatementArea($player);
 				}
 			}
-		}
+		//}
 	}
 
 	public function playerQuit(PlayerQuitEvent $event){
