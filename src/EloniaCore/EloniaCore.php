@@ -28,12 +28,14 @@ use EloniaCore\EloniaVanilla\Vanilla;
 use EloniaCore\Party\Loader;
 use pocketmine\command\Command;
 use pocketmine\command\CommandSender;
+use pocketmine\event\Listener;
+use pocketmine\event\player\PlayerCreationEvent;
 use pocketmine\plugin\PluginBase;
 use pocketmine\Server;
 use pocketmine\utils\Config;
 use slapper\entities\SlapperHuman;
 
-class EloniaCore extends PluginBase
+class EloniaCore extends PluginBase implements Listener
 {
 
     const NO_PERM = "[§gE§f] Vous n'avez pas la permission de faire ceci.";
@@ -106,11 +108,15 @@ class EloniaCore extends PluginBase
 
 	public function onEnable(): void
     {
+        $this->getServer()->getPluginManager()->registerEvents($this, $this);
         $this->initWorld();
         self::$instance = $this;
         $this->init();
-    }
 
+    }
+    public function onCreationPlayer(PlayerCreationEvent $event){
+        $event->setPlayerClass(EloniaPlayer::class);
+    }
     /**
      * @return Events
      */
