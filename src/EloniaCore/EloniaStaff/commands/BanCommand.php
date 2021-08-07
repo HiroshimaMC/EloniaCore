@@ -26,7 +26,7 @@ class BanCommand extends VanillaCommand
     {
         if ($sender instanceof Player) {
             if (EloniaCore::getInstance()->getGroups()->hasPermission($sender, "ban.command")) {
-                Staff::TempBanUI($sender);
+
             }
         }
     }

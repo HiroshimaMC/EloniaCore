@@ -43,12 +43,12 @@ class EasterEgg extends Human
 			}
 		}
 		if(!$hasVisitedPirate){
-			$player->sendMessage('§5EasterEgg> §cTu dois aller parler au pirate avant de débloquer la chasse aux trésors !');
+			$player->sendMessage('§cVa voir le pirate pour débloquer la chasse au trésor');
 			return;
 		}
 
 		if($this->hasVisited($player)){
-			$player->sendMessage('§5EasterEgg> §cTu as déjà récolté cette pièce !');
+			$player->sendMessage('§cTu as déjà récupéré ce easter egg');
 			return;
 		}
 		if(!$this->namedtag->hasTag('VisitedPlayer')){
@@ -58,7 +58,7 @@ class EasterEgg extends Human
 			$visitedPlayer[] = $player->getName();
 			$this->namedtag->setString('VisitedPlayer', implode(', ', $visitedPlayer));
 		}
-		$player->sendMessage('§5EasterEgg> §fTu as bien récolté cette pièce !');
+		$player->sendMessage('§aTu as bien récupéré ce easter egg');
     }
 
     public function hasVisited(Player $player): bool{

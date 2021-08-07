@@ -9,13 +9,14 @@ use pocketmine\Server;
 
 class OfflineElonien extends BaseElonien
 {
-    public function getOnlineElonien(): ?Elonien
+    public function &getOnlineElonien(): ?Elonien
     {
-        $player = Server::getInstance()->getPlayerExact($this->lowerCaseName);
+        $player = Server::getInstance()->getPlayer($this->lowerCaseName);
         if ($player != null){
             return $this->manager->getElonien($player);
         }
-        return null;
+        $null = null;
+        return $null;
     }
 
 }

@@ -14,9 +14,9 @@ class PirateEntity extends Human{
 	protected $gravity = 0;
 
 	const REWARD = [
-		'502:0:3',
-		'335:0:25',
-		'397:0:1',
+		'1:0:1',
+		'2:0:1',
+		'3:0:1',
 	];
 
 	public function onInteract(Player $player, Item $itemHand){
@@ -25,7 +25,7 @@ class PirateEntity extends Human{
 			return;
 		}
 		if(EloniaCore::getInstance()->getEssential()->hasRecoverEasterEggReward($player)){
-			$player->sendMessage('§5EasterEgg> §cTu as déjà récupéré la récompense !');
+			$player->sendMessage('§aTu es trop gourmand ! Tu as déjà reçu ta récompense');
 			return;
 		}
 		if($this->hasVisited($player)){
@@ -45,11 +45,11 @@ class PirateEntity extends Human{
 					return Item::get($idMetaAmount[0], $idMetaAmount[1], $idMetaAmount[2]);
 				}, self::REWARD);
 				$player->getInventory()->addItem(...$items);
-				$player->sendMessage('§5EasterEgg> §fFélicitation ! Tu as trouvé toutes les pièces, je te partage donc mon trésor !');
+				$player->sendMessage('§aTu as trouvé tout les easters eggs ! Voici ta récompense');
 				EloniaCore::getInstance()->getEssential()->onRecoverEasterEggReward($player);
 				return;
 			}
-			$player->sendMessage("§5EasterEgg> §fTu dois encore trouver §5 ". (50 - $i) ." §fpièces avant de recevoir ta récompense !");
+			$player->sendMessage("§cTu dois encore trouver ". (50 - $i) ." easter egg avant la récompense");
 			return;
 		}
 		if(!$this->namedtag->hasTag('VisitedPlayer')){
@@ -59,7 +59,7 @@ class PirateEntity extends Human{
 			$visitedPlayer[] = $player->getName();
 			$this->namedtag->setString('VisitedPlayer', implode(', ', $visitedPlayer));
 		}
-		$player->sendMessage('§5EasterEgg> §fMMh, es - tu prêt pour la chasse aux trésors ? Récolte les 50 pièces caché dans le spawn et reviens me voir une fois le trésor rassemblé !');
+		$player->sendMessage('§aTu viens de débloquer la chasse au trésor !');
 	}
 
 	public function hasVisited(Player $player): bool{

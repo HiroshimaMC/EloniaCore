@@ -34,7 +34,7 @@ class UpgradeManager
                 if (Economy::getMoneyMember($player) >= $info["money"]) {
                     Economy::remMoneyMember($player->getName(), $info["money"]);
                     $island->setMembersLimit($info["nextLimit"]);
-                    $island->sendMessage("§cIslandChat >> §fLa limite de membres a été améliorer, désormais, vous passez de {$info["limit"]} membres maximum à {$info["nextLimit"]} membres maximum.");
+                    $island->sendMessage("§cIslandChat >> §fLa limite de membre a été améliorer, désormais, vous passez de {$info["limit"]} membres maximum à {$info["nextLimit"]} membres maximum.");
                 }else{
                     $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage(Skyblock::getSkyblock()->getElonienManager()->getElonien($player), "NOT-MONEY"));
                 }
@@ -44,7 +44,7 @@ class UpgradeManager
                 if (Economy::getMoneyMember($player) >= $info["money"]) {
                     Economy::remMoneyMember($player->getName(), $info["money"]);
                     $island->setWarpsLimit($info["nextLimit"]);
-                    $island->sendMessage("§cIslandChat >> §fLa limite de warps a été améliorer, désormais, vous passez de {$info["limit"]} warps maximum à {$info["nextLimit"]} warps maximum.");
+                    $island->sendMessage("§cIslandChat >> §fLa limite de membre a été améliorer, désormais, vous passez de {$info["limit"]} warps maximum à {$info["nextLimit"]} warps maximum.");
                 }else{
                     $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage(Skyblock::getSkyblock()->getElonienManager()->getElonien($player), "NOT-MONEY"));
                 }
@@ -54,7 +54,7 @@ class UpgradeManager
                 if (Economy::getMoneyMember($player) >= $info["money"]) {
                     Economy::remMoneyMember($player->getName(), $info["money"]);
                     $island->setHoppersLimit($info["nextLimit"]);
-                    $island->sendMessage("§cIslandChat >> §fLa limite de hoppers a été améliorer, désormais, vous passez de {$info["limit"]} entonnoirs maximum à {$info["nextLimit"]} entonnoirs maximum.");
+                    $island->sendMessage("§cIslandChat >> §fLa limite de membre a été améliorer, désormais, vous passez de {$info["limit"]} entonnoirs maximum à {$info["nextLimit"]} entonnoirs maximum.");
                 }else{
                     $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage(Skyblock::getSkyblock()->getElonienManager()->getElonien($player), "NOT-MONEY"));
                 }
@@ -64,7 +64,7 @@ class UpgradeManager
                 if (Economy::getMoneyMember($player) >= $info["money"]) {
                     Economy::remMoneyMember($player->getName(), $info["money"]);
                     $island->setChestLimit($info["nextLimit"]);
-                    $island->sendMessage("§cIslandChat >> §fLa limite de coffres a été améliorer, désormais, vous passez de {$info["limit"]} coffres maximum à {$info["nextLimit"]} coffres maximum.");
+                    $island->sendMessage("§cIslandChat >> §fLa limite de membre a été améliorer, désormais, vous passez de {$info["limit"]} coffres maximum à {$info["nextLimit"]} coffres maximum.");
                 }else{
                     $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage(Skyblock::getSkyblock()->getElonienManager()->getElonien($player), "NOT-MONEY"));
                 }
@@ -74,7 +74,7 @@ class UpgradeManager
                 if (Economy::getMoneyMember($player) >= $info["money"]) {
                     Economy::remMoneyMember($player->getName(), $info["money"]);
                     $island->setSpawnersLimit($info["nextLimit"]);
-                    $island->sendMessage("§cIslandChat >> §fLa limite de spawners a été améliorer, désormais, vous passez de {$info["limit"]} spawners maximum à {$info["nextLimit"]} spawners maximum.");
+                    $island->sendMessage("§cIslandChat >> §fLa limite de membre a été améliorer, désormais, vous passez de {$info["limit"]} spawners maximum à {$info["nextLimit"]} spawners maximum.");
                 }else{
                     $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage(Skyblock::getSkyblock()->getElonienManager()->getElonien($player), "NOT-MONEY"));
                 }
@@ -138,11 +138,11 @@ class UpgradeManager
     {
         switch ($island->getMembersLimit()) {
             case 3:
-                return ["level" => 1, "limit" => 3, "next" => 2, "nextLimit" => 6, "money" => 150000, "coins" => "soon"];
-            case 6:
-                return ["level" => 2, "limit" => 6, "next" => 3, "nextLimit" => 9, "money" => 245000, "coins" => "soon"];
-            case 9:
-                return ["level" => 3, "limit" => 9, "next" => 3, "nextLimit" => 12, "money" => 500000, "coins" => "soon"];
+                return ["level" => 1, "limit" => 3, "next" => 2, "nextLimit" => 5, "money" => 150000, "coins" => "soon"];
+            case 5:
+                return ["level" => 2, "limit" => 5, "next" => 3, "nextLimit" => 8, "money" => 245000, "coins" => "soon"];
+            case 8:
+                return ["level" => 3, "limit" => 8, "next" => 3, "nextLimit" => 12, "money" => 500000, "coins" => "soon"];
             case 12:
                 return ["level" => 4, "limit" => 12, "next" => "Niveaux max", "nextLimit" => 12, "money" => 0, "coins" => "soon"];
         }
@@ -248,7 +248,6 @@ class UpgradeManager
             if (mt_rand(0, 1000) === 1) $island->addBank(5);
             return new Cobblestone();
         }
-        goto chance;
     }
 
     public static function OreLvl2(Island $island): Block

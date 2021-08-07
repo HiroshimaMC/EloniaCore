@@ -10,7 +10,7 @@ class BootsMercure extends GoldBoots
 {
     public function getMaxDurability(): int
     {
-        return 15000;
+        return 2500;
     }
 
     public function isUnbreakable(): bool

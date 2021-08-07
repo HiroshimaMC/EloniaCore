@@ -80,15 +80,10 @@ class ElonienListener implements Listener
     	if($damagerIsland and $victimIsland){
     		$victimIslandId = $victimIsland->getIdentifier();
     		if(
-    			$damagerIsland->getIdentifier() === $victimIslandId
+    			$damagerIsland->getIdentifier() === $victimIslandId or
+				$damagerIsland->getAlly()['id'] === $victimIslandId
 			){
     			$canAttack = false;
-			}
-    		$damagerAlly = 	$damagerIsland->getAlly();
-    		if(isset($damagerAlly['id'])){
-				if($damagerAlly['id'] === $victimIslandId){
-					$canAttack = false;
-				}
 			}
 		}
 

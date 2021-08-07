@@ -52,7 +52,7 @@ class EloniaBoss extends Monster
     protected $checkTargetSkipTicks = 1;
     protected $damagedByPlayer = false;
     protected $maxAge = 0;
-    protected $xpDropAmount = 150;
+    protected $xpDropAmount = 0;
     protected $attackDistance = 2;
 
     public function __construct(Level $level, CompoundTag $nbt)

@@ -21,7 +21,7 @@ class ListenerChat implements Listener
             if ($msg === strval($manager->answer)){
                 $manager->chat = null;
                 $somme = mt_rand(500, 3500);
-                Server::getInstance()->broadcastMessage("§cEvents >>§f {$player->getName()} a été le premier a trouver la bonne réponse ({$manager->answer}), il a remporté $somme$ !");
+                Server::getInstance()->broadcastMessage("§cEvents >>§f {$player->getName()} a été le/la premier a trouvé la bonne réponse ({$manager->answer}), il/elle gagne $somme$ !");
                 Economy::addMoneyMember($player->getName(), $somme);
             }
         }

@@ -45,13 +45,13 @@ class Create
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr"){
-            $form->setTitle("Elonia - Créée ton île - 1/3");
-            $form->addInput("§g> §fNom");
-            $form->addInput("§g> §fDescription");
+            $form->setTitle("Elonia - Crée ton île - 1/3");
+            $form->addInput("§8Nom");
+            $form->addInput("§8Description");
         }else{
             $form->setTitle("Elonia - Create your island - 1/3");
-            $form->addInput("§g> §fName");
-            $form->addInput("§g> §fDescription");
+            $form->addInput("§8Name");
+            $form->addInput("§8Description");
         }
         $form->sendToPlayer($player);
     }
@@ -102,51 +102,51 @@ class Create
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Créée ton île - 2/3");
-            $form->setContent("§g> §fChoisissez votre île:");
+            $form->setTitle("Elonia - Crée ton île - 2/3");
+            $form->setContent("§gChoissisez votre type d'île:");
             $form->addButton("§8Normal");
             $form->addButton("§8Facile");
             $form->addButton("§8Expert");
             if (EloniaCore::getInstance()->getGroups()->hasPermission($player, "vip.type")){
-                $form->addButton("§3VIP\n§8[Débloqué]");
+                $form->addButton("§8VIP\n§8[Débloqué]");
             }else{
-                $form->addButton("§3VIP\n§8[Bloqué]");
+                $form->addButton("§8VIP\n§8[Bloqué]");
             }
             if (EloniaCore::getInstance()->getGroups()->hasPermission($player, "mvp.type")){
-                $form->addButton("§gMVP\n§8[Débloqué]");
+                $form->addButton("§8MVP\n§8[Débloqué]");
             }else{
-                $form->addButton("§gMVP\n§8[Bloqué]");
+                $form->addButton("§8MVP\n§8[Bloqué]");
             }
             if (EloniaCore::getInstance()->getGroups()->hasPermission($player, "supreme.type")){
-                $form->addButton("§dSuprême - Basic\n§8[Débloqué]");
-                $form->addButton("§dSuprême - Hardcore\n§8[Débloqué]");
+                $form->addButton("§8Suprême - Basic\n§8[Débloqué]");
+                $form->addButton("§8Suprême - Hardcore\n§8[Débloqué]");
             }else{
-                $form->addButton("§dSuprême - Basic\n§8[Bloqué]");
-                $form->addButton("§dSuprême - Hardcore\n§8[Bloqué]");
+                $form->addButton("§8Suprême - Basic\n§8[Bloqué]");
+                $form->addButton("§8Suprême - Hardcore\n§8[Bloqué]");
             }
         }else{
             $form->setTitle("Elonia - Create your island - 2/3");
-            $form->setContent("§8> §fChoose your island:");
+            $form->setContent("§gChoose you island type:");
             $form->addButton("§8Basic");
             $form->addButton("§8Easy");
             $form->addButton("§8Hard");
             $form->addButton("§8Expert");
             if (EloniaCore::getInstance()->getGroups()->hasPermission($player, "vip.type")){
-                $form->addButton("§3VIP\n§8[Unlocked]");
+                $form->addButton("§8VIP\n§8[Unlocked]");
             }else{
-                $form->addButton("§3VIP\n§8[Locked]");
+                $form->addButton("§8VIP\n§8[Locked]");
             }
             if (EloniaCore::getInstance()->getGroups()->hasPermission($player, "mvp.type")){
-                $form->addButton("§gMVP\n§8[Unlocked]");
+                $form->addButton("§8MVP\n§8[Unlocked]");
             }else{
-                $form->addButton("§gMVP\n§8[Locked]");
+                $form->addButton("§8MVP\n§8[Locked]");
             }
             if (EloniaCore::getInstance()->getGroups()->hasPermission($player, "supreme.type")){
-                $form->addButton("§dSuprême - Basic\n§8[Unlocked]");
-                $form->addButton("§dSuprême - Hardcore\n§8[Unlocked]");
+                $form->addButton("§8Suprême - Basic\n§8[Unlocked]");
+                $form->addButton("§8Suprême - Hardcore\n§8[Unlocked]");
             }else{
-                $form->addButton("§dSuprême - Basic\n§8[Locked]");
-                $form->addButton("§dSuprême - Hardcore\n§8[Locked]");
+                $form->addButton("§8Suprême - Basic\n§8[Locked]");
+                $form->addButton("§8Suprême - Hardcore\n§8[Locked]");
             }
         }
         $form->sendToPlayer($player);

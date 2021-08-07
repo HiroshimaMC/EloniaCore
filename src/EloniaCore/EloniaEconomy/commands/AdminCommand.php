@@ -22,11 +22,7 @@ class AdminCommand extends PluginCommand
     public function execute(CommandSender $sender, string $commandLabel, array $args)
     {
         if ($sender instanceof Player){
-            if (EloniaCore::getInstance()->getGroups()->hasPermission($sender, "money.admin")){
-                Economy::AdminUI($sender);
-            }else{
-                $sender->sendMessage(EloniaCore::NO_PERM);
-            }
+            Economy::AdminUI($sender);
         }else{
             $sender->sendMessage("Pas dans la console");
         }

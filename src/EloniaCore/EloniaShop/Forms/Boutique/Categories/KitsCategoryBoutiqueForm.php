@@ -11,11 +11,10 @@ use pocketmine\Player;
 
 class KitsCategoryBoutiqueForm extends BaseSimpleForm{
 	protected function makeUI(SimpleForm $form, Player $player) : void{
-		$form->setTitle("Elonia - Boutique - Kits");
-		$form->setContent("§fPour voir le contenus des §gkits §ffaites §g/kits §fet séléctionner le §gkit\n§fque vous souhaitez voir !");
-		$form->addButton("Viking\n300 crédits", 0, 'textures/ui/viking');
-		$form->addButton("Archer\n200 crédits", 0, 'textures/ui/archer');
-		$form->addButton("Druide\n200 crédits", 0, 'textures/ui/druide');
+		$form->setTitle("Elonia - Boutique crédit");
+		$form->addButton("Viking\n300 crédits");
+		$form->addButton("Archer\n200 crédits");
+		$form->addButton("Druide\n200 crédits");
 	}
 
 	protected function handler(Player $player, $data) : void{

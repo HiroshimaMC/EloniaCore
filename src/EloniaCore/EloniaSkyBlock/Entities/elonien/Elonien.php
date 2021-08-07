@@ -52,7 +52,7 @@ class Elonien extends BaseElonien
 
     public function getIslandByLevel(): ?Island
     {
-        return Skyblock::getSkyblock()->getIslandManager()->getIsland($this->player->getLevel()->getName());
+        return Skyblock::getSkyblock()->getIslandManager()->getIslandByLevel($this->player->getLevel());
     }
 
     public function hasIsland(): bool

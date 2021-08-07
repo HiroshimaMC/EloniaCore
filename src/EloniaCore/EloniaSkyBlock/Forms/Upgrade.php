@@ -57,8 +57,8 @@ class Upgrade
         $oreLvl = UpgradeManager::decodeMinions($island);
         $oreLvl = $oreLvl["level"];
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia | Améliorations");
-            $form->setContent("§g> §fBienvenue dans le menu d'amélioration d'EloniaSkyBlock");
+            $form->setTitle("Elonia - Améliorations - Skyblock");
+            $form->setContent("§gBienvenue dans le menu d'amélioration d'EloniaSkyBlock");
             $form->addButton("§8Membres - Niveau $membersLvl", 0 , "textures/ui/member-icon");
             $form->addButton("§8Warps - Niveau $warpsLvl", 0, "textures/ui/warp");
             $form->addButton("§8Entonnoirs - Niveau $hoppersLvl", 0, "textures/ui/hopper");
@@ -68,8 +68,8 @@ class Upgrade
             $form->addButton("§8Générateur à Minerai - Niveau $oreLvl", 0, "textures/ui/ore");
             $form->addButton("§4Quitter", 0, "textures/ui/back-icon");
         }else{
-            $form->setTitle("Elonia | Upgrades");
-            $form->setContent("§g> §fWelcome to the upgrades menu of EloniaSkyBlock");
+            $form->setTitle("Elonia - Upgrades - Skyblock");
+            $form->setContent("§gWelcome to the upgrades menu of EloniaSkyBlock");
             $form->addButton("§8Members - Level $membersLvl", 0 , "textures/ui/member-icon");
             $form->addButton("§8Warps - Level $warpsLvl", 0, "textures/ui/warp");
             $form->addButton("§8Hoppers - Level $hoppersLvl", 0, "textures/ui/hopper");
@@ -100,12 +100,12 @@ class Upgrade
         $money = $info["money"];
         $coins = $info["coins"];
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr"){
-            $form->setTitle("Elonia | Amélioration $upgradeName");
+            $form->setTitle("Elonia - Amélioration $upgradeName - SkyBlock");
             $form->setContent("§fActuellement, votre amélioration est au niveau §g$level §f, vous pouvez allez jusqu'à §g$oldCount $upgradeName\n\n§fEn améliorant, votre amélioration passera au niveau §g$newLevel §f, vous pourrez allez jusqu'à §g$newCount $upgradeName §f.\n\n§gL'amélioration coûte: $money  ou $coins .");
             $form->addButton("§8Améliorer\n§g$money ");
             $form->addButton("§8Quitter");
         }else{
-            $form->setTitle("Elonia | $upgradeName Upgrades");
+            $form->setTitle("Elonia - $upgradeName Upgrades - SkyBlock");
             $form->setContent("§fActuellement, votre amélioration est au niveau $level, vous pouvez allez jusqu'à $oldCount $upgradeName\n\n§fEn améliorant, votre amélioration passera au niveau $newLevel, vous pourrez allez jusqu'à $newCount $upgradeName.\n\n§fL'amélioration coûte: $money  ou $coins .");
             $form->addButton("§8Upgrades\n§g$money ");
             $form->addButton("§8Exit");
@@ -129,12 +129,12 @@ class Upgrade
         $money = $upgrade["money"];
         $coins = $upgrade["coins"];
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr"){
-            $form->setTitle("Elonia | Amélioration Minerai");
+            $form->setTitle("Elonia - Amélioration Minerai - SkyBlock");
             $form->setContent("§fActuellement, votre amélioration est au niveau §g$level §f\n\n§fEn améliorant, votre amélioration passera au niveau §g$newLevel §f, vous débloquerai les minerais suivant \n$unlock §f.\n\n§gL'amélioration coûte: $money  ou $coins .");
             $form->addButton("§8Améliorer\n§g$money ");
             $form->addButton("§8Quitter");
         }else{
-            $form->setTitle("Elonia | Ore Upgrades");
+            $form->setTitle("Elonia - Ore Upgrades - SkyBlock");
             $form->setContent("§fActuellement, votre amélioration est au niveau §g$level\n\n§fEn améliorant, votre amélioration passera au niveau §g$newLevel §f, vous débloquerai les minerais suivant: \n$unlock.\n\n§fL'amélioration coûte: $money  ou $coins .");
             $form->addButton("§8Upgrades\n§g$money ");
             $form->addButton("§8Exit");

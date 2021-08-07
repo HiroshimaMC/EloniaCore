@@ -49,6 +49,8 @@ class Challenge
         if ($elonien->getIsland() !== null){
             $island = $elonien->getIsland();
             if ($player->getLevel()->getName() === "Mine"){
+                self::$islandBar->removePlayer($player);
+                self::$netherBar->removePlayer($player);
                 if ($island->getMineChallenge() != 0) $chId = explode("-", $island->getMineChallenge())[1]; else return;
                 $ch = $island->getMineChallenge();
                 if ($elonien->getIsland()->getMineChallengeProgression() === 0) $pourcent = 1; else $pourcent = ($elonien->getIsland()->getMineChallengeProgression()/self::getMineAPI()->getCountChallenge($ch))*100;
@@ -62,17 +64,12 @@ class Challenge
 					return;
 				}
                 $subtitle = "§g$event §f{$number}x §g$block";
-				$players = [];
-				foreach ($island->getElonienOnline() as $member){
-				    $players[] = $member->getPlayer();
-                }
-                self::$islandBar->removePlayers($players);
-                self::$netherBar->removePlayers($players);
-                self::$mineBar->setTitleFor($players,"§gElonia §f- §gChallenge n°$chId §f- §g{$count}§f/§g$number")->setPercentageFor($players, $pourcent/100)->setSubTitleFor($players, $subtitle)->addPlayers($players);
                 self::$mineBar->setTitleFor([$player],"§gElonia §f- §gChallenge n°$chId §f- §g{$count}§f/§g$number")->setPercentageFor([$player], $pourcent/100)->setSubTitleFor([$player], $subtitle)->addPlayer($player);
                 return;
             }
             if ($player->getLevel()->getName() === $island->getNetherLevel()->getName()){
+                self::$islandBar->removePlayer($player);
+                self::$mineBar->removePlayer($player);
                 if ($island->getNetherChallenge() != 0) $chId = $island->getNetherChallenge(); else return;
                 $ch = $island->getNetherChallenge();
                 if ($elonien->getIsland()->getNetherChallengeProgression() === 0) $pourcent = 1; else $pourcent = ($elonien->getIsland()->getNetherChallengeProgression()/self::getNetherAPI()->getCountChallenge($ch))*100;
@@ -86,16 +83,11 @@ class Challenge
 					return;
 				}
                 $subtitle = "§g$event §f{$number}x §g$block";
-                $players = [];
-                foreach ($island->getElonienOnline() as $member){
-                    $players[] = $member->getPlayer();
-                }
-                self::$islandBar->removePlayers($players);
-                self::$mineBar->removePlayers($players);
-                self::$netherBar->setTitleFor($players,"§gElonia §f- §gChallenge n°$chId §f- §g{$count}§f/§g$number")->setPercentageFor($players, $pourcent/100)->setSubTitleFor($players, $subtitle)->addPlayers($players);
                 self::$netherBar->setTitleFor([$player],"§gElonia §f- §gChallenge n°$chId §f- §g{$count}§f/§g$number")->setPercentageFor([$player], $pourcent/100)->setSubTitleFor([$player], $subtitle)->addPlayer($player);
                 return;
             }
+            self::$mineBar->removePlayer($player);
+            self::$netherBar->removePlayer($player);
             $chId = $island->getIslandChallenge();
 			if ($island->getRank() !== "...") $ch = strtolower($island->getRank())."-".$chId; else $ch = "no-".$chId;
             if ($elonien->getIsland()->getIslandChallengeProgression() === 0) $pourcent = 1; else $pourcent = ($elonien->getIsland()->getIslandChallengeProgression()/self::getIslandAPI()->getCountChallenge($ch))*100;
@@ -108,16 +100,8 @@ class Challenge
 				$manager->sendReward($player, $island, $ch);
 				return;
 			}
-            $players = [];
-            foreach ($island->getElonienOnline() as $member){
-                $players[] = $member->getPlayer();
-            }
-            self::$mineBar->removePlayers($players);
-            self::$netherBar->removePlayers($players);
             $subtitle = "§g$event §f{$number}x §g$block";
-            self::$islandBar->setTitleFor($players,"§gElonia §f- §gChallenge n°$chId §f- §g{$count}§f/§g$number")->setPercentageFor($players, $pourcent/100)->setSubTitleFor($players, $subtitle)->addPlayers($players);
             self::$islandBar->setTitleFor([$player],"§gElonia §f- §gChallenge n°$chId §f- §g{$count}§f/§g$number")->setPercentageFor([$player], $pourcent/100)->setSubTitleFor([$player], $subtitle)->addPlayer($player);
-            return;
         }
         return; // meskine il a pas d'island
     }

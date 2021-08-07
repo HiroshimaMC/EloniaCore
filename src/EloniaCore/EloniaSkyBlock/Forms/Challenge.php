@@ -158,7 +158,7 @@ class Challenge
 
     private static function InfoChallenge(Player $player, Island $island, $challenge): void
     {
-        if ($island->getIslandChallenge() == explode("-", $challenge)[1]){
+        if ($island->getIslandChallenge() === explode("-", $challenge)[1]){
             $manager = \EloniaCore\EloniaChallenge\Challenge::getIslandAPI();
             $form = new SimpleForm(function (Player $player, ?int $data) use ($island) {
                 if (!isset($data)) return;
