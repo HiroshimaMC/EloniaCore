@@ -115,6 +115,7 @@ class EloniaCore extends PluginBase implements Listener
 
     }
     public function onCreationPlayer(PlayerCreationEvent $event){
+	    var_dump('ça passe issou');
         $event->setPlayerClass(EloniaPlayer::class);
     }
     /**
