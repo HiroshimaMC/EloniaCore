@@ -5,6 +5,7 @@ namespace EloniaCore\EloniaEssential\Tasks;
 
 
 use EloniaCore\EloniaBox\Listeners\BoxAnimation;
+use EloniaCore\EloniaEssential\Entities\EasterEgg;
 use EloniaCore\EloniaModded\Entities\CauldronEntity;
 use pocketmine\entity\Creature;
 use pocketmine\entity\Human;
@@ -53,7 +54,7 @@ class ClearLag extends Task
                     if (
                         $entity instanceof CauldronEntity
                         OR $entity instanceof Monster
-                        OR $entity instanceof BoxAnimation){
+                        OR $entity instanceof BoxAnimation OR $entity instanceof EasterEgg){
                         continue;
                     }
                     if($entity instanceof ItemEntity){

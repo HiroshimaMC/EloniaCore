@@ -102,7 +102,7 @@ class Elonien extends BaseElonien
 
     public function removeInvitation(Invitation $invitation): void
     {
-        $key = array_search($invitation, $this->invitations);
+        $key = array_search($invitation, $this->invitations, true);
         if($key != false) {
             unset($this->invitations[$key]);
         }
