@@ -12,8 +12,6 @@ use EloniaCore\EloniaSkyBlock\Skyblock;
 use EloniaCore\EloniaSkyBlock\Utils\RankIds;
 use EloniaCore\EloniaSkyBlock\Utils\UpgradeManager;
 use pocketmine\block\Air;
-use pocketmine\block\Block;
-use pocketmine\block\BlockIds;
 use pocketmine\block\Cobblestone;
 use pocketmine\block\Solid;
 use pocketmine\event\block\BlockBreakEvent;
@@ -50,22 +48,11 @@ class IslandListener implements Listener
     public function onBreak(BlockBreakEvent $event): void
     {
         $elonien = Skyblock::getSkyblock()->getElonienManager()->getElonien($event->getPlayer());
-        if(($island = Skyblock::getSkyblock()->getIslandManager()->getIslandByLevel($elonien->getPlayer()->getLevel())) == null) {
+        if(($island = $elonien->getIslandByLevel()) == null) {
             return;
         }
         $this->checkPermissionToBreak($island, $elonien, $event);
         if(!$event->isCancelled() and $event->getBlock() instanceof Solid) {
-            switch ($event->getBlock()->getId()){
-                case BlockIds::CHEST:
-                        $island->setChest($island->getChest()-1);
-                    break;
-                case BlockIds::HOPPER_BLOCK:
-                        $island->setHopper($island->getHopper()-1);
-                    break;
-                case BlockIds::MOB_SPAWNER:
-                        $island->setSpawner($island->getSpawner()-1);
-                    break;
-            }
             $island->destroyBlock();
         }
     }
@@ -76,7 +63,7 @@ class IslandListener implements Listener
             return;
         }
         $elonien->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "NOT-PERM"));
-        $event->setCancelled(true);
+        $event->setCancelled();
     }
 
     private function checkPermissionToPlace(Island $island, Elonien $elonien, Cancellable $event)
@@ -85,7 +72,7 @@ class IslandListener implements Listener
             return;
         }
         $elonien->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "NOT-PERM"));
-        $event->setCancelled(true);
+        $event->setCancelled();
     }
 
     private function checkPermissionToBreak(Island $island, Elonien $elonien, Cancellable $event)
@@ -94,47 +81,17 @@ class IslandListener implements Listener
             return;
         }
         $elonien->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "NOT-PERM"));
-        $event->setCancelled(true);
+        $event->setCancelled();
     }
 
     public function onPlace(BlockPlaceEvent $event): void
     {
         $elonien = Skyblock::getSkyblock()->getElonienManager()->getElonien($event->getPlayer());
-        if(($island = Skyblock::getSkyblock()->getIslandManager()->getIslandByLevel($elonien->getPlayer()->getLevel())) == null) {
+        if(($island = $elonien->getIslandByLevel()) == null) {
             return;
         }
         $this->checkPermissionToPlace($island, $elonien, $event);
         if(!$event->isCancelled() and $event->getBlock() instanceof Solid) {
-            $name = $event->getBlock()->getName();
-            switch ($event->getBlock()->getId()){
-                case BlockIds::CHEST:
-                    if ($island->getChest() >= $island->getChestLimit()){
-                        $event->setCancelled(true);
-                        $elonien->sendMessage("§cIslandChat >> §fVous devez améliorer votre limite pour poser plus de {$name}.");
-                        return;
-                    }else{
-                        $island->setChest($island->getChest()+1);
-                    }
-                    break;
-                case BlockIds::HOPPER_BLOCK:
-                    if ($island->getHopper() >= $island->getHoppersLimit()){
-                        $event->setCancelled(true);
-                        $elonien->sendMessage("§cIslandChat >> §fVous devez améliorer votre limite pour poser plus de {$name}.");
-                        return;
-                    }else{
-                        $island->setHopper($island->getHopper()+1);
-                    }
-                    break;
-                case BlockIds::MOB_SPAWNER:
-                    if ($island->getSpawner() >= $island->getSpawnersLimit()){
-                        $event->setCancelled(true);
-                        $elonien->sendMessage("§cIslandChat >> §fVous devez améliorer votre limite pour poser plus de {$name}.");
-                        return;
-                    }else{
-                        $island->setSpawner($island->getSpawner()+1);
-                    }
-                    break;
-            }
             $island->addBlock();
         }
     }
@@ -142,8 +99,8 @@ class IslandListener implements Listener
     public function onBlockForm(BlockFormEvent $event): void
     {
         $block = $event->getBlock();
-        $island = $this->manager->getIslandByLevel($block->getLevel());
-        if($island != null and !($block instanceof Solid) and ($event->getNewState() instanceof Solid)) {
+        $island = $this->manager->getIsland($block->getLevel()->getName());
+        if($island != null and !$block instanceof Solid and $event->getNewState() instanceof Solid) {
             $newblock = new Air();
             switch ($island->getOreUpgrade()){
                 case 1:
@@ -162,17 +119,17 @@ class IslandListener implements Listener
                     $newblock = UpgradeManager::OreLvl5($island);
                     break;
             }
-            $event->setCancelled(true);
-            $island->getLevel()->setBlock($event->getBlock(), $newblock, true, false);
+            $event->setCancelled();
+            $island->getLevel()->setBlock($event->getBlock(), $newblock, true, true);
             $island->addBlock();
-            return;
         }
     }
 
     public function onInteract(PlayerInteractEvent $event): void
     {
         $elonien = Skyblock::getSkyblock()->getElonienManager()->getElonien($event->getPlayer());
-        if(($island = Skyblock::getSkyblock()->getIslandManager()->getIslandByLevel($elonien->getPlayer()->getLevel())) != null) {
+        $island = $elonien->getIslandByLevel();
+        if($island != null) {
             $this->checkPermissionToInteract($island, $elonien, $event);
         }
     }

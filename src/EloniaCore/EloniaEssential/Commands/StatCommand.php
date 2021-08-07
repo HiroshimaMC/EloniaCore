@@ -50,8 +50,8 @@ class StatCommand extends PluginCommand
         $vote = $data["vote"];
         $pointVote = $data["votePoint"];
         $form = new SimpleForm(function (Player $player, $data = null){});
-        $form->setTitle("Elonia - Statistiques");
-        $form->setContent("§gPseudo >>§f $name\n§gGrade >>§f $grade\n§gIle >> §f$ile\n§gTemp de jeu >>§f $time\n\n§gMonnaie >> §f$money\n§gCrédits >>§f $credit\n§gVote >>§f $vote\n\n§gKill >>§f $kill\n§gMort >>§f $dead\n§gBoss tué >>§f $boss");
+        $form->setTitle("Elonia - Stats");
+        $form->setContent("§gPseudo >>§f $name\n§gGrade >>§f $grade\n§gIle >> §f$ile\n§gTemp en jeu >>§f $time\n\n§gMonnaie >> §f$money\n§gCrédits >>§f $credit\n§gPoint de vote >>§f $pointVote\n§gVote >>§f $vote\n\n§gKill >>§f $kill\n§gMort >>§f $dead\n§gBoss tué >>§f $boss");
         $form->addButton("§4Quitter");
         $form->sendToPlayer($player);
     }

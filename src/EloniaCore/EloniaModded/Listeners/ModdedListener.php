@@ -15,13 +15,11 @@ use EloniaCore\EloniaModded\Tasks\PickaxeMod;
 use EloniaCore\EloniaModded\Tiles\ExpBankTile;
 use EloniaCore\EloniaModded\Utils\CustomItem;
 use EloniaCore\EloniaModded\Utils\ItemsManager;
-use EloniaCore\EloniaSkyBlock\Utils\RanksManager;
 use pocketmine\block\Block;
 use pocketmine\block\Chest;
 use pocketmine\entity\Effect;
 use pocketmine\entity\EffectInstance;
 use pocketmine\event\block\BlockBreakEvent;
-use pocketmine\event\block\BlockPlaceEvent;
 use pocketmine\event\entity\EntityDamageByEntityEvent;
 use pocketmine\event\inventory\CraftItemEvent;
 use pocketmine\event\Listener;
@@ -57,12 +55,6 @@ class ModdedListener implements Listener
     {
         if ($event->getPlayer()->isSneaking()) {
             if ($event->getItem()->getId() === Item::GOLD_PICKAXE) {
-				$player = $event->getPlayer();
-				$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
-				if(!RanksManager::elonienHasRank($elonien, 'Legend')){
-					$player->sendTip('§cTu dois posséder le rank Legend');
-					return;
-				}
                 if (!$this->modded->PickaxePowerAvaible($event->getPlayer())) {
                     EloniaCore::getInstance()->getScheduler()->scheduleDelayedTask(new PickaxeMod($event->getPlayer(), $this->modded), 20 * 60 * 5);
                     $this->modded->pickaxeMod[$event->getPlayer()->getName()] = time() + 60 * 5;
@@ -107,16 +99,7 @@ class ModdedListener implements Listener
     }
 
     // Forge
-	public function onPlaceForge(BlockPlaceEvent $event){
-		if ($event->getBlock() instanceof Forge){
-			$player = $event->getPlayer();
-			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
-			if(!RanksManager::elonienHasRank($elonien, 'Wizard')){
-				$event->setCancelled();
-				$player->sendTip('§cTu dois posséder le rank Wizard');
-			}
-		}
-	}
+
     public function ForgeInteraction(PlayerInteractEvent $event): void
     {
         if ($event->getBlock() instanceof Forge){
@@ -128,18 +111,6 @@ class ModdedListener implements Listener
     }
 
     // Elevator
-
-	public function onPlaceElevator(BlockPlaceEvent $event){
-    	$block = $event->getBlock()->getPickedItem();
-		if($block->getId() === Item::ORANGE_GLAZED_TERRACOTTA){
-			$player = $event->getPlayer();
-			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
-			if(!RanksManager::elonienHasRank($elonien, 'Expert')){
-				$event->setCancelled();
-				$player->sendTip('§cTu dois posséder le rank Expert');
-			}
-		}
-	}
 
     public function onJump(PlayerJumpEvent $event): void
     {
@@ -227,36 +198,16 @@ class ModdedListener implements Listener
 
     // ExpBank && SellWand
 
-	public function onPlaceExpBank(BlockPlaceEvent $event){
-    	$block = $event->getBlock();
-    	$player = $event->getPlayer();
-		$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
-    	if($block instanceof ExpBank){
-			if(!RanksManager::elonienHasRank($elonien, 'King')){
-				$event->setCancelled();
-				$player->sendTip('§cTu dois posséder le rank King');
-			}
-		}
-	}
-
     public function ExpBank(PlayerInteractEvent $event): void
     {
         $player = $event->getPlayer();
         $block = $event->getBlock();
         $item = $event->getItem();
-
-		$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
-
         if ($block instanceof ExpBank){
             if (!$player->isSneaking()){
                 $tile = $block->getLevel()->getTile($block);
                 if (!$tile instanceof ExpBankTile) return;
-				if(RanksManager::elonienHasRank($elonien, 'King')){
-					ExpBankUI::Main($player, $tile);
-
-				} else {
-					$player->sendTip('§cTu dois posséder le rank King');
-				}
+                ExpBankUI::Main($player, $tile);
                 return;
             }
         }
@@ -274,7 +225,9 @@ class ModdedListener implements Listener
             }else{
                 $player->sendMessage("§f[§cE§f] §cCette bouteille d'expérience ne contient aucun niveaux d'expérience.");
                 $player->getInventory()->removeItem(Item::get(Item::EXPERIENCE_BOTTLE, 0, 1));
-                    $player->addXp(rand(3, 10));
+                if ($player->isOp()){
+                    $player->addXpLevels(100);
+                }
             }
             return;
         }
@@ -314,42 +267,4 @@ class ModdedListener implements Listener
         }
     }
 
-    public function bowInteract(PlayerInteractEvent $event){
-    	$item = $event->getItem();
-    	if($item->getId() === Item::BOW){
-    		$player = $event->getPlayer();
-			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
-			if(!RanksManager::elonienHasRank($elonien, 'Warrior')){
-				$player->sendTip('§cTu dois posséder le rank Warrior');
-				$event->setCancelled();
-			}
-		}
-	}
-
-	/**
-	 * @param BlockBreakEvent $event
-	 */
-	public function blockBreakEvent(BlockBreakEvent $event){
-		$block = $event->getBlock();
-		if($block->getId() === 231){
-			$player = $event->getPlayer();
-			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
-			if(!RanksManager::elonienHasRank($elonien, 'Lord')){
-				$player->sendTip('§cTu dois posséder le rank Lord');
-				$event->setCancelled();
-			}
-		}
-	}
-
-	public function goldSwordInteractEvent(PlayerInteractEvent $event){
-		if($event->getItem()->getId() === Item::GOLD_SWORD){
-			$player = $event->getPlayer();
-			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
-			if(!RanksManager::elonienHasRank($elonien, 'Legend')){
-				$event->setCancelled();
-				$player->sendTip('§cTu dois posséder le rank Legend');
-			}
-		}
-
-	}
 }

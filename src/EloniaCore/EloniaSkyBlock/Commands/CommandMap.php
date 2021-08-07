@@ -21,7 +21,6 @@ use EloniaCore\EloniaSkyBlock\Commands\args\SetSpawnCommand;
 use EloniaCore\EloniaSkyBlock\Commands\args\SettingsCommand;
 use EloniaCore\EloniaSkyBlock\Commands\args\TopCommand;
 use EloniaCore\EloniaSkyBlock\Commands\args\UpgradeCommand;
-use EloniaCore\EloniaSkyBlock\Commands\args\ShopCommand;
 use EloniaCore\EloniaSkyBlock\Commands\args\VisitCommand;
 use EloniaCore\EloniaSkyBlock\Commands\args\WarpCommand;
 use EloniaCore\EloniaSkyBlock\Forms\MainUI;
@@ -100,7 +99,6 @@ class CommandMap extends Command implements PluginIdentifiableCommand
         $this->registerCommand(new WarpCommand($this));
         $this->registerCommand(new LeaveCommand($this));
         $this->registerCommand(new SetSpawnCommand($this));
-        $this->registerCommand(new ShopCommand($this));
     }
 
     public function execute(CommandSender $sender, string $commandLabel, array $args)

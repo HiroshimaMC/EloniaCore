@@ -37,6 +37,7 @@ class WarpCommand extends PluginCommand
                         $explode = explode(":", $warp);
                         if ($explode[0] === $args[1]){
                             unset(EloniaCore::getInstance()->getEssential()->warps[$key]);
+                            var_dump(EloniaCore::getInstance()->getEssential()->warps);
                             $sender->sendMessage("§f[§gE§f] Ce warp a été supprimer.");
                         }
                     }
@@ -53,13 +54,6 @@ class WarpCommand extends PluginCommand
             if (is_null($data)) return;
             $explode = explode(":", $data);
             $level = Server::getInstance()->getLevelByName($explode[4]);
-            if(!$level){
-            	if(!Server::getInstance()->loadLevel($explode[4])){
-					$player->sendMessage("§f[§gE§f] §cLe monde du warp {$explode[0]} n'existe plus");
-            		return;
-				}
-				$level = Server::getInstance()->getLevelByName($explode[4]);
-			}
             $player->teleport(new Position($explode[1], $explode[2], $explode[3], $level));
             $player->sendMessage("§f[§gE§f] Vous avez été téléporté au warp {$explode[0]}");
         });

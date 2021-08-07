@@ -12,15 +12,14 @@ use pocketmine\Player;
 
 class KeysCategoryBoutiqueForm extends BaseSimpleForm{
 	protected function makeUI(SimpleForm $form, Player $player) : void{
-		$form->setTitle("Elonia - Boutique - Clés");
-		$form->setContent("§fPour voir le §gcontenus §fdes §gboxs §frendez vous sur notre site dans la catégorie §gwiki §f!");
-		$form->addButton("1 clé légendaire\n200 crédits", 0, 'textures/ui/l1');
-		$form->addButton("5 clés légendaire\n1000 crédits", 0, 'textures/ui/l2');
-		$form->addButton("10 clés légendaire\n2000 crédits", 0, 'textures/ui/l3');
-		$form->addButton("30 clés légendaire\n6000 crédits", 0, 'textures/ui/l4');
-		$form->addButton("1 clé rare\n150 crédits", 0, 'textures/ui/r1');
-		$form->addButton("5 clés rare\n750 crédits", 0, 'textures/ui/r2');
-		$form->addButton("10 clés rare\n1500 crédits", 0, 'textures/ui/r3');
+		$form->setTitle("Elonia - Boutique crédit");
+		$form->addButton("1 clé légendaire\n200 crédits");
+		$form->addButton("5 clés légendaire\n1000 crédits");
+		$form->addButton("10 clés légendaire\n2000 crédits");
+		$form->addButton("30 clés légendaire\n6000 crédits");
+		$form->addButton("1 clé rare\n150 crédits");
+		$form->addButton("5 clés rare\n750 crédits");
+		$form->addButton("10 clés rare\n1500 crédits");
 	}
 
 	protected function handler(Player $player, $data) : void{

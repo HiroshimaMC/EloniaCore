@@ -41,10 +41,10 @@ class LeaderMoney extends Monster
             $allMoney = Economy::getAllMoney();
             arsort($allMoney);
             $top = 1;
-            $tag = "§7- §gTop §f- §gMonnaie §7-\n";
+            $tag = "EloniaTop - Money\n";
             foreach ($allMoney as $name => $value){
                 if ($top <= 10){
-                    $tag .= "§g$top §f- §f$name §f- §g$value \n";
+                    $tag .= "#$top - $name - $value \n";
                 }else continue;
                 $top++;
             }

@@ -96,12 +96,10 @@ class MobStacker
         $event = new EntityDeathEvent($entity, $this->entity->getDrops());
         $event->call();
         $this->updateNameTag();
-        if($player){
-			foreach ($this->entity->getDrops() as $drop){
-				$player->getInventory()->addItem($drop);
-			}
-			$player->addXp($entity->getXpDropAmount());
-		}
+        foreach ($this->entity->getDrops() as $drop){
+            $player->getInventory()->addItem($drop);
+        }
+        $player->addXp($entity->getXpDropAmount());
         return true;
     }
 

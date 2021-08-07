@@ -76,16 +76,16 @@ class Settings
         }
         $bank = $island->getBank();
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia | Paramètres");
-            $form->setContent("§gNom: §f$name\n§gDescription: §f$desc\n§gRank: §f$rank\n§gMembres ($countMember/$maxMember): §f$members\n§gStatut: §f$status\n§gBanque: §f$bank");
+            $form->setTitle("Elonia - Paramètres - SkyBlock");
+            $form->setContent("§gNom: §f$name\n§gDescription: §f$desc\n§gRank: §f$rank\n§gMembres ($countMember/$maxMember): §f$members\n§gStatut: $status\n§gBanque: $bank");
             $form->addButton("§8Réinitialiser son île");
             $form->addButton("§8Définir la description");
             $form->addButton("§8Définir le nom");
             $form->addButton("§8Définir le statut");
             $form->addButton("§8Permissions");
         }else{
-            $form->setTitle("Elonia | Settings");
-            $form->setContent("§gName: §f$name\n§gDescription: §f$desc\n§gRank: §f$rank\n§gMembers ($countMember/$maxMember): §f$members\n§gStatus: §f$status\n§gBank: §f$bank");
+            $form->setTitle("Elonia - Settings - SkyBlock");
+            $form->setContent("§gName: §f$name\n§gDescription: §f$desc\n§gRank: §f$rank\n§gMembers ($countMember/$maxMember): §f$members\n§gStatus: $status\n§gBank: $bank");
             $form->addButton("§8Reset your island");
             $form->addButton("§8Set description");
             $form->addButton("§8Set name");
@@ -125,12 +125,12 @@ class Settings
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia | Permissions");
+            $form->setTitle("Elonia - Permissions - SkyBlock");
             $form->addButton("§8Membre\n§gGerer les permissions");
             $form->addButton("§8Officier\n§gGerer les permissions");
             $form->addButton("§8Chef\n§gGerer les permissions");
         }else{
-            $form->setTitle("Elonia | Permissions");
+            $form->setTitle("Elonia - Permissions - SkyBlock");
             $form->addButton("§8Members\n§gManage permissions");
             $form->addButton("§8Officer\n§gManage permissions");
             $form->addButton("§8Leader\n§gManage permissions");
@@ -166,14 +166,14 @@ class Settings
         });
         $perms = ["interact", "place", "break", "deposit-money", "recup-money", "name", "desc", "status", "reset", "kick", "promote", "perms", "invite", "warps", "setspawn"];
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr"){
-            $form->setTitle("Elonia | Permissions Membre");
+            $form->setTitle("Elonia - Membres Permissions");
             foreach ($perms as $perm){
                 $name = PermManager::TranslatePerm($player, $perm);
                 $status = $island->hasMemberPerm($perm);
                 $form->addToggle($name, $status);
             }
         }else{
-            $form->setTitle("Elonia | Member Permissions");
+            $form->setTitle("Elonia - Members Permissions");
             foreach ($perms as $perm){
                 $name = PermManager::TranslatePerm($player, $perm);
                 $status = $island->hasMemberPerm($perm);
@@ -211,14 +211,14 @@ class Settings
         });
         $perms = ["interact", "place", "break", "deposit-money", "recup-money", "name", "desc", "status", "reset", "kick", "promote", "perms", "invite", "warps", "setspawn"];
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr"){
-            $form->setTitle("Elonia | Permission Officier");
+            $form->setTitle("Elonia - Officier Permissions");
             foreach ($perms as $perm){
                 $name = PermManager::TranslatePerm($player, $perm);
                 $status = $island->hasOfficierPerm($perm);
                 $form->addToggle($name, $status);
             }
         }else{
-            $form->setTitle("Elonia | Officer Permissions");
+            $form->setTitle("Elonia - Officer Permissions");
             foreach ($perms as $perm){
                 $name = PermManager::TranslatePerm($player, $perm);
                 $status = $island->hasOfficierPerm($perm);
@@ -256,14 +256,14 @@ class Settings
         });
         $perms = ["interact", "place", "break", "deposit-money", "recup-money", "name", "desc", "status", "reset", "kick", "promote", "perms", "invite", "warps", "setspawn"];
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr"){
-            $form->setTitle("Elonia | Permission Chef");
+            $form->setTitle("Elonia - Leader Permissions");
             foreach ($perms as $perm){
                 $name = PermManager::TranslatePerm($player, $perm);
                 $status = $island->hasLeaderPerm($perm);
                 $form->addToggle($name, $status);
             }
         }else{
-            $form->setTitle("Elonia | Leader Permissions");
+            $form->setTitle("Elonia - Leader Permissions");
             foreach ($perms as $perm){
                 $name = PermManager::TranslatePerm($player, $perm);
                 $status = $island->hasLeaderPerm($perm);
@@ -284,13 +284,13 @@ class Settings
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia | Réinitialisation");
-            $form->setContent("§fÊtes-vous sûr de vouloir supprimer votre île ?\n§fAprès cette action votre île sera irrécupérable.");
+            $form->setTitle("Elonia - Réinitialisation - Skyblock");
+            $form->setContent("§gÊtes-vous sûr de vouloir réinitialiser votre île ?\n§gVous ne pourrez pas la récupérer.");
             $form->setButton1("§8Oui");
             $form->setButton2("§8Non");
         }else{
-            $form->setTitle("Elonia | Reset");
-            $form->setContent("§fAre you sure you want to delete your island ?\n§fAfter this action your island will be unrecoverable.");
+            $form->setTitle("Elonia - Reset - Skyblock");
+            $form->setContent("§gAre you sure you want to reset your island ?\n§gYou won't be able to get it back.");
             $form->setButton1("§8Yes");
             $form->setButton2("§8No");
         }
@@ -312,12 +312,12 @@ class Settings
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr"){
-            $form->setTitle("Elonia | Description");
-            $form->addLabel("§g> §fTaper la description que vous voulez !");
+            $form->setTitle("Elonia - Description - Skyblock");
+            $form->addLabel("Taper la description que vous voulez");
             $form->addInput("§8Description");
         }else{
-            $form->setTitle("Elonia | Description");
-            $form->addLabel("§g> §fType the description you want !");
+            $form->setTitle("Elonia - Create your island - 1/3");
+            $form->addInput("§8Name");
             $form->addInput("§8Description");
         }
         $form->sendToPlayer($player);
@@ -341,12 +341,11 @@ class Settings
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr"){
-            $form->setTitle("Elonia | Nom");
-            $form->addLabel("§g> §fTaper le nom que vous voulez !");
-            $form->addInput("§8Nom");
+            $form->setTitle("Elonia - Description - Skyblock");
+            $form->addLabel("Taper le nom que vous voulez");
+            $form->addInput("§8Name");
         }else{
-            $form->setTitle("Elonia | Name");
-            $form->addLabel("§g> §fType the name you want !");
+            $form->setTitle("Elonia - Create your island - 1/3");
             $form->addInput("§8Name");
         }
         $form->sendToPlayer($player);
@@ -370,10 +369,10 @@ class Settings
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr"){
-            $form->setTitle("Elonia | Status");
+            $form->setTitle("Elonia - Description - Skyblock");
             $form->addToggle("Fermée/Ouvert");
         }else{
-            $form->setTitle("Elonia | Status");
+            $form->setTitle("Elonia - Status - Skyblock");
             $form->addToggle("Close/Open");
         }
         $form->sendToPlayer($player);

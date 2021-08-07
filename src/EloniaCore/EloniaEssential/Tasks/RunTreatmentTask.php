@@ -30,12 +30,12 @@ class RunTreatmentTask extends Task{
 					$finalItemInstance = Item::get($finalItem[0], $finalItem[1], 1);
 					$playerInstance->getInventory()->addItem($finalItemInstance);
 
-					$playerInstance->sendTip('§aSuccès > §fTon maïs viens de se transformer en popcorn !');
+					$playerInstance->sendTip('§aTon item a bien été traité !');
 				}
 				$essentialManager->onTreatmentAreaPlayers[$player] = 0;
 			} else {
 				$essentialManager->onTreatmentAreaPlayers[$player] = $updatedTime;
-				$playerInstance->sendTip("§gTraitement: $updatedTime/".TreatmentAreaConfig::TIME_OF_TREATMENT);
+				$playerInstance->sendTip("§aTraitement: $updatedTime/".TreatmentAreaConfig::TIME_OF_TREATMENT);
 			}
 		}
 	}

@@ -20,7 +20,7 @@ use pocketmine\Server;
 class DropBox extends Human{
 	
 	protected $gravity = 0.02;
-
+	
 	private string $name;
 	
 	public function __construct(?Level $level = null, ?CompoundTag $nbt = null, ?array $data = null){
@@ -30,7 +30,6 @@ class DropBox extends Human{
 			return;
 		}
 		parent::__construct($level, $nbt);
-		$this->setScale(0.75);
 	}
 
 	private function initializeEntity(array $data){
@@ -53,7 +52,6 @@ class DropBox extends Human{
 		$this->spawnToAll();
 		$this->setMaxHealth(50);
 		$this->setHealth(50);
-		$this->setScale(0.75);
 		$this->setNameTag((new MessageReplacer())->replace($this->name, [
 			'health' => $this->getHealth()
 		]));

@@ -44,11 +44,8 @@ class Message implements Listener
 
     public function DeathMessage(PlayerDeathEvent $event): void
     {
-    	$lastCause = $event->getPlayer()->getLastDamageCause();
-    	if($lastCause){
-			$cause = $this->getCause($event->getPlayer()->getLastDamageCause());
-			$event->setDeathMessage("§cDeath >>§f $cause");
-		}
+        $cause = $this->getCause($event->getPlayer()->getLastDamageCause());
+        $event->setDeathMessage("§cDeath >>§f $cause");
     }
 
     private function getCause(EntityDamageEvent $event): string

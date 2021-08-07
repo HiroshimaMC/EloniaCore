@@ -25,7 +25,7 @@ class MainUI
 
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia | Menu d'aide");
+            $form->setTitle("Elonia - Aide - Skyblock");
             foreach (Skyblock::getSkyblock()->getCommandManager()->getCommands() as $command){
                 $cmdName = $command->getName();
                 if ($cmdName !== "schematic" or "islandspawn"){
@@ -34,7 +34,7 @@ class MainUI
             }
             $form->addButton("§4Quitter", 0, "", "exit");
         }else{
-            $form->setTitle("Elonia | Help menu");
+            $form->setTitle("Elonia - Help - Skyblock");
             foreach (Skyblock::getSkyblock()->getCommandManager()->getCommands() as $command){
                 $cmdName = $command->getName();
                 if ($cmdName !== "schematic" or "islandspawn"){
@@ -100,8 +100,8 @@ class MainUI
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia | Menu Principal");
-            $form->setContent("§g> §fBienvenue dans le menu principal d'Elonia SkyBlock !");
+            $form->setTitle("Elonia - Menu Principal - Skyblock");
+            $form->setContent("§gBienvenue dans le menu principal d'EloniaSkyBlock");
             $form->addButton("§8Se Téléporter\n§gSe rendre sur son île", 0, "textures/ui/teleport-icon");
             $form->addButton("§8Membres\n§gListe des membres", 0, "textures/ui/member-icon");
             $form->addButton("§8Challenges\n§gListe des challenges", 0, "textures/ui/challenges-icon");
@@ -122,8 +122,8 @@ class MainUI
             $form->addButton("§8Aide\n§gMenu d'aide", 0, "textures/ui/help-icon");
             $form->addButton("§4Quitter", 0, "textures/ui/back-icon");
         }else{
-            $form->setTitle("Elonia | Main Menu");
-            $form->setContent("§g> §fWelcome to the main menu of Elonia SkyBlock");
+            $form->setTitle("Elonia - Main Menu - Skyblock");
+            $form->setContent("§gWelcome to the main menu of EloniaSkyBlock");
             $form->addButton("§8Teleport\n§gGo to your island", 0, "textures/ui/teleport-icon");
             $form->addButton("§8Members\n§gList of members", 0, "textures/ui/member-icon");
             $form->addButton("§8Challenges\n§gList of challenges", 0, "textures/ui/challenges-icon");
@@ -176,8 +176,8 @@ class MainUI
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia | Menu Principal");
-            $form->setContent("§g> §fBienvenue dans le menu principal d'Elonia SkyBlock !");
+            $form->setTitle("Elonia - Menu Principal - Skyblock");
+            $form->setContent("§gBienvenue dans le menu principal d'EloniaSkyBlock");
             $form->addButton("§8Crée\n§gCrée une île", 0 , "textures/ui/plus");
             $form->addButton("§8Invitation\n§gRejoindre une île", 0, "textures/ui/invite");
             $form->addButton("§8Iles\n§gListe des île en ligne", 0, "textures/ui/islands");
@@ -187,8 +187,8 @@ class MainUI
             $form->addButton("§8Aide\n§gMenu d'aide", 0, "textures/ui/help-icon");
             $form->addButton("§4Quitter", 0, "textures/ui/back-icon");
         }else{
-            $form->setTitle("Elonia | Main Menu");
-            $form->setContent("§g> §fWelcome to the main menu of Elonia SkyBlock");
+            $form->setTitle("Elonia - Main Menu - Skyblock");
+            $form->setContent("§gWelcome to the main menu of EloniaSkyBlock");
             $form->addButton("§8Create\n§gCreate a island", 0, "textures/ui/plus");
             $form->addButton("§8Invitation\n§gJoin a island",0, "textures/ui/invite");
             $form->addButton("§8Islands\n§gList of online islands", 0, "textures/ui/islands");
@@ -209,11 +209,11 @@ class MainUI
         $name = $cmd["name"];
         $desc = $cmd["desc"];
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia | Menu d'aide");
+            $form->setTitle("Elonia - Aide - Skyblock");
             $form->setContent("§gNom de la commande: §f/is $name\n§gDescription: §f$desc");
             $form->addButton("§4Quitter");
         }else{
-            $form->setTitle("Elonia | Help Menu");
+            $form->setTitle("Elonia - Help - Skyblock");
             $form->setContent("§gName of command: §f/is $name\n§gDescription: §f$desc");
             $form->addButton("§4Exit");
         }
@@ -228,11 +228,11 @@ class MainUI
         $name = $cmd["name"];
         $desc = $cmd["desc"];
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia | Menu d'aide");
+            $form->setTitle("Elonia - Aide - Skyblock");
             $form->setContent("§gNom de la commande: §f/is $name\n§gDescription: §f$desc");
             $form->addButton("§4Quitter");
         }else{
-            $form->setTitle("Elonia | Help Menu");
+            $form->setTitle("Elonia - Help - Skyblock");
             $form->setContent("§gName of command: §f/is $name\n§gDescription: §f$desc");
             $form->addButton("§4Exit");
         }

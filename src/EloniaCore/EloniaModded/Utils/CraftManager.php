@@ -19,7 +19,7 @@ class CraftManager
 
     public function __construct()
     {
-        $this->BlockedCraft = ["251:2","251", "371:0", "262:8", "262:10", "409:0", "395:0", "232:0", "233:0", "221:0", "231:0", "285:0", "286:0", "317:0", "316:0", "315:0", "314:0", "283:0", "357:0", "175:5", "284:0", "294:0", "302:0", "303:0", "304:0", "305:0", "146:0", "346:0", "464:0", "445:0", "411:0", "400:0", "413:0", "132:0"];
+        $this->BlockedCraft = ["371:0", "262:8", "262:10", "409:0", "395:0", "232:0", "233:0", "221:0", "231:0", "285:0", "286:0", "317:0", "316:0", "315:0", "314:0", "283:0", "357:0", "175:5", "284:0", "294:0", "302:0", "303:0", "304:0", "305:0", "146:0", "346:0", "464:0", "445:0", "411:0", "400:0", "413:0"];
         $this->initCraft();
     }
 
@@ -30,15 +30,7 @@ class CraftManager
         $pk->cleanRecipes = true;
         foreach ($datas->getShapelessRecipes() as $list) {
             foreach ($list as $recipe) {
-
-				$delete = false;
-				$results = $recipe->getResults();
-				foreach ($results as $result) {
-					if (in_array($result->getID().":".$result->getDamage(), $this->BlockedCraft)) {
-						$delete = true;
-					}
-				}
-				if (!$delete) $pk->addShapelessRecipe($recipe);
+                $pk->addShapelessRecipe($recipe);
             }
         }
         foreach ($datas->getFurnaceRecipes() as $recipe) {

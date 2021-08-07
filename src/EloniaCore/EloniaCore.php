@@ -325,8 +325,6 @@ class EloniaCore extends PluginBase
         Server::getInstance()->loadLevel("Lobby");
         Server::getInstance()->loadLevel("Arene");
         Server::getInstance()->loadLevel("Mine");
-        Server::getInstance()->loadLevel("Informations");
-        Server::getInstance()->loadLevel("Echange");
     }
 
     public function getPluginConfig(){

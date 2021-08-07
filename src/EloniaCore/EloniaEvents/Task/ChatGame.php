@@ -27,13 +27,13 @@ class ChatGame extends Task
                 $this->manager->answer = $this->manager->word[array_rand($this->manager->word)];
                 $answer = $this->manager->answer;
                 $randomString = str_shuffle($answer);
-                Server::getInstance()->broadcastMessage("§cEvents >> §fRemettez ce mot dans le bon ordre: $randomString");
+                Server::getInstance()->broadcastMessage("§cEvents >> §fRemettez ce mot dans le bon ordre: $randomString !");
                 break;
             case 1:
                 $this->manager->chat = 1;
                 $this->manager->answer = $this->manager->phrase[array_rand($this->manager->phrase)];
                 $answer = $this->manager->answer;
-                Server::getInstance()->broadcastMessage("§cEvents >> §fRecopiez le plus vite possible cette phrase: $answer");
+                Server::getInstance()->broadcastMessage("§cEvents >> §fRecopiez le plus vite possible cette phrase: $answer !");
                 break;
             case 2:
                 $this->game = 0;

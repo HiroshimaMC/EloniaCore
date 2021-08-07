@@ -40,14 +40,14 @@ class Bank
         });
         $bank = $island->getBank();
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia | Banque");
-            $form->setContent("§fLa banque de l'île contient: §g{$bank}§f.");
+            $form->setTitle("Elonia - Banque - Skyblock");
+            $form->setContent("§gLa banque de l'île contient: §8{$bank}§g.");
             $form->addButton("§8Déposer", 0, "textures/ui/deposit");
             $form->addButton("§8Récupérer", 0, "textures/ui/recup");
             $form->addButton("§4Quitter");
         }else{
-            $form->setTitle("Elonia | Bank");
-            $form->setContent("§fThe island bank contains: §g{$bank}§f.");
+            $form->setTitle("Elonia - Bank - Skyblock");
+            $form->setContent("§gThe island bank contains: §8{$bank}§g.");
             $form->addButton("§8Deposit");
             $form->addButton("§8Take");
             $form->addButton("§4Exit");
@@ -75,12 +75,12 @@ class Bank
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr"){
-            $form->setTitle("Elonia | Banque");
-            $form->addLabel("§g> §fVotre solde est de §g{$money}.\n§fChoisissez la somme que vous voulez déposer");
+            $form->setTitle("Elonia - Banque - Skyblock");
+            $form->addLabel("§gVous avez {$money}.\n§gChoissisez la somme d'argent.");
             $form->addInput("§8Somme");
         }else{
-            $form->setTitle("Elonia | Bank");
-            $form->addLabel("§g> §fYour balance is §g{$money}\n§fChoose the amount you want to deposit.");
+            $form->setTitle("Elonia - Bank - Skyblock");
+            $form->addLabel("§gYou are {$money}\n§gSelect your money amount.");
             $form->addInput("§8Amount");
         }
         $form->sendToPlayer($player);
@@ -106,12 +106,12 @@ class Bank
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr"){
-            $form->setTitle("Elonia | Banque");
-            $form->addLabel("§g> §fLa banque de l'île contient §g{$money}.\n§fChoose the amount of money you want to withdraw.");
+            $form->setTitle("Elonia - Banque - Skyblock");
+            $form->addLabel("§gL'île a {$money}.\n§gChoissisez la somme d'argent.");
             $form->addInput("§8Somme");
         }else{
-            $form->setTitle("Elonia | Bank");
-            $form->addLabel("§g> §fThe island bank contains §g{$money}\n§fChoose the amount of money you want to withdraw.");
+            $form->setTitle("Elonia - Bank - Skyblock");
+            $form->addLabel("§gThe island has {$money}\n§gSelect your money amount.");
             $form->addInput("§8Amount");
         }
         $form->sendToPlayer($player);

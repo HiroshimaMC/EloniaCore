@@ -12,11 +12,10 @@ use pocketmine\Player;
 
 class RankCategoryBoutiqueForm extends BaseSimpleForm{
 	protected function makeUI(SimpleForm $form, Player $player) : void{
-		$form->setTitle("Elonia - Boutique - Grades");
-		$form->setContent("§fVoici la liste des §ggrades §fachetable sur §gElonia §f!\n§fPour savoir le contenus des §ggrades §frendez vous sur notre §gsite\ndans la catégorie §gwiki §f!");
-		$form->addButton("Vip\n500 crédits", 0, 'textures/ui/vip');
-		$form->addButton("MVP\n1000 crédits", 0, 'textures/ui/mvp');
-		$form->addButton("Suprême\n2000 crédits", 0, 'textures/ui/supreme');
+		$form->setTitle("Elonia - Boutique crédit");
+		$form->addButton("Vip\n500 crédits");
+		$form->addButton("MVP\n1000 crédits");
+		$form->addButton("Suprême\n2000 crédits");
 	}
 
 	protected function handler(Player $player, $data) : void{
