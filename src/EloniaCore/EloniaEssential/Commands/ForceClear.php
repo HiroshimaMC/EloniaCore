@@ -4,12 +4,16 @@
 namespace EloniaCore\EloniaEssential\Commands;
 
 
+use EloniaCore\EloniaBox\Listeners\BoxAnimation;
 use EloniaCore\EloniaCore;
 use EloniaCore\EloniaEssential\Essential;
 use EloniaCore\EloniaModded\Entities\CauldronEntity;
 use pocketmine\command\CommandSender;
 use pocketmine\command\PluginCommand;
+use pocketmine\entity\Creature;
 use pocketmine\entity\Human;
+use pocketmine\entity\Monster;
+use pocketmine\entity\object\ItemEntity;
 use pocketmine\Player;
 use pocketmine\plugin\Plugin;
 use pocketmine\Server;
@@ -44,7 +48,16 @@ class ForceClear extends PluginCommand
         $clear = 0;
         foreach (Server::getInstance()->getLevels() as $level){
             foreach ($level->getEntities() as $entity){
-                if (!($entity instanceof Human OR $entity instanceof CauldronEntity)){
+                if (
+                    $entity instanceof CauldronEntity
+                    OR $entity instanceof Monster
+                    OR $entity instanceof BoxAnimation){
+                    continue;
+                }
+                if($entity instanceof ItemEntity){
+                    $entity->flagForDespawn();
+                    $clear++;
+                }else if($entity instanceof Creature && !$entity instanceof Human){
                     $entity->flagForDespawn();
                     $clear++;
                 }

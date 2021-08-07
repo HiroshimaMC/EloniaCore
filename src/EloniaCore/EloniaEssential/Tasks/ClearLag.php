@@ -4,8 +4,9 @@
 namespace EloniaCore\EloniaEssential\Tasks;
 
 
-use EloniaCore\EloniaEssential\Essential;
+use EloniaCore\EloniaBox\Listeners\BoxAnimation;
 use EloniaCore\EloniaModded\Entities\CauldronEntity;
+use pocketmine\entity\Creature;
 use pocketmine\entity\Human;
 use pocketmine\entity\Monster;
 use pocketmine\entity\object\ItemEntity;
@@ -49,9 +50,18 @@ class ClearLag extends Task
             $clear = 0;
             foreach (Server::getInstance()->getLevels() as $level){
                 foreach ($level->getEntities() as $entity){
-                    if (!($entity instanceof Human OR $entity instanceof CauldronEntity OR $entity instanceof Monster)){
+                    if (
+                        $entity instanceof CauldronEntity
+                        OR $entity instanceof Monster
+                        OR $entity instanceof BoxAnimation){
+                        continue;
+                    }
+                    if($entity instanceof ItemEntity){
                         $entity->flagForDespawn();
                         $clear++;
+                    }else if($entity instanceof Creature && !$entity instanceof Human){
+                         $entity->flagForDespawn();
+                         $clear++;
                     }
                 }
             }
