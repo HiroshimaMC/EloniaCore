@@ -6,6 +6,7 @@ namespace EloniaCore\EloniaEssential\Commands;
 
 use EloniaCore\EloniaBox\Listeners\BoxAnimation;
 use EloniaCore\EloniaCore;
+use EloniaCore\EloniaEssential\Entities\EasterEgg;
 use EloniaCore\EloniaEssential\Essential;
 use EloniaCore\EloniaModded\Entities\CauldronEntity;
 use pocketmine\command\CommandSender;
@@ -51,14 +52,16 @@ class ForceClear extends PluginCommand
                 if (
                     $entity instanceof CauldronEntity
                     OR $entity instanceof Monster
-                    OR $entity instanceof BoxAnimation){
+                    OR $entity instanceof BoxAnimation
+                    OR $entity instanceof EasterEgg
+                ){
                     continue;
                 }
                 if($entity instanceof ItemEntity){
-                    $entity->flagForDespawn();
+                    $entity->close();
                     $clear++;
                 }else if($entity instanceof Creature && !$entity instanceof Human){
-                    $entity->flagForDespawn();
+                    $entity->close();
                     $clear++;
                 }
             }
