@@ -28,8 +28,8 @@ class Visit
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Iles - Skyblock");
-            $form->setContent("§gListe des iles à visiter");
+            $form->setTitle("Elonia | Visiter");
+            $form->setContent("§g> §fListe des île à visiter");
             $form->addButton("Chercher une île", 0, "textures/ui/loop", "search");
             foreach (Skyblock::getSkyblock()->getIslandManager()->getIslands() as $island) {
                 if (!$island->isLocked()) {
@@ -38,8 +38,8 @@ class Visit
                 }
             }
         }else{
-            $form->setTitle("Elonia - Island - Skyblock");
-            $form->setContent("§gList of online island");
+            $form->setTitle("Elonia | Visit");
+            $form->setContent("§g> §fList of islands to visit");
             $form->addButton("Search a island", 0, "textures/ui/loop", "search");
             foreach (Skyblock::getSkyblock()->getIslandManager()->getIslands() as $island) {
                 if (!$island->isLocked()) {
@@ -58,30 +58,32 @@ class Visit
                 return;
             }
             $plElonien = Skyblock::getSkyblock()->getElonienManager()->getElonien($player);
-            if ($data[1] != null) {
+            if (isset($data[1])) {
                 $elonien = Skyblock::getSkyblock()->getElonienManager()->getOfflineSession($data[1]);
-                if ($elonien->getIslandId() != null){
-                    Skyblock::getSkyblock()->getProvider()->loadIsland($elonien->getIslandId());
-                    $island = Skyblock::getSkyblock()->getIslandManager()->getIsland($elonien->getIslandId());
-                    if (!$island->isLocked()){
-                        IslandForm::InfoFaction($player, $island->getIdentifier());
-                    }else{
-                        $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($plElonien, "IS-LOCK"));
+                if (!is_null($elonien)) {
+                    if ($elonien->getIslandId() != null) {
+                        Skyblock::getSkyblock()->getProvider()->loadIsland($elonien->getIslandId());
+                        $island = Skyblock::getSkyblock()->getIslandManager()->getIsland($elonien->getIslandId());
+                        if (!$island->isLocked()) {
+                            IslandForm::InfoFaction($player, $island->getIdentifier());
+                        } else {
+                            $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($plElonien, "IS-LOCK"));
+                        }
+                    } else {
+                        $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($plElonien, "UNKNOWN-IS"));
                     }
-                }else{
-                    $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($plElonien, "UNKNOWN-IS"));
+                } else {
+                    $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($plElonien, "UNKNOWN-PL", ["name" => $data[1]]));
                 }
-            }else{
-                $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($plElonien, "UNKNOWN-PL", ["name" => $data[1]]));
-            }
+            }else $player->sendMessage("Merci de mettre un nom.");
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr"){
-            $form->setTitle("Elonia - Visiter - Skyblock");
-            $form->addLabel("§gDéfinissez le nom d'un des joueurs de l'île en question.");
+            $form->setTitle("Elonia | Visiter");
+            $form->addLabel("§g> §fRentrer le nom d'un des joueurs de l'île en question.");
             $form->addInput("Nom du joueur");
         }else{
-            $form->setTitle("Elonia - Visit - Skyblock");
-            $form->addInput("Name of player");
+            $form->setTitle("Elonia | Visit");
+            $form->addInput("§g> §fEnter the name of one of the players from the island in question");
         }
         $form->sendToPlayer($player);
     }

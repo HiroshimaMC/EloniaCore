@@ -7,6 +7,7 @@ namespace EloniaCore\EloniaModded\Listeners;
 use EloniaCore\EloniaCore;
 use EloniaCore\EloniaModded\Items\Tools\Hammer;
 use EloniaCore\EloniaModded\Tasks\HammerCooldown;
+use EloniaCore\EloniaSkyBlock\Utils\RanksManager;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerInteractEvent;
 use pocketmine\item\Item;
@@ -23,6 +24,12 @@ class ToolListener implements Listener
         if ($player->isSneaking()){
             if ($player->getLevel()->getName() === "Arene") {
                 if ($item instanceof Hammer) {
+					$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
+					if(!RanksManager::elonienHasRank($elonien, 'King')){
+						$event->setCancelled();
+						$player->sendTip('§cTu dois posséder le rank King');
+						return;
+					}
                     if ($manager->checkHammerPower($player, $item) === true) {
                         $manager->removeManaHammer($player);
                         $manager->addToHammerCooldown($player);

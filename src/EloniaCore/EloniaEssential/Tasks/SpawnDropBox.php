@@ -22,7 +22,9 @@ class SpawnDropBox extends Task{
 			foreach($config->get('dropBox') as $data){
 				new DropBox(null, null, $data);
 			}
-			Server::getInstance()->broadcastMessage($config->get('messageOnSpawn'));
+			foreach (Server::getInstance()->getOnlinePlayers() as $player){
+                $player->sendMessage($config->get('messageOnSpawn'));
+            }
 		}
 	}
 }

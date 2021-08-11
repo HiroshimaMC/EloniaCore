@@ -26,13 +26,14 @@ class Top
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Top - Skyblock");
-            $form->setContent("2 Top sont disponible.");
-            $form->addButton("§8Top Blocks", 0,"textures/ui/block");
+            $form->setTitle("Elonia | Top");
+            $form->setContent("§g> §fVoici les 2 tops disponible !");
+            $form->addButton("§8Top Blocs", 0,"textures/ui/block");
             $form->addButton("§8Top Banque", 0, "textures/ui/recup");
             $form->addButton("§4Quitter");
         }else{
-            $form->setTitle("Elonia - Top - Skyblock");
+            $form->setTitle("Elonia | Top");
+            $form->setContent("§g> §fHere are the 2 tops available!");
             $form->addButton("§8Top Blocks", 0, "textures/ui/block");
             $form->addButton("§8Top Bank", 0, "textures/ui/recup");
             $form->addButton("§4Exit");
@@ -58,17 +59,19 @@ class Top
             if (!isset($data)) return;
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $f->setTitle("Elonia - Top Block - Skyblock");
+            $f->setTitle("Elonia | Top blocs");
+            $f->setcontent("§g> §fPlacer des blocs pour obtenir plus de points,\nattention, seulement des blocs précis vous ferons gagner des points !");
             foreach ($data as $TopName => $block) {
                 if ($TopBlock == 11) break;
-                $f->addButton("§g$TopName - Top $TopBlock\n§8$block blocks");
+                $f->addButton("§g$TopName - Top $TopBlock\n§8$block points");
                 $TopBlock++;
             }
         }else{
-            $f->setTitle("Elonia - Top Block - Skyblock");
+            $f->setTitle("Elonia | Top Block");
+            $f->setcontent("§g> §fPlace blocks to get more points,\nbe careful, only specific blocks will earn you points!");
             foreach ($data as $TopName => $block) {
                 if ($TopBlock == 11) break;
-                $f->addButton("§8$TopName - Top $TopBlock\n§g$block blocks");
+                $f->addButton("§8$TopName - Top $TopBlock\n§g$block points");
                 $TopBlock++;
             }
         }
@@ -93,19 +96,19 @@ class Top
             if (!isset($data)) return;
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $f->setTitle("Elonia - Top Bank - Skyblock");
-            $f->setContent("S'actualise tout les redemarrage.");
+            $f->setTitle("Elonia | Top banque");
+            $f->setContent("§g> §fLe top banque sera mis à jour à chaques redémarrage du serveur.");
             foreach ($data as $TopName => $bank) {
                 if ($TopBank == 11) break;
-                $f->addButton("§g$TopName - Top $TopBank\n§8$bank blocks ");
+                $f->addButton("§g$TopName - Top $TopBank\n§8$bank ");
                 $TopBank++;
             }
         }else{
-            $f->setTitle("Elonia - Top Bank - Skyblock");
-            $f->setContent("S'actualise tout les redemarrage.");
+            $f->setTitle("Elonia | Top bank");
+            $f->setContent("§g> §fThe top bank will update each time the server is restarted.");
             foreach ($data as $TopName => $bank) {
                 if ($TopBank == 11) break;
-                $f->addButton("§8$TopName - Top $TopBank\n§g$bank blocks ");
+                $f->addButton("§8$TopName - Top $TopBank\n§g$bank ");
                 $TopBank++;
             }
         }

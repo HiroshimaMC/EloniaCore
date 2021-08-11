@@ -11,6 +11,7 @@ use EloniaCore\EloniaMob\Entities\Damager\Enderman;
 use EloniaCore\EloniaMob\Entities\Damager\Pigmen;
 use EloniaCore\EloniaMob\Entities\Damager\Skeleton;
 use EloniaCore\EloniaMob\Entities\Damager\Spider;
+use EloniaCore\EloniaMob\Entities\Damager\Vindicator;
 use EloniaCore\EloniaMob\Entities\Damager\Zombie;
 use EloniaCore\EloniaMob\Entities\Passif\Cow;
 use EloniaCore\EloniaMob\Entities\Passif\Pig;
@@ -49,5 +50,6 @@ class Mob
         Entity::registerEntity(Skeleton::class, true, ["minecraft:skeleton", "skeleton"]);
         Entity::registerEntity(Spider::class, true, ["minecraft:spider", "spider"]);
         Entity::registerEntity(Blaze::class, true, ["minecraft:blaze", "blaze"]);
+        Entity::registerEntity(Vindicator::class, true,["minecraft:vindicator", "vindicator"]);
     }
 }

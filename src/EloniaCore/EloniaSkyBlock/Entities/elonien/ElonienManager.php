@@ -29,7 +29,7 @@ class ElonienManager
         return $this->eloniens;
     }
 
-    public function &getElonien(Player $player): Elonien
+    public function getElonien(Player $player): Elonien
     {
         if (!$this->isElonienOpen($player)){
             $this->openElonien($player);
@@ -43,7 +43,7 @@ class ElonienManager
     }
 
     public function getOfflineSession(string $name): ?OfflineElonien {
-        return new OfflineElonien($this, strtolower($name));
+        return new OfflineElonien($this, $name);
     }
 
     public function openElonien(Player $player): void

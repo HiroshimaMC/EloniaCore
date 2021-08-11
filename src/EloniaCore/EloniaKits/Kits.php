@@ -41,6 +41,18 @@ class Kits
      * @var mixed
      */
     private $vip;
+    /**
+     * @var mixed
+     */
+    private $druide;
+    /**
+     * @var mixed
+     */
+    private $archer;
+    /**
+     * @var mixed
+     */
+    private $viking;
     private EloniaCore $core;
     /**
      * @var mixed
@@ -56,7 +68,7 @@ class Kits
         $this->core = $core;
         $core->getLogger()->info("§e|§r......EloniaKits..........§e|");
         $core->getServer()->getCommandMap()->register("Elonia", new KitCommand($this->core));
-        $this->kits = ["Joueur", "VIP", "MVP", "Supreme", "Youtube", "Hebdomadaire", "Mensuel"];
+        $this->kits = ["Joueur", "VIP", "MVP", "Supreme", "Youtube", "Hebdomadaire", "Mensuel", "Druide", "Archer", "Viking"];
         $this->initData();
         $this->initSave();
     }
@@ -72,6 +84,9 @@ class Kits
         $this->youtube = json_decode(file_get_contents($path."Kit/youtube.json"), true);
         $this->hebdomadaire = json_decode(file_get_contents($path."Kit/hebdomadaire.json"), true);
         $this->mensuel = json_decode(file_get_contents($path."Kit/mensuel.json"), true);
+        $this->druide = json_decode(file_get_contents($path."Kit/druide.json"), true);
+        $this->archer = json_decode(file_get_contents($path."Kit/archer.json"), true);
+        $this->viking = json_decode(file_get_contents($path."Kit/viking.json"), true);
     }
 
     /**
@@ -137,6 +152,31 @@ class Kits
     {
         return $this->mensuel;
     }
+
+    /**
+     * @return mixed
+     */
+    public function getDruide()
+    {
+        return $this->druide;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getArcher()
+    {
+        return $this->archer;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getViking()
+    {
+        return $this->viking;
+    }
+
 
     private function initSave(): void
     {
@@ -204,7 +244,13 @@ class Kits
             case "hebdomadaire":
                 return "\n\n§f- §71 soupe de combat\n§f- §71 clé rare";
             case "mensuel":
-                return "\n\n§f- §715 soupe de combat\n§f- §71 clé légendaire";  
+                return "\n\n§f- §715 soupe de combat\n§f- §72 clé rare";
+            case "druide":
+                return "\n\n§f- §7Epée en diamant (tranchant 5, solidité 3)\n§f- §7Armure en diamant (protection 3, solidité 3)\n§f- §7Potions de régénération, force, invisibiliter, saut, speed, soin, résistance au feu (Potion Buvable)\n§f- §7Potions de poison, régénération, speed (Potion jetable, lvl 2)\n\n§fCe kit est obtenable seulement dans le §a/boutique\n\n";
+            case "archer":
+                return "\n\n§f- §7Arc (puissance 7, flame 1, solidité 3, infinité 1)\n§f- §7Armure en diamant (protection 1, solidité 3)\n§f- §7128 flêches\n§f- §764 flêche de poison, speed, soin et régénération\n§f- §710 soupes de combat\n§f- §73 arcs\n§f- §71 elytre\n\n§fCe kit est obtenable seulement dans le §a/boutique\n\n";
+            case "viking":
+                return "\n\n§f- §7Hache en diamant (tranchant 7, solidité 3, efficacité 5)\n§f- §7Epée en diamant (tranchant 6, solidité 3)\n§f- §7Armure en fer (protection 5, solidité 3)\n§f- §75 potions de force 2\n§f- §710 soupes de combat\n\n§fCe kit est obtenable seulement dans le §a/boutique\n\n";
         }
         return "soon";
     }
@@ -281,6 +327,12 @@ class Kits
                 return $this->getMensuel();
             case "youtube":
                 return $this->getYoutube();
+            case "druide":
+                return $this->getDruide();
+            case "archer":
+                return $this->getArcher();
+            case "viking":
+                return $this->getViking();
         }
         return $this->getJoueur();
     }

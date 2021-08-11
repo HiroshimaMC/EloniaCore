@@ -145,7 +145,7 @@ class Essential{
 			new ListCommand("list"),
 			new ClearCommand($this->core),
 			new EchangeRoom($this->core),
-			new EndCommand($this->core),
+			#new EndCommand($this->core),
 			new TimeBoss($this->core),
 			new RepairCommand($this->core),
 			new RepairAllCommand($this->core),
@@ -285,11 +285,16 @@ class Essential{
 		if(file_exists("EloniaData/players/$name.json")){
 			$data = json_decode(file_get_contents("EloniaData/players/$name.json"), true);
 			$is = Skyblock::getSkyblock()->getProvider()->getElonienIslandName($name);
-
+			$player = Server::getInstance()->getPlayer($name);
+			if($player){
+				$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
+				$elonien->save();
+			}
 			return [
 				"name" => $name,
 				"groups" => EloniaCore::getInstance()->getGroups()->getOfflinePlayerGroup($name),
-				"is" => $is ?? "Aucune", "time" => self::timePass($data["timing"]),
+				"is" => $is ?? "Aucune",
+				"time" => isset($data["timing"]) ? self::timePass($data["timing"]) : '0 secondes',
 				"money" => Economy::getOfflineMoney($name),
 				"credits" => Economy::getOfflineCredit($name),
 				"votePoint" => $data["pointVote"],

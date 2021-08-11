@@ -22,8 +22,8 @@ class InformationCommand extends PluginCommand
     public function execute(CommandSender $sender, string $commandLabel, array $args)
     {
         if ($sender instanceof Player){
-            $level = Server::getInstance()->getLevelByName("informations");
-            Server::getInstance()->loadLevel("informations");
+            $level = Server::getInstance()->getLevelByName("Informations");
+            Server::getInstance()->loadLevel("Informations");
             $sender->teleport($level->getSafeSpawn());
         }else $sender->sendMessage(EloniaCore::CONSOLE);
     }

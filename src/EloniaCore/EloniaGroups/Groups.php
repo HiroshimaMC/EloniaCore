@@ -49,6 +49,7 @@ class Groups
         EloniaCore::getInstance()->saveResource("Groups/data/groups/suprême.yml");
         EloniaCore::getInstance()->saveResource("Groups/data/groups/vip.yml");
         EloniaCore::getInstance()->saveResource("Groups/data/groups/you§ftubeur.yml");
+        EloniaCore::getInstance()->saveResource("Groups/data/groups/booster.yml");
     }
 
     public function checkPlayerFileExist(Player $player): bool
@@ -74,7 +75,7 @@ class Groups
         $DataFolder = $this->core->getDataFolder();
         $name = strtolower($player->getName());
         $data = new Config($DataFolder."Groups/data/players/$name.json", Config::JSON);
-        return $this->groups[$data->get("group")];
+        return $this->groups[$data->get("group")] ?? $this->getGroup($this->getDefaultGroup());
     }
 
     public function getOfflinePlayerGroup(string $playerName): string{

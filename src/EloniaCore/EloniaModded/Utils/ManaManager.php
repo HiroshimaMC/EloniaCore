@@ -36,6 +36,7 @@ class ManaManager
     private int $y;
     private int $z;
     public static int $id;
+    private bool $status = true; // true pour faire spawn l'entité (pensez a remettre sur false après)
 
     public function __construct(Modded $modded)
     {
@@ -44,16 +45,7 @@ class ManaManager
         $this->y = 93;
         $this->z = -28;
         self::$id = 0;
-
-        $lobby = Server::getInstance()->getLevelByName('Lobby');
-        $isAlreadySpawned = false;
-        foreach ($lobby->getEntities() as $entity){
-            if($entity instanceof CauldronEntity){
-                $isAlreadySpawned = true;
-                break;
-            }
-        }
-        if (!$isAlreadySpawned){
+        if ($this->status){
             $this->spawnCauldron();
         }
         EloniaCore::getInstance()->getScheduler()->scheduleRepeatingTask(new ManaTask($this), 20*1.5);
@@ -129,8 +121,8 @@ class ManaManager
             $elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
             if ($elonien !== null){
                 if ($elonien->getIsland() !== null){
-                    $island = $elonien->getIsland();
-                    if ($island->getRank() === "Warrior"){
+                    $elonienRank = $elonien->getIsland()->getRank();
+                    if ($elonienRank === "Warrior" or $elonienRank === "King" or $elonienRank === "Lord" or $elonienRank === "Wizard" or $elonienRank === "Legend"){
                         Mana::Main($player);
                     }else{
                         $player->sendMessage("[§gE§f] Vous devez avoir minimum le rang de Warrior.");

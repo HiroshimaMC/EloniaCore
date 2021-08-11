@@ -82,20 +82,26 @@ class VotePartyManager implements TaskToDo
         $replacer = new MessageReplacer();
 		$this->actualVoteAmount = $voteAmount - $lastVoteAmount;
         if($this->actualVoteAmount < ($voteToParty = $this->resource->get('voteAmountToParty'))){
-           Server::getInstance()->broadcastMessage($replacer->replace(
+           foreach (Server::getInstance()->getOnlinePlayers() as $player)
+            {
+                $player->sendMessage($replacer->replace(
                 $this->resource->get('broadcastVoteParty'),
                 [
                     'prefix' => Core201::$prefix,
                     'amount' => $voteToParty - $this->actualVoteAmount
                 ]
             ));
+            }
         } else {
-           Server::getInstance()->broadcastMessage($replacer->replace(
+            foreach (Server::getInstance()->getOnlinePlayers() as $player)
+            {
+                $player->sendMessage($replacer->replace(
                 $this->resource->get('broadcastStart'),
                 [
                     'prefix' => Core201::$prefix,
                 ]
             ));
+            }
             $this->setLastVoteAmount($voteAmount);
 			$this->actualVoteAmount = 0;
             $items = array_map(function ($idMetaAmount){

@@ -4,6 +4,7 @@
 namespace EloniaCore\EloniaModded\Listeners;
 
 
+use EloniaCore\EloniaCore;
 use EloniaCore\EloniaModded\Blocks\FarmeurChest;
 use EloniaCore\EloniaModded\Blocks\MaisBlock;
 use EloniaCore\EloniaModded\Blocks\TotemFarm;
@@ -13,6 +14,7 @@ use EloniaCore\EloniaModded\Tiles\ChestTile;
 use EloniaCore\EloniaModded\Tiles\FertileTile;
 use EloniaCore\EloniaModded\Tiles\TotemTile;
 use EloniaCore\EloniaModded\Utils\FarmManager;
+use EloniaCore\EloniaSkyBlock\Utils\RanksManager;
 use pocketmine\block\Block;
 use pocketmine\block\Dirt;
 use pocketmine\block\NetherWartPlant;
@@ -39,11 +41,53 @@ class FarmListener implements Listener
         $this->manager = $manager;
     }
 
+    public function placeFarmerChestEvent(BlockPlaceEvent $event){
+		$block = $event->getBlock();
+		$player = $event->getPlayer();
+
+		$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
+		$island = $elonien->getIsland();
+		if($block instanceof FarmeurChest){
+			if($island){
+				$rank = $island->getRank();
+				$rankLevel = isset(RanksManager::RANK_LEVEL[$rank]) ? RanksManager::RANK_LEVEL[$rank] : 0;
+				if($rankLevel < RanksManager::RANK_LEVEL['Adventurer']){
+					$event->setCancelled();
+					$player->sendTip('§cTu dois posséder le rank Adventurer');
+				}
+			} else {
+				$event->setCancelled();
+				$player->sendTip('§cTu dois posséder le rank Adventurer');
+			}
+		}
+	}
+
+	public function onPlaceSoulSand(BlockPlaceEvent $event){
+    	$block = $event->getBlock();
+		$player = $event->getPlayer();
+
+		$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
+		$island = $elonien->getIsland();
+		if($block instanceof SoulSand){
+			if($island){
+				$rank = $island->getRank();
+				$rankLevel = isset(RanksManager::RANK_LEVEL[$rank]) ? RanksManager::RANK_LEVEL[$rank] : 0;
+				if($rankLevel < RanksManager::RANK_LEVEL['Knight']){
+					$event->setCancelled();
+					$player->sendTip('§cTu dois posséder le rank Knight');
+				}
+			} else {
+				$event->setCancelled();
+				$player->sendTip('§cTu dois posséder le rank Knight');
+			}
+		}
+	}
+
     public function Mais(BlockBreakEvent $event): void
     {
         $block = $event->getBlock();
         $player = $event->getPlayer();
-        if ($block instanceof TallGrass && $block->getDamage() === 1){
+		if ($block instanceof TallGrass && $block->getDamage() === 1){
             if (mt_rand(0, 200) !== 1) return;
             $event->setDrops([Item::get(Item::NETHER_WART)]);
             $player->sendMessage("§gVous avez obtenue une graine de maïs !");
@@ -65,13 +109,25 @@ class FarmListener implements Listener
 
     public function TerreFertile(PlayerInteractEvent $event)
     {
-        $block = $event->getBlock();
-        $item = $event->getItem();
-        $player = $event->getPlayer();
+		$block = $event->getBlock();
+		$player = $event->getPlayer();
+
+		$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
+		$island = $elonien->getIsland();
         if ($player->isSneaking()) {
             if ($block instanceof Dirt) {
                 $tile = $block->getLevel()->getTile($block);
-                if ($tile instanceof FertileTile) FarmUI::Fertile($player, $tile);
+                if ($tile instanceof FertileTile){
+					if($island){
+						$rank = $island->getRank();
+						$rankLevel = isset(RanksManager::RANK_LEVEL[$rank]) ? RanksManager::RANK_LEVEL[$rank] : 0;
+						if($rankLevel >= RanksManager::RANK_LEVEL['Knight']){
+							FarmUI::Fertile($player, $tile);
+						} else {
+							$player->sendTip('§cTu dois posséder le rank Knight');
+						}
+					}
+				}
             }
         }
     }
@@ -95,6 +151,17 @@ class FarmListener implements Listener
 
     public function breakFertileBlock(BlockBreakEvent $event): void
     {
+		$item = $event->getItem();
+		if($item instanceof FarmerHoe){
+			$player = $event->getPlayer();
+			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
+			if(!RanksManager::elonienHasRank($elonien, 'Viking')){
+				$event->setCancelled();
+				$player->sendTip('§cTu dois posséder le rank Viking');
+				return;
+			}
+		}
+
         $block = $event->getBlock();
         if ($block instanceof SoulSand){
             if($event->getItem() instanceof FarmerHoe){
@@ -115,6 +182,18 @@ class FarmListener implements Listener
         }
     }
 
+    public function onInteractHoue(PlayerInteractEvent $event){
+    	$item = $event->getItem();
+		if($item instanceof FarmerHoe){
+			$player = $event->getPlayer();
+			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
+			if(!RanksManager::elonienHasRank($elonien, 'Viking')){
+				$event->setCancelled();
+				$player->sendTip('§cTu dois posséder le rank Viking');
+			}
+		}
+	}
+
     public function openFarmeurChest(PlayerInteractEvent $event): void
     {
         $player = $event->getPlayer();
@@ -130,15 +209,32 @@ class FarmListener implements Listener
         }
     }
 
+    public function onPlaceTotem(BlockPlaceEvent $event){
+    	$block = $event->getBlock();
+    	$player = $event->getPlayer();
+		$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
+		if ($block->getId() === Item::DOUBLE_PLANT && $block->getDamage() === 5) {
+			if(!RanksManager::elonienHasRank($elonien, 'Viking')){
+				$player->sendTip('§cTu dois posséder le rank Viking');
+				$event->setCancelled();
+			}
+		}
+	}
+
     public function openFarmeurTotem(PlayerInteractEvent $event): void
     {
         $player = $event->getPlayer();
         $block = $event->getBlock();
+		$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
         if ($block->getId() === Item::DOUBLE_PLANT && $block->getDamage() === 5) {
             $tile = $block->getLevel()->getTile($block);
             if ($tile instanceof TotemTile) {
-                $event->setCancelled(true);
-                FarmUI::Totem($player, $tile);
+				if(RanksManager::elonienHasRank($elonien, 'Viking')){
+					$event->setCancelled();
+					FarmUI::Totem($player, $tile);
+				} else {
+					$player->sendTip('§cTu dois posséder le rank Viking');
+				}
             }
         }
     }

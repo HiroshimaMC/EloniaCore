@@ -22,13 +22,28 @@ class AddCredit extends PluginCommand
 
     public function execute(CommandSender $sender, string $commandLabel, array $args)
     {
-        if ($args[0] && $args[1] !== null){
-            if (Server::getInstance()->getPlayer($args[0]) != null){
-                $player = Server::getInstance()->getPlayer($args[0]);
+        if ($sender instanceof Player){
+            if (EloniaCore::getInstance()->getGroups()->hasPermission($sender, "credit.add")) {
+                if ($args[0] && $args[1] !== null) {
+                    if (Server::getInstance()->getPlayer($args[0]) != null) {
+                        $player = Server::getInstance()->getPlayer($args[0]);
+                    } else {
+                        $player = Server::getInstance()->getOfflinePlayer($args[0]);
+                    }
+                    Economy::addCreditMember($player, $args[1]);
+                }
             }else{
-                $player = Server::getInstance()->getOfflinePlayer($args[0]);
+                $sender->sendMessage(EloniaCore::NO_PERM);
             }
-            Economy::addCreditMember($player, $args[1]);
+        }else{
+            if ($args[0] && $args[1] !== null) {
+                if (Server::getInstance()->getPlayer($args[0]) != null) {
+                    $player = Server::getInstance()->getPlayer($args[0]);
+                } else {
+                    $player = Server::getInstance()->getOfflinePlayer($args[0]);
+                }
+                Economy::addCreditMember($player, $args[1]);
+            }
         }
     }
 

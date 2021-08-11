@@ -78,7 +78,7 @@ class FarmUI
         $amount = $tile->getRottenFlesh();
         $calcul = 15000-$amount;
         $form->setTitle("Contenue de cette terre");
-        $form->setContent("§7Votre terre contient §g{$amount} §7chair putréfiée sur §g150000, §7elle pourra se transformer dans §g{$calcul} §7chair putréfiée.\n§7Chance qu'elle se putréfie: §g1 §7chance sur §g3.");
+        $form->setContent("§7Votre terre contient §g{$amount} §7chair putréfiée sur §g15000, §7elle pourra se transformer dans §g{$calcul} §7chair putréfiée.\n§7Chance qu'elle se putréfie: §g1 §7chance sur §g3.");
         $form->addButton("Ajouter de la chair putréfiée");
         $form->addButton("Quitter");
         $form->sendToPlayer($player);
@@ -101,7 +101,7 @@ class FarmUI
                     $player->getInventory()->removeItem(Item::get(Item::ROTTEN_FLESH, 0, (int)$data[1]));
                     $tile->setRottenFlesh($tile->getRottenFlesh()+$data[1]);
                     $player->sendMessage("§f[§gE§f] Vous avez ajouté $data[1] chair putréfiée.");
-                    if ($tile->getRottenFlesh() >= 100){
+                    if ($tile->getRottenFlesh() >= 15000){
                         if (mt_rand(0,3) === 1){
                             $tile->getLevel()->setBlock($tile, new SoulSand());
                             $player->sendMessage("§dPouf ! Votre terre c'est transformée en terre fertile !");

@@ -6,6 +6,7 @@ namespace EloniaCore\EloniaModded\Items\Food;
 
 use pocketmine\entity\Effect;
 use pocketmine\entity\EffectInstance;
+use pocketmine\entity\Living;
 use pocketmine\item\Food;
 use pocketmine\item\Item;
 use pocketmine\item\ItemFactory;

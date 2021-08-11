@@ -89,14 +89,9 @@ class DropPartyInstance implements TaskToDo
             $this->timer--;
             if ($this->timer <= 0) {
                 $time = $this->getRemainingTime();
-                Server::getInstance()->broadcastMessage(
-                    $this->replacer->replace($this->resource->get('broadcastTimer'),
-                        [
-                            'prefix' => Core201::$prefix,
-                            'hour' => $time[0],
-                            'minute' => $time[1]
-                        ])
-                );
+                foreach (Server::getInstance()->getOnlinePlayers() as $player){
+                    $player->sendMessage($this->replacer->replace($this->resource->get('broadcastTimer'), ['prefix' => Core201::$prefix, 'hour' => $time[0], 'minute' => $time[1]]));
+                }
                 $this->resetTimer();
             }
         }

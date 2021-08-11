@@ -24,7 +24,9 @@ class BroadcastMessage extends Task
     {
         back:
         if ($this->default < $this->number){
-            Server::getInstance()->broadcastMessage($this->message[$this->default]);
+            foreach (Server::getInstance()->getOnlinePlayers() as $player){
+                $player->sendMessage($this->message[$this->default]);
+            }
             $this->default++;
         }else{
             $this->default = 0;

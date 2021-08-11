@@ -103,7 +103,6 @@ class HopperTile extends Spawnable implements InventoryHolder, Container, Nameab
             $boundingBox->maxY += round(($boundingBox->maxY + 1), 0, PHP_ROUND_HALF_UP);
             foreach($this->getLevel()->getNearbyEntities($boundingBox) as $entity){
                 if(!($entity instanceof ItemEntity) or !$entity->isAlive() or $entity->isFlaggedForDespawn() or $entity->isClosed())continue;
-                var_dump("coucou");
                 $item = $entity->getItem();
                 if($item instanceof Item){
                     if($item->isNull()){

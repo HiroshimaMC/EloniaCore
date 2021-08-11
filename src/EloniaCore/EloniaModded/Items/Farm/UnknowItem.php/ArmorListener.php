@@ -209,8 +209,8 @@ class ArmorListener implements Listener
                         if ($entity instanceof MercureBoss) {
                             #$entity->setSkin(new Skin("BossSkin", $skin[0], "", "geometry.mercureBoss", $skin[1]));
                             #$entity->sendSkin();
-                            $entity->setHealth(20);
-                            $entity->setMaxHealth(20);
+                            $entity->setHealth(150);
+                            $entity->setMaxHealth(150);
                             $entity->setScale(1);
                             $entity->spawnToAll();
                             $entity->setPlayer($player);

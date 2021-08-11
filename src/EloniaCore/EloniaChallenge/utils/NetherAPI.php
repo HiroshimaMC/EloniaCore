@@ -18,7 +18,7 @@ class NetherAPI
     public function __construct()
     {
         $this->challenge = [];
-        for ($ch = 1; $ch <= 40; $ch++){
+        for ($ch = 1; $ch <= 50; $ch++){
             $this->challenge[] = $ch;
         }
     }

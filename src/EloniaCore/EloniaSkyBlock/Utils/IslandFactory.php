@@ -86,7 +86,7 @@ class IslandFactory
         $netherId = "nether-".$id;
         $islandManager = SkyBlock::getSkyblock()->getIslandManager();
         $netherLevel = self::createNetherWorld($netherId);
-        $islandManager->openIsland($id, [$elonien->getOfflineElonien()], true, $type, self::createIslandWorld($identifier, $type), 0, $name, $desc, 2, 2, 2, 2, 2, 2, 1, 0, 0, "...", false, false, false, false, ["interact" => true, "place" => true, "break" => true, "deposit-money" => true, "recup-money" => false, "name" => false, "desc" => false, "status" => false, "reset" => false, "kick" => false, "promote" => true, "perms" => false, "invite" => true, "warps" => true, "setspawn" => true], ["interact" => true, "place" => true, "break" => true, "deposit-money" => true, "recup-money" => true, "name" => false, "desc" => true, "status" => true, "reset" => false, "kick" => true, "promote" => true, "perms" => true, "invite" => true, "warps" => true, "setspawn" => true], ["interact" => true, "place" => true, "break" => true, "deposit-money" => true, "recup-money" => false, "name" => false, "desc" => false, "status" => false, "reset" => false, "kick" => false, "promote" => false, "perms" => false, "invite" => false, "warps" => false, "setspawn" => true], 0, [], [], 0, 0, 0, 0, 1, $netherLevel);
+        $islandManager->openIsland($id, [$elonien->getOfflineElonien()], true, $type, self::createIslandWorld($identifier, $type), 0, $name, $desc, 3, 2, 50, 2, 64, 2, 1, 0, 0, "...", false, false, false, false, ["interact" => true, "place" => true, "break" => true, "deposit-money" => true, "recup-money" => false, "name" => false, "desc" => false, "status" => false, "reset" => false, "kick" => false, "promote" => true, "perms" => false, "invite" => true, "warps" => true, "setspawn" => true], ["interact" => true, "place" => true, "break" => true, "deposit-money" => true, "recup-money" => true, "name" => false, "desc" => true, "status" => true, "reset" => false, "kick" => true, "promote" => true, "perms" => true, "invite" => true, "warps" => true, "setspawn" => true], ["interact" => true, "place" => true, "break" => true, "deposit-money" => true, "recup-money" => false, "name" => false, "desc" => false, "status" => false, "reset" => false, "kick" => false, "promote" => false, "perms" => false, "invite" => false, "warps" => false, "setspawn" => true], 0, [], [], 0, 0, 0, 0, 1, $netherLevel, 1, 0, 0);
 
         $elonien->setIsland($island = $islandManager->getIsland($id));
         $elonien->setRank(RankIds::FOUNDER);
@@ -108,13 +108,14 @@ class IslandFactory
         }
         foreach($island->getMembers() as $offlineMember) {
             $onlineElonien = $offlineMember->getOnlineElonien();
-            if($onlineElonien != null) {
+            if(!is_null($onlineElonien)) {
                 $onlineElonien->setIsland(null);
                 $onlineElonien->setRank(RankIds::MEMBER);
+                $onlineElonien->setInChat(false);
                 $onlineElonien->save();
-                $onlineElonien->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($onlineElonien,"ISLAND-DISBAND"));
-            } else {
-                $offlineMember->setIslandId(null);
+                $onlineElonien->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($onlineElonien, "ISLAND-DISBAND"));
+            }else {
+                $offlineMember->setIslandID(null);
                 $offlineMember->setRank(RankIds::MEMBER);
                 $offlineMember->save();
             }

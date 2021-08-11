@@ -3,7 +3,6 @@
 
 namespace EloniaCore\EloniaChallenge\listeners;
 
-
 use EloniaCore\EloniaChallenge\Challenge;
 use EloniaCore\EloniaCore;
 use EloniaCore\EloniaSkyBlock\Skyblock;
@@ -17,6 +16,8 @@ use pocketmine\event\inventory\InventoryTransactionEvent;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerItemConsumeEvent;
 use pocketmine\event\player\PlayerJoinEvent;
+use pocketmine\inventory\FurnaceInventory;
+use pocketmine\item\ItemIds;
 use pocketmine\Player;
 use pocketmine\tile\Furnace;
 
@@ -76,6 +77,7 @@ class ChallengeEvents implements Listener
         $player = $event->getPlayer();
         $elonien = Skyblock::getSkyblock()->getElonienManager()->getElonien($player);
         $island = $elonien->getIsland();
+        if ($event->isCancelled()) return;
         if (!is_null($island)) {
             switch ($player->getLevel()->getName()) {
                 case "Mine":
@@ -83,7 +85,7 @@ class ChallengeEvents implements Listener
                     $challenge = $island->getMineChallenge();
                     $challengeId = explode("-", $challenge)[1];
                     if ($challengeId != 0) {
-                        if ($manager->getEventChallenge($challenge) === "place" && $manager->getIdTarget($challenge) == $event->getItem()->getId() . ":" . $event->getItem()->getDamage()) {
+                        if ($manager->getEventChallenge($challenge) === "place" && $manager->getIdTarget($challenge) == $event->getBlock()->getId() . ":" . $event->getBlock()->getDamage()) {
                             $island->setMineChallengeProgression($island->getMineChallengeProgression() + 1);
                             Challenge::updateBossBar($player);
                         }
@@ -93,7 +95,7 @@ class ChallengeEvents implements Listener
                     $manager = Challenge::getNetherAPI();
                     $challenge = $island->getNetherChallenge();
                     if ($challenge != 0) {
-                        if ($manager->getEventChallenge($challenge) === "place" && $manager->getIdTarget($challenge) == $event->getItem()->getId() . ":" . $event->getItem()->getDamage()) {
+                        if ($manager->getEventChallenge($challenge) === "place" && $manager->getIdTarget($challenge) == $event->getBlock()->getId() . ":" . $event->getBlock()->getDamage()) {
                             $island->setNetherChallengeProgression($island->getNetherChallengeProgression() + 1);
                             Challenge::updateBossBar($player);
                         }
@@ -103,7 +105,7 @@ class ChallengeEvents implements Listener
                     $manager = Challenge::getIslandAPI();
                     $challengeId = $island->getIslandChallenge();
                     if ($island->getRank() !== "...") $challenge = strtolower($island->getRank() . "-" . $challengeId); else $challenge = "no-" . $challengeId;
-                    if ($manager->getEventChallenge($challenge) === "place" && $manager->getIdTarget($challenge) == $event->getItem()->getId() . ":" . $event->getItem()->getDamage()) {
+                    if ($manager->getEventChallenge($challenge) === "place" && $manager->getIdTarget($challenge) == $event->getBlock()->getId() . ":" . $event->getBlock()->getDamage()) {
                         $island->setIslandChallengeProgression($island->getIslandChallengeProgression() + 1);
                         Challenge::updateBossBar($player);
                     }
@@ -125,7 +127,12 @@ class ChallengeEvents implements Listener
                     $challenge = $island->getMineChallenge();
                     $challengeId = explode("-", $challenge)[1];
                     if ($challengeId != 0) {
-                        if ($manager->getEventChallenge($challenge) === "break" && $manager->getIdTarget($challenge) == $event->getItem()->getId() . ":" . $event->getItem()->getDamage()) {
+                        if ($manager->getEventChallenge($challenge) === "break" && $manager->getIdTarget($challenge) == $event->getBlock()->getId().":0"){
+                            $island->setMineChallengeProgression($island->getMineChallengeProgression() + 1);
+                            Challenge::updateBossBar($player);
+                            return;
+                        }
+                        if ($manager->getEventChallenge($challenge) === "break" && $manager->getIdTarget($challenge) == $event->getBlock()->getId() . ":" . $event->getBlock()->getDamage()) {
                             $island->setMineChallengeProgression($island->getMineChallengeProgression() + 1);
                             Challenge::updateBossBar($player);
                         }
@@ -135,7 +142,12 @@ class ChallengeEvents implements Listener
                     $manager = Challenge::getNetherAPI();
                     $challenge = $island->getNetherChallenge();
                     if ($challenge != 0) {
-                        if ($manager->getEventChallenge($challenge) === "break" && $manager->getIdTarget($challenge) == $event->getItem()->getId() . ":" . $event->getItem()->getDamage()) {
+                        if ($manager->getEventChallenge($challenge) === "break" && $manager->getIdTarget($challenge) == $event->getBlock()->getId().":0"){
+                            $island->setNetherChallengeProgression($island->getNetherChallengeProgression() + 1);
+                            Challenge::updateBossBar($player);
+                            return;
+                        }
+                        if ($manager->getEventChallenge($challenge) === "break" && $manager->getIdTarget($challenge) == $event->getBlock()->getId() . ":" . $event->getBlock()->getDamage()) {
                             $island->setNetherChallengeProgression($island->getNetherChallengeProgression() + 1);
                             Challenge::updateBossBar($player);
                         }
@@ -145,7 +157,12 @@ class ChallengeEvents implements Listener
                     $manager = Challenge::getIslandAPI();
                     $challengeId = $island->getIslandChallenge();
                     if ($island->getRank() !== "...") $challenge = strtolower($island->getRank() . "-" . $challengeId); else $challenge = "no-" . $challengeId;
-                    if ($manager->getEventChallenge($challenge) === "break" && $manager->getIdTarget($challenge) == $event->getItem()->getId() . ":" . $event->getItem()->getDamage()) {
+                    if ($manager->getEventChallenge($challenge) === "break" && $manager->getIdTarget($challenge) == $event->getBlock()->getId().":0"){
+                        $island->setIslandChallengeProgression($island->getIslandChallengeProgression() + 1);
+                        Challenge::updateBossBar($player);
+                        return;
+                    }
+                    if ($manager->getEventChallenge($challenge) === "break" && $manager->getIdTarget($challenge) == $event->getBlock()->getId() . ":" . $event->getBlock()->getDamage()) {
                         $island->setIslandChallengeProgression($island->getIslandChallengeProgression() + 1);
                         Challenge::updateBossBar($player);
                     }
@@ -199,49 +216,52 @@ class ChallengeEvents implements Listener
         }
     }
 
-    public function smeltEvent(InventoryTransactionEvent $event): void
-    {
-        foreach ($event->getTransaction()->getActions() as $transaction) {
-            foreach ($event->getTransaction()->getInventories() as $inventory) {
-                if ($inventory->getHolder() instanceof Player) $player = $inventory->getHolder();
-                elseif ($inventory->getHolder() instanceof Furnace) $furnace = $inventory->getHolder();
-                if (isset($player) && isset($furnace)) {
-                    $elonien = Skyblock::getSkyblock()->getElonienManager()->getElonien($player);
-                    $island = $elonien->getIsland();
-                    $item = $transaction->getTargetItem();
-                    if (!is_null($island)) {
-                        switch ($player->getLevel()->getName()) {
-                            case "Mine":
-                                $manager = Challenge::getMineAPI();
-                                $challenge = $island->getMineChallenge();
-                                $challengeId = explode("-", $challenge)[1];
-                                if ($challengeId != 0) {
-                                    if ($manager->getEventChallenge($challenge) === "smelt" && $manager->getIdTarget($challenge) == $item->getId() . ":" . $item->getDamage()) {
-                                        $island->setMineChallengeProgression($island->getMineChallengeProgression() + 1);
-                                        Challenge::updateBossBar($player);
+    public function smeltEvent(InventoryTransactionEvent $event): void {
+        $transactions = $event->getTransaction()->getActions();
+        $player = $event->getTransaction()->getSource();
+        foreach ($transactions as $transaction) {
+            $item = $transaction->getSourceItem();
+            foreach ($event->getTransaction()->getInventories() as $inv) {
+                if ($inv instanceof FurnaceInventory) {
+                    $result = $inv->getHolder()->getInventory()->getResult();
+                    if ($result->getId() === $item->getId() and $result->getDamage() === $item->getDamage() and $result->getCount() === $item->getCount()) {
+                        $elonien = Skyblock::getSkyblock()->getElonienManager()->getElonien($player);
+                        $island = $elonien->getIsland();
+                        $item = $transaction->getTargetItem();
+                        if (!is_null($island)) {
+                            switch ($player->getLevel()->getName()) {
+                                case "Mine":
+                                    $manager = Challenge::getMineAPI();
+                                    $challenge = $island->getMineChallenge();
+                                    $challengeId = explode("-", $challenge)[1];
+                                    if ($challengeId != 0) {
+                                        if ($manager->getEventChallenge($challenge) === "smelt" && $manager->getIdTarget($challenge) == $item->getId() . ":" . $item->getDamage()) {
+                                            $island->setMineChallengeProgression($island->getMineChallengeProgression() + 1);
+                                            Challenge::updateBossBar($player);
+                                        }
                                     }
-                                }
-                                return;
-                            case $island->getNetherLevel()->getName():
-                                $manager = Challenge::getNetherAPI();
-                                $challenge = $island->getNetherChallenge();
-                                if ($challenge != 0) {
-                                    if ($manager->getEventChallenge($challenge) === "smelt" && $manager->getIdTarget($challenge) == $item->getId() . ":" . $item->getDamage()) {
-                                        $island->setNetherChallengeProgression($island->getNetherChallengeProgression() + 1);
-                                        Challenge::updateBossBar($player);
+                                    return;
+                                case $island->getNetherLevel()->getName():
+                                    $manager = Challenge::getNetherAPI();
+                                    $challenge = $island->getNetherChallenge();
+                                    if ($challenge != 0) {
+                                        if ($manager->getEventChallenge($challenge) === "smelt" && $manager->getIdTarget($challenge) == $item->getId() . ":" . $item->getDamage()) {
+                                            $island->setNetherChallengeProgression($island->getNetherChallengeProgression() + 1);
+                                            Challenge::updateBossBar($player);
+                                        }
                                     }
-                                }
-                                return;
-                            default:
-                                $manager = Challenge::getIslandAPI();
-                                $challengeId = $island->getIslandChallenge();
-                                if ($island->getRank() !== "...") $challenge = strtolower($island->getRank() . "-" . $challengeId); else $challenge = "no-" . $challengeId;
-                                if ($manager->getEventChallenge($challenge) === "smelt" && $manager->getIdTarget($challenge) == $item->getId() . ":" . $item->getDamage()) {
-                                    $island->setIslandChallengeProgression($island->getIslandChallengeProgression() + 1);
+                                    return;
+                                default:
+                                    $manager = Challenge::getIslandAPI();
+                                    $challengeId = $island->getIslandChallenge();
+                                    if ($island->getRank() !== "...") $challenge = strtolower($island->getRank() . "-" . $challengeId); else $challenge = "no-" . $challengeId;
+                                    if ($manager->getEventChallenge($challenge) === "smelt" && $manager->getIdTarget($challenge) == $item->getId() . ":" . $item->getDamage()) {
+                                        $island->setIslandChallengeProgression($island->getIslandChallengeProgression() + 1);
 
-                                    Challenge::updateBossBar($player);
-                                }
-                                return;
+                                        Challenge::updateBossBar($player);
+                                    }
+                                    return;
+                            }
                         }
                     }
                 }
@@ -256,6 +276,7 @@ class ChallengeEvents implements Listener
         $elonien = Skyblock::getSkyblock()->getElonienManager()->getElonien($player);
         $island = $elonien->getIsland();
         if (!is_null($island)) {
+            if (($item->getId()!== ItemIds::GOLDEN_APPLE) and ($player->getFood() === 20)) return;
             switch ($player->getLevel()->getName()) {
                 case "Mine":
                     $manager = Challenge::getMineAPI();
@@ -304,9 +325,7 @@ class ChallengeEvents implements Listener
         if ($entity instanceof Player) {
             $elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($entity);
             if ($elonien->hasIsland()) {
-                if (in_array($event->getTarget()->getName(), ["Mine", "Spawn", $elonien->getIsland()->getLevel()->getName(), $elonien->getIsland()->getNetherLevel()->getName()])) {
-
-                }
+                Challenge::updateBossBar($entity);
             }
         }
     }

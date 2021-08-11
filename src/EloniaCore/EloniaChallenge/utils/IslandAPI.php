@@ -31,7 +31,7 @@ class IslandAPI
 
     public function __construct()
     {
-        $this->rank = ["...", "Starter", "Adventurer", "Knight", "Viking", "Expert", "Warrior", "Lord", "Wizard", "Legend"];
+        $this->rank = ["...", "Starter", "Adventurer", "Knight", "Viking", "Expert", "Warrior", "King", "Lord", "Wizard", "Legend"];
         $this->initData();
         $this->initRank();
     }

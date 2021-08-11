@@ -21,15 +21,15 @@ class IslandForm
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Iles - Skyblock");
-            $form->setContent("§gListe des iles en ligne");
+            $form->setTitle("Elonia | Liste des iles");
+            $form->setContent("§g> §fListe des île en ligne");
             foreach (Skyblock::getSkyblock()->getIslandManager()->getIslands() as $island){
                 $membersOnline = count($island->getElonienOnline());
                 $form->addButton($island->getName()."\n§a$membersOnline membres connecté", -1, "", $island->getIdentifier());
             }
         }else{
-            $form->setTitle("Elonia - Island - Skyblock");
-            $form->setContent("§gList of online island");
+            $form->setTitle("Elonia | List of islands");
+            $form->setContent("§g> §fList of online islands");
             foreach (Skyblock::getSkyblock()->getIslandManager()->getIslands() as $island){
                 $membersOnline = count($island->getElonienOnline());
                 $form->addButton($island->getName()."\n§a$membersOnline online members", -1, "", $island->getIdentifier());
@@ -69,8 +69,8 @@ class IslandForm
                 $status = "Ouverte";
             }
             $bank = $island->getBank();
-            $ch = $island->getChallengeId();
-            $form->setTitle("Elonia - Iles - Skyblock");
+            $ch = $island->getIslandChallenge();
+            $form->setTitle("Elonia | Liste des iles");
             $form->setContent("§gNom: §f$name\n§gDescription: §f$desc\n§gRank: §f$rank\n§gMembres ($countMember/$maxMember): §f$members\n§gStatut: §f$status\n§gBanque: §f$bank\n§gChallenges: §fchallenge n°$ch");
             if (!$island->isLocked()){
                 $form->addButton("§gVisiter");
@@ -92,8 +92,8 @@ class IslandForm
                 $status = "Open";
             }
             $bank = $island->getBank();
-            $ch = $island->getChallengeId();
-            $form->setTitle("Elonia - Island - Skyblock");
+            $ch = $island->getIslandChallenge();
+            $form->setTitle("Elonia | Liste of islands");
             $form->setContent("§gNom: §f$name\n§gDescription: §f$desc\n§gRank: §f$rank\n§gMembres ($countMember/$maxMember): §f$members\n§gStatut: §f$status\n§gBanque: §f$bank\n§gChallenges: §fchallenge n°$ch");
             if (!$island->isLocked()){
                 $form->addButton("§gVisit");

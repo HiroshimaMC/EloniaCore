@@ -30,32 +30,27 @@ class Invite
                     $members[] = $member->getName();
                 }
                 $player2 = Server::getInstance()->getPlayer($members[$data[1]]);
+                if (!($player2 instanceof Player)) return;
                 $receiver = Skyblock::getSkyblock()->getElonienManager()->getElonien($player2);
                 if (!$receiver->hasIsland()) {
                     if (count($sender->getIsland()->getMembers()) < $sender->getIsland()->getMembersLimit()) {
                         Invitation::send($sender, $receiver);
-                    } else {
-                        $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "IS-FULL"));
-                    }
-                } else {
-                    $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "HAS-ISLAND"));
-                }
-            }else{
-                $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "NO-DATA"));
-            }
+                    } else $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "IS-FULL"));
+                } else $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "HAS-ISLAND"));
+            }else $player->sendMessage(Skyblock::getSkyblock()->getMessageManager()->getMessage($elonien, "NO-DATA"));
         });
         $members = [];
         foreach (Server::getInstance()->getOnlinePlayers() as $member){
             $members[] = $member->getName();
         }
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr"){
-            $form->setTitle("Elonia - Invite un joueur - SkyBlock");
-            $form->addLabel("§gChoisisez le joueur que vous voulez inviter.");
-            $form->addDropdown("§8Joueurs", $members);
+            $form->setTitle("Elonia | Invitation");
+            $form->addLabel("§g> §fChoisisez le joueur que vous voulez inviter.");
+            $form->addDropdown("§8Liste des joueurs en ligne", $members);
         }else{
-            $form->setTitle("Elonia - Invite a player - SkyBlock");
-            $form->addLabel("§gChoose the players you want to invite");
-            $form->addDropdown("§8Players", $members);
+            $form->setTitle("Elonia | Invitation");
+            $form->addLabel("§g> §fChoose the player you want to invite");
+            $form->addDropdown("§8List of online players", $members);
         }
         $form->sendToPlayer($player);
     }
@@ -75,13 +70,13 @@ class Invite
             }
         });
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Invitations - SkyBlock");
+            $form->setTitle("Elonia | Invitations");
             foreach ($elonien->getInvitations() as $invitation){
                 $senderName= $invitation->getSender()->getName();
                 $form->addButton($senderName, 0, "textures/ui/human", $senderName);
             }
         }else{
-            $form->setTitle("Elonia - Invitations - SkyBlock");
+            $form->setTitle("Elonia | Invitations");
             foreach ($elonien->getInvitations() as $invitation){
                 $senderName= $invitation->getSender()->getName();
                 $form->addButton($senderName, 0, "textures/ui/human", $senderName);
@@ -105,13 +100,13 @@ class Invite
         });
         $senderName = $sender->getName();
         if (EloniaCore::getInstance()->getTranslate()->getLanguage($player) == "fr") {
-            $form->setTitle("Elonia - Invitation - 1/1");
-            $form->setContent("§gVoulez vous rejoindre l'île de $senderName ?");
+            $form->setTitle("Elonia | Invitation");
+            $form->setContent("§fÊtes vous sûr de rejoindre l'île de §g$senderName §f?");
             $form->setButton1("§8Accepter");
             $form->setButton2("§8Refuser");
         }else{
-            $form->setTitle("Elonia - Invitation - 1/1");
-            $form->setContent("§gWant you join the $senderName island's ?");
+            $form->setTitle("Elonia | Invitation");
+            $form->setContent("§fAre you sure you will reach the island of §g$senderName §f?");
             $form->setButton1("§8Accept");
             $form->setButton2("§8Deny");
         }

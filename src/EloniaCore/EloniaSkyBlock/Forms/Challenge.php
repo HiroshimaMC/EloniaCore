@@ -158,7 +158,8 @@ class Challenge
 
     private static function InfoChallenge(Player $player, Island $island, $challenge): void
     {
-        if ($island->getIslandChallenge() === explode("-", $challenge)[1]){
+           $island->save();
+        if ($island->getIslandChallenge() == explode("-", $challenge)[1]){
             $manager = \EloniaCore\EloniaChallenge\Challenge::getIslandAPI();
             $form = new SimpleForm(function (Player $player, ?int $data) use ($island) {
                 if (!isset($data)) return;
@@ -166,7 +167,7 @@ class Challenge
             $event = $manager->getEventChallenge($challenge);
             $number = $manager->getCountChallenge($challenge);
             $block = $manager->getBlockChallenge($challenge);
-            $progress = $manager->getChallengeProgress($island, $challenge);
+            $progress = $island->getIslandChallengeProgression()."/".$number;
             $delimit = explode("/", $progress);
             $forcent = $delimit[0] * 100 / $delimit[1];
             $reward = $manager->translateReward($challenge);
@@ -769,7 +770,7 @@ class Challenge
 
     private static function InfoMine(Player $player, Island $island, $challenge): void
     {
-        if ($island->getMineChallenge() === $challenge){
+        if ($island->getMineChallenge() == $challenge){
             $manager = \EloniaCore\EloniaChallenge\Challenge::getMineAPI();
             $form = new SimpleForm(function (Player $player, ?int $data) use ($island) {
                 if (!isset($data)) return;
@@ -811,7 +812,7 @@ class Challenge
 
     private static function InfoNether(Player $player, Island $island, $challenge)
     {
-        if ($island->getNetherChallenge() === $challenge){
+        if ($island->getNetherChallenge() == $challenge){
             $manager = \EloniaCore\EloniaChallenge\Challenge::getNetherAPI();
             $form = new SimpleForm(function (Player $player, ?int $data) use ($island) {
                 if (!isset($data)) return;

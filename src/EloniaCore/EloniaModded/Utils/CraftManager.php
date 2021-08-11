@@ -19,7 +19,7 @@ class CraftManager
 
     public function __construct()
     {
-        $this->BlockedCraft = ["371:0", "262:8", "262:10", "409:0", "395:0", "232:0", "233:0", "221:0", "231:0", "285:0", "286:0", "317:0", "316:0", "315:0", "314:0", "283:0", "357:0", "175:5", "284:0", "294:0", "302:0", "303:0", "304:0", "305:0", "146:0", "346:0", "464:0", "445:0", "411:0", "400:0", "413:0"];
+        $this->BlockedCraft = ["251:2","251:0", "371:0", "262:8", "262:10", "409:0", "395:0", "232:0", "233:0", "221:0", "231:0", "285:0", "286:0", "317:0", "316:0", "315:0", "314:0", "283:0", "357:0", "175:5", "284:0", "294:0", "302:0", "303:0", "304:0", "305:0", "146:0", "346:0", "464:0", "445:0", "411:0", "400:0", "413:0", "132:0"];
         $this->initCraft();
     }
 
@@ -30,7 +30,15 @@ class CraftManager
         $pk->cleanRecipes = true;
         foreach ($datas->getShapelessRecipes() as $list) {
             foreach ($list as $recipe) {
-                $pk->addShapelessRecipe($recipe);
+
+				$delete = false;
+				$results = $recipe->getResults();
+				foreach ($results as $result) {
+					if (in_array($result->getID().":".$result->getDamage(), $this->BlockedCraft)) {
+						$delete = true;
+					}
+				}
+				if (!$delete) $pk->addShapelessRecipe($recipe);
             }
         }
         foreach ($datas->getFurnaceRecipes() as $recipe) {
@@ -55,6 +63,7 @@ class CraftManager
         $leggingsFarm = new ShapedRecipe(["aaa", "aba", "aba"], ["a" => Item::get(Item::BROWN_GLAZED_TERRACOTTA), "b" => Item::get(Item::AIR)], [Item::get(Item::CHAIN_LEGGINGS)]);
         $bootsFarm = new ShapedRecipe(["bbb", "aba", "aba"], ["a" => Item::get(Item::BROWN_GLAZED_TERRACOTTA), "b" => Item::get(Item::AIR)], [Item::get(Item::CHAIN_BOOTS)]);
         $hoeFarm = new ShapedRecipe(["abb", "aca", "aca"], ["a" => Item::get(Item::AIR), "b" => Item::get(Item::BROWN_GLAZED_TERRACOTTA), "c" => Item::get(Item::STICK)], [Item::get(Item::GOLDEN_HOE)]);
+        $farmerchest = new ShapedRecipe(["aaa", "aba", "aaa"], ["a" => Item::get(Item::CHORUS_FRUIT_POPPED), "b" => Item::get(Item::CHEST)], [Item::get(Item::TRAPPED_CHEST)]);
 
         // mercure craft
         $mercureFragment = new ShapedRecipe(["aaa", "aaa", "aaa"], ["a" => Item::get(Item::HEART_OF_THE_SEA)], [Item::get(Item::NAUTILUS_SHELL)]);
@@ -69,7 +78,7 @@ class CraftManager
         $witherArrow = new ShapedRecipe(["aba", "cdc", "cec"], ["a" => Item::get(Item::MOB_HEAD, 1), "b" => Item::get(Item::FEATHER), "c" => Item::get(Item::AIR), "d" => Item::get(Item::FLINT), "e" => Item::get(Item::STICK)], [Item::get(Item::ARROW, 6)]);
         $exchangeArrow = new ShapedRecipe(["aba", "cdc", "cec"], ["a" => Item::get(Item::NETHER_STAR), "b" => Item::get(Item::FEATHER), "c" => Item::get(Item::AIR), "d" => Item::get(Item::FLINT), "e" => Item::get(Item::STICK)], [Item::get(Item::ARROW, 10)]);
         $shulker = new ShapedRecipe(["aba", "aca", "aba"], ["a" => Item::get(Item::PURPUR_BLOCK), "b" => Item::get(Item::NETHER_STAR), "c" => Item::get(Item::ENDER_CHEST)], [Item::get(Item::SHULKER_BOX)]);
-        $xpBank = new ShapedRecipe(["aba", "aca", "aba"], ["a" => Item::get(Item::OBSIDIAN), "b" => Item::get(Item::EXPERIENCE_BOTTLE), "c" => Item::get(Item::ENDER_CHEST)], [Item::get(Item::SHULKER_BOX)]);
+        $xpBank = new ShapedRecipe(["aba", "aca", "aba"], ["a" => Item::get(Item::OBSIDIAN), "b" => Item::get(Item::EXPERIENCE_BOTTLE), "c" => Item::get(Item::ENDER_CHEST)], [Item::get(Item::GRAY_GLAZED_TERRACOTTA)]);
         $grappin = new ShapedRecipe(["aab", "abc", "bac"], ["a" => Item::get(Item::AIR), "b" => Item::get(Item::PRISMARINE_SHARD), "c" => Item::get(Item::STRING)], [new Grappin()]);
 
         $pk->addShapedRecipe($popcornBlock);
@@ -78,6 +87,7 @@ class CraftManager
         $pk->addShapedRecipe($leggingsFarm);
         $pk->addShapedRecipe($bootsFarm);
         $pk->addShapedRecipe($hoeFarm);
+        $pk->addShapedRecipe($farmerchest);
 
         $pk->addShapedRecipe($mercureFragment);
         $pk->addShapedRecipe($mercureIngot);
@@ -112,6 +122,7 @@ class CraftManager
         $server->getCraftingManager()->registerRecipe($shulker);
         $server->getCraftingManager()->registerRecipe($xpBank);
         $server->getCraftingManager()->registerRecipe($grappin);
+        $server->getCraftingManager()->registerRecipe($farmerchest);
 
         $pk->encode();
 

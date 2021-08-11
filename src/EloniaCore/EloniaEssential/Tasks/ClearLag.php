@@ -1,19 +1,18 @@
 <?php
 
-
 namespace EloniaCore\EloniaEssential\Tasks;
 
+use EloniaCore\EloniaEssential\Entities\PirateEntity;
+use pocketmine\entity\Human;
+use pocketmine\entity\object\ExperienceOrb;
+use pocketmine\entity\object\ItemEntity;
+use pocketmine\scheduler\Task;
+use pocketmine\Server;
+use pocketmine\entity\Monster;
 
 use EloniaCore\EloniaBox\Listeners\BoxAnimation;
 use EloniaCore\EloniaEssential\Entities\EasterEgg;
 use EloniaCore\EloniaModded\Entities\CauldronEntity;
-use pocketmine\block\Lava;
-use pocketmine\entity\Creature;
-use pocketmine\entity\Human;
-use pocketmine\entity\Monster;
-use pocketmine\entity\object\ItemEntity;
-use pocketmine\scheduler\Task;
-use pocketmine\Server;
 
 class ClearLag extends Task
 {
@@ -48,32 +47,31 @@ class ClearLag extends Task
     public function onRun(int $currentTick)
     {
         $this->second--;
-        if ($this->second === 0){
+        if ($this->second === 0) {
             $clear = 0;
-            foreach (Server::getInstance()->getLevels() as $level){
-                foreach ($level->getEntities() as $entity){
-                    if (
-                        $entity instanceof CauldronEntity
-                        OR $entity instanceof Monster
-                        OR $entity instanceof BoxAnimation
-                        OR $entity instanceof EasterEgg
-                    ){
-                        continue;
-                    }
-                    if($entity instanceof ItemEntity){
-                        $entity->close();
+            foreach (Server::getInstance()->getLevels() as $level) {
+                foreach ($level->getEntities() as $entity) {
+                    if (($entity instanceof ItemEntity or
+                        $entity instanceof ExperienceOrb) and
+                        !($entity instanceof Human) and
+                        !($entity instanceof CauldronEntity) and
+                        !($entity instanceof Monster) and
+                        !($entity instanceof BoxAnimation) and
+                        !($entity instanceof EasterEgg) and
+                        !($entity instanceof PirateEntity))  {
+                        $entity->flagForDespawn();
                         $clear++;
-                    }else if($entity instanceof Creature && !$entity instanceof Human){
-                         $entity->close();
-                         $clear++;
                     }
                 }
             }
-            Server::getInstance()->broadcastMessage(str_replace("{clear}", $clear, $this->message[0]));
-			$this->second = 300;
-        }elseif (in_array($this->second, $this->time)){
-            Server::getInstance()->broadcastMessage(str_replace("{time}", $this->second, $this->message[1]));
+            foreach (Server::getInstance()->getOnlinePlayers() as $player) {
+                $player->sendMessage(str_replace("{clear}", $clear, $this->message[0]));
+            }
+            $this->second = 300;
+        } elseif (in_array($this->second, $this->time)) {
+            foreach (Server::getInstance()->getOnlinePlayers() as $player) {
+                $player->sendMessage(str_replace("{time}", $this->second, $this->message[1]));
+            }
         }
     }
-
 }

@@ -27,6 +27,7 @@ class SpawnerBlock extends MonsterSpawner
         if ($tile instanceof SpawnerTile) {
          if ($tile->getSpawner() === 0){
              $tile->setSpawner($egg[$item->getDamage()] ?? 0);
+             $item->pop(1);
          }else{
              if ($item->getDamage() === $tile->getSpawner()){
                  if ($tile->getUpgrade() < 3){

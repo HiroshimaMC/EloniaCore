@@ -123,7 +123,7 @@ class Obsidian extends \pocketmine\block\Obsidian
                         }
                     }
                 }
-            }else $player->sendMessage("§f[§gE§f] Votre île n'a pas encore débloqué le nether.");
+            }
         }
 
         return false;
