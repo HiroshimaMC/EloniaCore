@@ -54,20 +54,20 @@ class IslandListener implements Listener
             return;
         }
         $this->checkPermissionToBreak($island, $elonien, $event);
-        if(!$event->isCancelled() and $event->getBlock() instanceof Solid) {
-            switch ($event->getBlock()->getId()){
-                case BlockIds::CHEST:
-                        $island->setChest($island->getChest()-1);
-                    break;
-                case BlockIds::HOPPER_BLOCK:
-                        $island->setHopper($island->getHopper()-1);
-                    break;
-                case BlockIds::MOB_SPAWNER:
-                        $island->setSpawner($island->getSpawner()-1);
-                    break;
-            }
-            $island->destroyBlock();
+		if($event->isCancelled()) return;
+        switch ($event->getBlock()->getId()){
+            case BlockIds::CHEST:
+                    $island->setChest($island->getChest()-1);
+                break;
+            case BlockIds::HOPPER_BLOCK:
+                    $island->setHopper($island->getHopper()-1);
+                break;
+            case BlockIds::MOB_SPAWNER:
+                    $island->setSpawner($island->getSpawner()-1);
+                break;
         }
+        $island->destroyBlock();
+
     }
 
     private function checkPermissionToInteract(Island $island, Elonien $elonien, Cancellable $event)
@@ -104,39 +104,41 @@ class IslandListener implements Listener
             return;
         }
         $this->checkPermissionToPlace($island, $elonien, $event);
-        if(!$event->isCancelled() and $event->getBlock() instanceof Solid) {
-            $name = $event->getBlock()->getName();
-            switch ($event->getBlock()->getId()){
-                case BlockIds::CHEST:
-                    if ($island->getChest() >= $island->getChestLimit()){
-                        $event->setCancelled(true);
-                        $elonien->sendMessage("§cIslandChat >> §fVous devez améliorer votre limite pour poser plus de {$name}.");
-                        return;
-                    }else{
-                        $island->setChest($island->getChest()+1);
-                    }
-                    break;
-                case BlockIds::HOPPER_BLOCK:
-                    if ($island->getHopper() >= $island->getHoppersLimit()){
-                        $event->setCancelled(true);
-                        $elonien->sendMessage("§cIslandChat >> §fVous devez améliorer votre limite pour poser plus de {$name}.");
-                        return;
-                    }else{
-                        $island->setHopper($island->getHopper()+1);
-                    }
-                    break;
-                case BlockIds::MOB_SPAWNER:
-                    if ($island->getSpawner() >= $island->getSpawnersLimit()){
-                        $event->setCancelled(true);
-                        $elonien->sendMessage("§cIslandChat >> §fVous devez améliorer votre limite pour poser plus de {$name}.");
-                        return;
-                    }else{
-                        $island->setSpawner($island->getSpawner()+1);
-                    }
-                    break;
-            }
-            $island->addBlock();
+        if($event->isCancelled()) return;
+
+        $name = $event->getBlock()->getName();
+        switch ($event->getBlock()->getId()){
+            case BlockIds::CHEST:
+                if ($island->getChest() >= $island->getChestLimit()){
+                    $event->setCancelled(true);
+                    $elonien->sendMessage("§cIslandChat >> §fVous devez améliorer votre limite pour poser plus de {$name}.");
+                    return;
+                }else{
+                    $island->setChest($island->getChest()+1);
+                }
+                break;
+            case BlockIds::HOPPER_BLOCK:
+                if ($island->getHopper() >= $island->getHoppersLimit()){
+                    $event->setCancelled(true);
+                    $elonien->sendMessage("§cIslandChat >> §fVous devez améliorer votre limite pour poser plus de {$name}.");
+                    return;
+                }else{
+                    $island->setHopper($island->getHopper()+1);
+                }
+                break;
+            case BlockIds::MOB_SPAWNER:
+                if ($island->getSpawner() >= $island->getSpawnersLimit()){
+                    $event->setCancelled(true);
+                    $elonien->sendMessage("§cIslandChat >> §fVous devez améliorer votre limite pour poser plus de {$name}.");
+                    return;
+                }else{
+                    $island->setSpawner($island->getSpawner()+1);
+                }
+                break;
         }
+        if(!$event->isCancelled()){
+			$island->addBlock();
+		}
     }
 
     public function onBlockForm(BlockFormEvent $event): void

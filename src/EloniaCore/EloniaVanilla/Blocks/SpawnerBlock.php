@@ -42,7 +42,20 @@ class SpawnerBlock extends MonsterSpawner
 
     public function place(Item $item, Block $blockReplace, Block $blockClicked, int $face, Vector3 $clickVector, Player $player = null): bool
     {
-        Tile::createTile("SpawnerTile", $this->getLevel(), SpawnerTile::createNBT($this, $face, $item, $player));
+        $tile = Tile::createTile("SpawnerTile", $this->getLevel(), SpawnerTile::createNBT($this, $face, $item, $player));
+		$nametag = $item->getNamedTag();
+		if($nametag->hasTag('SpawnerType', IntTag::class) && $nametag->hasTag('Upgrade', IntTag::class)){
+			if($tile instanceof SpawnerTile){
+				$tile->setSpawner($nametag->getInt('SpawnerType'));
+				$i = 1;
+				$upgrade = $nametag->getInt('Upgrade');
+				while($i > $upgrade){
+					$tile->addUpgrade();
+					$i++;
+				}
+			}
+		}
+
         return parent::place($item, $blockReplace, $blockClicked, $face, $clickVector, $player);
     }
 
@@ -63,11 +76,12 @@ class SpawnerBlock extends MonsterSpawner
         $tile = $this->getLevel()->getTile($this);
         if ($tile instanceof SpawnerTile) {
             $spawner = Item::get(Item::MOB_SPAWNER, 0, 1);
-            $spawner->getNamedTag()->setInt(new IntTag("SpawnerType"), $tile->getSpawner());
-            $spawner->getNamedTag()->setInt(new IntTag("Upgrade"), $tile->getUpgrade());
+            $spawner->getNamedTag()->setInt('SpawnerType', $tile->getSpawner());
+            $spawner->getNamedTag()->setInt('Upgrade', $tile->getUpgrade());
             $spawner->setLore(["§7{$tile->getUpgrade()}x §f{$this->entityName($tile->getSpawner())}"]);
             $this->getLevel()->dropItem($this->add(0.5, 0.5, 0.5), $spawner);
-
+			$tile->text->setInvisible(true);
+			$this->level->addParticle($tile->text, $this->level->getPlayers());
         }
         return $parent;
     }

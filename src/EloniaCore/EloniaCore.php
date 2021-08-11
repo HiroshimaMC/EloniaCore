@@ -26,6 +26,7 @@ use EloniaCore\EloniaStaff\Staff;
 use EloniaCore\EloniaTranslate\Translate;
 use EloniaCore\EloniaVanilla\Vanilla;
 use EloniaCore\Party\Loader;
+use HiroTeam\IslandLimit\IslandLimitMain;
 use pocketmine\command\Command;
 use pocketmine\command\CommandSender;
 use pocketmine\event\Listener;
@@ -339,8 +340,32 @@ class EloniaCore extends PluginBase implements Listener
 	}
 
 	public function onCommand(CommandSender $sender, Command $command, string $label, array $args) : bool{
-		if($command->getName()  === 'test'){
-			new DropBox(null, null, $this->getEssential()->getDropBoxConfig()->get('dropBox')[0]);
+		if($sender->isOp()){
+			if($command->getName() === 'test'){
+				/** @var IslandLimitMain $limit */
+				$limit = Server::getInstance()->getPluginManager()->getPlugin('IslandLimit-HiroTeam');
+				$isManager = $limit->getManager();
+				$path = $this->skyblock->getCore()->getDataFolder()."SkyBlock/data/island/";
+				$prefix = 'is-';
+				Server::getInstance()->getLogger()->info('Synchronisation en cours...');
+				$time = microtime();
+				foreach(scandir($path) as $dirPath){
+					if(strlen($dirPath) < 10 or $dirPath === "ne-pas-suprimmer.json") continue;
+					$data = new Config("$path . $dirPath", Config::JSON);
+
+					$id = substr($dirPath, 0, -5);
+
+					$levelName = $prefix . $id;
+					$coffre = $isManager->getBlockAmount($levelName, '54:0');
+					$hopper = $isManager->getBlockAmount($levelName, '410:0');
+					$spawner = $isManager->getBlockAmount($levelName, '52:0');
+					$data->set("chest", $coffre);
+					$data->set("hopper", $hopper);
+					$data->set("spawner", $spawner);
+					$data->save();
+				}
+				Server::getInstance()->getLogger()->info('Fin de la synchronisation en ' . microtime() - $time . 'ms');
+			}
 		}
 		return true;
 	}
