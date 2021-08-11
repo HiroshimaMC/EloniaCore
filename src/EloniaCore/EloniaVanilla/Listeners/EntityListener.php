@@ -4,6 +4,7 @@
 namespace EloniaCore\EloniaVanilla\Listeners;
 
 
+use EloniaCore\EloniaCore;
 use EloniaCore\EloniaMine\IAMob;
 use EloniaCore\EloniaVanilla\Inventory\EnchantInventory;
 use EloniaCore\EloniaVanilla\Packets\InventoryTransactionPacket;
@@ -13,9 +14,12 @@ use pocketmine\entity\Human;
 use pocketmine\entity\Living;
 use pocketmine\event\entity\EntityDamageByEntityEvent;
 use pocketmine\event\entity\EntityDamageEvent;
+use pocketmine\event\entity\EntityDeathEvent;
 use pocketmine\event\entity\EntitySpawnEvent;
 use pocketmine\event\Listener;
 use pocketmine\event\server\DataPacketReceiveEvent;
+use pocketmine\item\enchantment\Enchantment;
+use pocketmine\item\Item;
 use pocketmine\network\mcpe\protocol\ActorEventPacket;
 use pocketmine\network\mcpe\protocol\FilterTextPacket;
 use pocketmine\network\mcpe\protocol\PlayerActionPacket;
@@ -23,6 +27,39 @@ use pocketmine\Player;
 
 class EntityListener implements Listener
 {
+
+
+	/**
+	 * @param EntityDeathEvent $event
+	 * @priority LOWEST
+	 */
+	public function onDeath(EntityDeathEvent $event): void{
+		$player = $event->getEntity();
+		if($player instanceof Player){
+			return;
+		}
+		$cause = $player->getLastDamageCause();
+		if($cause instanceof EntityDamageByEntityEvent){
+			$damager = $cause->getDamager();
+			if(!$damager instanceof Player){
+				return;
+			}else{
+				$item = $damager->getInventory()->getItemInHand();
+			}
+		}else{
+			return;
+		}
+		if($item->hasEnchantment(Enchantment::LOOTING)){
+			$drops = [];
+			foreach($event->getDrops() as $drop){
+				$rand = rand(0, $item->getEnchantmentLevel(Enchantment::LOOTING));
+				$drop->setCount($drop->getCount() + $rand);
+				$drops[] = $drop;
+			}
+			$event->setDrops($drops);
+		}
+	}
+
     public function onSpawn(EntitySpawnEvent $event): void
     {
         if ($event->getEntity()->getLevel() != "Mine"){
