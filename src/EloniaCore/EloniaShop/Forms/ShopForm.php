@@ -48,13 +48,17 @@ class ShopForm
         $item = $manager->decodeItem($decode);
         $form = new CustomForm(function (Player $player, $data = null)use($manager, $item){
             if (isset($data[1]) && isset($data[2])) {
-                $manager->transaction($player, $item, (bool)$data[1], (int)$data[2]);
+            	if(is_numeric($data[2])){
+					$manager->transaction($player, $item, (bool)$data[1], (int)$data[2]);
+				} else{
+            		$player->sendMessage('§cLa quantité doit être un nombre');
+				}
             }else return;
         });
         $form->setTitle("Elonia - Shop");
         $form->addLabel("§gItem:§f {$item["name"]}\n§gPrix:§f {$item["buy"]}/u\n§gVente:§f {$item["sell"]}/u");
         $form->addToggle("Acheter/Vendre", false);
-        $form->addSlider("Quantité", 1, 2304, -1, 1);
+        $form->addInput("Quantité", '5, 10,...');
         $form->sendToPlayer($player);
     }
 }
