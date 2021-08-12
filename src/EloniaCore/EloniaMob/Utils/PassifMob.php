@@ -33,10 +33,12 @@ abstract class PassifMob extends Creature
             foreach($this->getLevel()->getEntities() as $entity){
                 if ($entity instanceof Player && $entity->distanceSquared($this) <= 4){
                     if ($entity->getArmorInventory()->getLeggings() instanceof FarmLegging){
-                        $damage = mt_rand(2, 5);
-                        $ev = new EntityDamageByEntityEvent($entity, $this, EntityDamageEvent::CAUSE_ENTITY_ATTACK, $damage, []);
-                        $this->attack($ev);
-                        $this->doHitAnimation();
+                    	if($entity->isAlive()){
+							$damage = mt_rand(2, 5);
+							$ev = new EntityDamageByEntityEvent($entity, $this, EntityDamageEvent::CAUSE_ENTITY_ATTACK, $damage, []);
+							$this->attack($ev);
+							$this->doHitAnimation();
+						}
                     }
                 }
             }
