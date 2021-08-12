@@ -27,6 +27,7 @@ use EloniaCore\EloniaEssential\Commands\HealCommand;
 use EloniaCore\EloniaEssential\Commands\InformationCommand;
 use EloniaCore\EloniaEssential\Commands\LeaderboardCommand;
 use EloniaCore\EloniaEssential\Commands\ListCommand;
+use EloniaCore\EloniaEssential\Commands\MineCommand;
 use EloniaCore\EloniaEssential\Commands\NickCommand;
 use EloniaCore\EloniaEssential\Commands\NightCommand;
 use EloniaCore\EloniaEssential\Commands\RCommand;
@@ -146,6 +147,7 @@ class Essential{
 			new ClearCommand($this->core),
 			new EchangeRoom($this->core),
 			#new EndCommand($this->core),
+			new MineCommand($this->core),
 			new TimeBoss($this->core),
 			new RepairCommand($this->core),
 			new RepairAllCommand($this->core),

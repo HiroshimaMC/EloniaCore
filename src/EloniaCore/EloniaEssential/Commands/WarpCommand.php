@@ -37,7 +37,6 @@ class WarpCommand extends PluginCommand
                         $explode = explode(":", $warp);
                         if ($explode[0] === $args[1]){
                             unset(EloniaCore::getInstance()->getEssential()->warps[$key]);
-                            var_dump(EloniaCore::getInstance()->getEssential()->warps);
                             $sender->sendMessage("§f[§gE§f] Ce warp a été supprimer.");
                         }
                     }
