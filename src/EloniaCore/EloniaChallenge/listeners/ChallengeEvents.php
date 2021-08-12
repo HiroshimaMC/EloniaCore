@@ -319,17 +319,17 @@ class ChallengeEvents implements Listener
         Challenge::updateBossBar($ev->getPlayer());
     }
 
-    public function onLevelChange(EntityLevelChangeEvent $event): void
-    {
-        $entity = $event->getEntity();
-        if ($entity instanceof Player) {
-            $elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($entity);
-            if ($elonien->hasIsland()) {
-
+	public function onLevelChange(EntityLevelChangeEvent $event): void
+	{
+		$entity = $event->getEntity();
+		if ($entity instanceof Player) {
+			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($entity);
+			if ($elonien->hasIsland()) {
+				$entity->setLevel($event->getTarget());
 				if(substr( $entity->getLevel()->getName(), 0, strlen('nether-') ) !== 'nether-'){
-					Challenge::updateBossBar($entity, $event->getTarget());
+					Challenge::updateBossBar($entity);
 				}
-            }
-        }
-    }
+			}
+		}
+	}
 }
