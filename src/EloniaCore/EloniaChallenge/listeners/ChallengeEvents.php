@@ -325,7 +325,10 @@ class ChallengeEvents implements Listener
         if ($entity instanceof Player) {
             $elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($entity);
             if ($elonien->hasIsland()) {
-                Challenge::updateBossBar($entity);
+            	$entity->setLevel($event->getTarget());
+				if(substr( $entity->getLevel()->getName(), 0, strlen('nether-') ) !== 'nether-'){
+					Challenge::updateBossBar($entity);
+				}
             }
         }
     }

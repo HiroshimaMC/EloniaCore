@@ -6,7 +6,6 @@ namespace EloniaCore\EloniaVanilla\Tasks;
 
 use EloniaCore\EloniaChallenge\Challenge;
 use EloniaCore\EloniaCore;
-use pocketmine\level\Position;
 use pocketmine\math\Vector3;
 use pocketmine\network\mcpe\protocol\ChangeDimensionPacket;
 use pocketmine\network\mcpe\protocol\PlayStatusPacket;
@@ -34,13 +33,17 @@ class netherTeleport extends Task{
 		$pk->position = $this->pos;
 		$pk->respawn = false;
 		$this->player->dataPacket($pk);
+		$this->player->teleport($this->pos);
 		EloniaCore::getInstance()->getScheduler()->scheduleDelayedTask(new ClosureTask(function(int $currentTick) : void{
 			$player = Server::getInstance()->getPlayer($this->player->getName());
 			if($player){
 				$player->sendPlayStatus(PlayStatusPacket::PLAYER_SPAWN);
-				$player->teleport($this->pos);
 				$this->isEnd = true;
-				Challenge::updateBossBar($player);
+				EloniaCore::getInstance()->getScheduler()->scheduleDelayedTask(new ClosureTask(function(int $currentTick) use ($player): void{
+					if($player->isOnline()){
+						Challenge::updateBossBar($player);
+					}
+				}), 20);
 			}
 		}), 20);
 	}

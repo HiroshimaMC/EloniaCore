@@ -363,31 +363,19 @@ class EloniaCore extends PluginBase implements Listener
 				$diff = $endMicro - $startMicro;
 				Server::getInstance()->getLogger()->info("Mise à jour de $i worlds nethers sur un nouveau spawn par défaut en $diff ms");
 
-				/** @var IslandLimitMain $limit */
-				/**
-				$limit = Server::getInstance()->getPluginManager()->getPlugin('IslandLimit-HiroTeam');
-				$isManager = $limit->getManager();
+				$startMicro = (int) (microtime(true) * 1000);
 				$path = $this->skyblock->getCore()->getDataFolder()."SkyBlock/data/island/";
-				$prefix = 'is-';
-				Server::getInstance()->getLogger()->info('Synchronisation en cours...');
+				Server::getInstance()->getLogger()->info('Mise à jour des challenges nether');
 				$time = microtime();
 				foreach(scandir($path) as $dirPath){
 					if(strlen($dirPath) < 10 or $dirPath === "ne-pas-suprimmer.json") continue;
 					$data = new Config("$path . $dirPath", Config::JSON);
-
-					$id = substr($dirPath, 0, -5);
-
-					$levelName = $prefix . $id;
-					$coffre = $isManager->getBlockAmount($levelName, '54:0');
-					$hopper = $isManager->getBlockAmount($levelName, '410:0');
-					$spawner = $isManager->getBlockAmount($levelName, '52:0');
-					$data->set("chest", $coffre);
-					$data->set("hopper", $hopper);
-					$data->set("spawner", $spawner);
+					$data->set("ch-nether", 1);
 					$data->save();
 				}
-				Server::getInstance()->getLogger()->info('Fin de la synchronisation en ' . microtime() - $time . 'ms');
-				*/
+				$endMicro = (int) (microtime(true) * 1000);
+				$diff = $endMicro - $startMicro;
+				Server::getInstance()->getLogger()->info('Fin de la mise à jour en ' . $diff . ' ms');
 			}
 		}
 		return true;
