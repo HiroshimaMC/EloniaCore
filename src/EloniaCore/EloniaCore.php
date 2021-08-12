@@ -31,7 +31,10 @@ use pocketmine\command\Command;
 use pocketmine\command\CommandSender;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerCreationEvent;
+use pocketmine\event\player\PlayerDataSaveEvent;
 use pocketmine\level\Location;
+use pocketmine\OfflinePlayer;
+use pocketmine\Player;
 use pocketmine\plugin\PluginBase;
 use pocketmine\Server;
 use pocketmine\utils\Config;
@@ -379,5 +382,19 @@ class EloniaCore extends PluginBase implements Listener
 			}
 		}
 		return true;
+	}
+
+	public function onSave(PlayerDataSaveEvent $event){
+    	$player = $event->getPlayer();
+    	if($player instanceof Player){
+    		$player->x = (int) $player->x;
+    		$player->y = (int) $player->y;
+    		$player->z = (int) $player->z;
+ 		}
+    	if($player instanceof OfflinePlayer){
+			$player->x = (int) $player->x;
+			$player->y = (int) $player->y;
+			$player->z = (int) $player->z;
+		}
 	}
 }
