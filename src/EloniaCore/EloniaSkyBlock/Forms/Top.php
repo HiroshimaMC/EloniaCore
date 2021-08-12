@@ -5,6 +5,8 @@ namespace EloniaCore\EloniaSkyBlock\Forms;
 
 
 use EloniaCore\EloniaCore;
+use EloniaCore\EloniaSkyBlock\Entities\island\Island;
+use EloniaCore\EloniaSkyBlock\Skyblock;
 use libs\jojoe77777\FormAPI\SimpleForm;
 use pocketmine\Player;
 use pocketmine\Server;
@@ -43,6 +45,11 @@ class Top
 
     private static function TopBlock(Player $player): void
     {
+    	$islands = Skyblock::getSkyblock()->getIslandManager()->getIslands();
+    	/** @var Island $is */
+		foreach($islands as $is){
+    		$is->save();
+		}
         $data = [];
         $path = EloniaCore::getInstance()->getDataFolder()."SkyBlock/data/island";
         $Files = scandir($path, SCANDIR_SORT_NONE);
@@ -80,6 +87,11 @@ class Top
 
     private static function TopBank(Player $player): void
     {
+		$islands = Skyblock::getSkyblock()->getIslandManager()->getIslands();
+		/** @var Island $is */
+		foreach($islands as $is){
+			$is->save();
+		}
         $data = [];
         $path = EloniaCore::getInstance()->getDataFolder()."SkyBlock/data/island";
         $Files = scandir($path, SCANDIR_SORT_NONE);

@@ -42,6 +42,22 @@ class IslandListener implements Listener
      */
     private Skyblock $plugin;
 
+    private const BLOCK_POINT = [
+    	'173' => 2,
+		'42' => 5,
+		'41' => 4,
+		'152' => 1,
+		'22' => 1,
+		'57' => 7,
+		'133' => 9,
+		'138' => 20,
+		'52' => 100,
+		'88' =>  500,
+		'232' => 5000,
+		'221' => 250,
+		'146' => 450
+	];
+
     public function __construct(IslandManager $manager)
     {
         $this->manager = $manager;
@@ -66,8 +82,13 @@ class IslandListener implements Listener
                     $island->setSpawner($island->getSpawner()-1);
                 break;
         }
-        $island->destroyBlock();
 
+		if(!$event->isCancelled()){
+			$id = strval($event->getBlock()->getId());
+			if(isset(self::BLOCK_POINT[$id])){
+				$island->destroyBlock(self::BLOCK_POINT[$id]);
+			}
+		}
     }
 
     private function checkPermissionToInteract(Island $island, Elonien $elonien, Cancellable $event)
@@ -137,7 +158,10 @@ class IslandListener implements Listener
                 break;
         }
         if(!$event->isCancelled()){
-			$island->addBlock();
+        	$id = strval($event->getBlock()->getId());
+        	if(isset(self::BLOCK_POINT[$id])){
+				$island->addBlock(self::BLOCK_POINT[$id]);
+			}
 		}
     }
 
@@ -166,7 +190,10 @@ class IslandListener implements Listener
             }
             $event->setCancelled(true);
             $island->getLevel()->setBlock($event->getBlock(), $newblock, true, true);
-            $island->addBlock();
+			$id = strval($event->getBlock()->getId());
+			if(isset(self::BLOCK_POINT[$id])){
+				$island->addBlock(self::BLOCK_POINT[$id]);
+			}
             return;
         }
     }

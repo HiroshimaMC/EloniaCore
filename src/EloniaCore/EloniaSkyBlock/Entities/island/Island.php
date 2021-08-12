@@ -307,14 +307,14 @@ class Island
         $this->blocksBuilt = max(0, $blocksBuilt);
     }
 
-    public function addBlock(): void
+    public function addBlock($amount = 1): void
     {
-        $this->setBlocksBuilt($this->blocksBuilt + 1);
+        $this->setBlocksBuilt($this->blocksBuilt + $amount);
     }
 
-    public function destroyBlock(): void
+    public function destroyBlock($amount = 1): void
     {
-        $this->setBlocksBuilt($this->blocksBuilt - 1);
+        $this->setBlocksBuilt($this->blocksBuilt - $amount);
     }
 
     public function addMember(OfflineElonien $elonien): void

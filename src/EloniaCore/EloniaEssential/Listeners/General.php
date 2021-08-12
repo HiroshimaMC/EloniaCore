@@ -196,6 +196,17 @@ class General implements Listener
 			$player = $event->getPlayer();
 			$regions = $essentialManager->getWorldguard()->getRegionOf($player);
 			$elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
+			if($regions === 'BlackMarket'){
+				if(!RanksManager::elonienHasRank($elonien, 'Viking')){
+					if (!isset($this->playerMotionCooldown[$player->getName()]) or $this->playerMotionCooldown[$player->getName()] > 3) {
+						$player->setMotion($event->getFrom()->subtract($player->getLocation())->normalize()->multiply(2));
+						$this->playerMotionCooldown[$player->getName()] = 0;
+						$player->sendTip('§cRank Viking pour débloquer');
+					} else{
+						$this->playerMotionCooldown[$player->getName()] = $this->playerMotionCooldown[$player->getName()] + 1;
+					}
+				}
+			}
 			if ($regions === TreatmentAreaConfig::AREA_NAME) {
 				$canJoin = false;
 				$island = $elonien->getIsland();

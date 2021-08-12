@@ -13,6 +13,7 @@ use pocketmine\level\Location;
 use pocketmine\nbt\BigEndianNBTStream;
 use pocketmine\nbt\tag\CompoundTag;
 use pocketmine\Server;
+use pocketmine\utils\Config;
 
 class IslandFactory
 {
@@ -127,6 +128,20 @@ class IslandFactory
         $island->setMembers([]);
         $island->save();
         $data = $island->getIdentifier();
+
+		$ally = $island->getAlly();
+		if(count($ally) !== 0){
+			$allyId = $ally['id'];
+			$allyIsland = Skyblock::getSkyblock()->getIslandManager()->getIsland($allyId);
+			if($allyIsland){
+				$allyIsland->setAlly([]);
+			} else {
+				$allyData = new Config(Skyblock::getSkyblock()->getCore()->getDataFolder()."SkyBlock/data/island/$allyId.json", Config::JSON);
+				$allyData->set("ally", []);
+				$allyData->save();
+			}
+		}
+
         SkyBlock::getSkyblock()->getIslandManager()->closeIsland($island);
         unlink(Skyblock::getSkyblock()->getCore()->getDataFolder()."SkyBlock/data/island/$data.json");
         Server::getInstance()->removeLevel($island->getLevel());

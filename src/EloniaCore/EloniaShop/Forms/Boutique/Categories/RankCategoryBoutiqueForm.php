@@ -6,6 +6,7 @@ namespace EloniaCore\EloniaShop\Forms\Boutique\Categories;
 use EloniaCore\EloniaCore;
 use EloniaCore\EloniaEconomy\Economy;
 use EloniaCore\EloniaGroups\Entities\GroupsEntity;
+use EloniaCore\EloniaShop\Forms\Boutique\ConfirmationBoutiqueForm;
 use libs\jojoe77777\FormAPI\SimpleForm;
 use libs\willydugang\SimpleForm\BaseSimpleForm;
 use pocketmine\Player;
@@ -26,34 +27,45 @@ class RankCategoryBoutiqueForm extends BaseSimpleForm{
 			case 0:
 				$price = 500;
 				if($playerCredit >= $price){
-					$vip = EloniaCore::getInstance()->getGroups()->getGroup('VIP');
-					if($vip instanceof GroupsEntity){
-						EloniaCore::getInstance()->getGroups()->setPlayerGroup($player, $vip);
-					}
+					$callback = function(Player $player) use ($price){
+						$vip = EloniaCore::getInstance()->getGroups()->getGroup('VIP');
+						if($vip instanceof GroupsEntity){
+							EloniaCore::getInstance()->getGroups()->setPlayerGroup($player, $vip);
+						}
+						$player->sendMessage("§f[§gE§f] §aTu as bien acheté le rank vip");
+						Economy::remCreditMember($player->getName(), $price);
+					};
+
 					$canBuy = true;
-					$player->sendMessage("§f[§gE§f] §aTu as bien acheté le rank vip");
 				}
 				break;
 			case 1:
 				$price = 1000;
 				if($playerCredit >= $price){
-					$mvp = EloniaCore::getInstance()->getGroups()->getGroup('MVP');
-					if($mvp instanceof GroupsEntity){
-						EloniaCore::getInstance()->getGroups()->setPlayerGroup($player, $mvp);
-					}
+					$callback = function(Player $player) use ($price){
+						$mvp = EloniaCore::getInstance()->getGroups()->getGroup('MVP');
+						if($mvp instanceof GroupsEntity){
+							EloniaCore::getInstance()->getGroups()->setPlayerGroup($player, $mvp);
+						}
+						$player->sendMessage("§f[§gE§f] §aTu as bien acheté le rank mvp");
+						Economy::remCreditMember($player->getName(), $price);
+					};
+
 					$canBuy = true;
-					$player->sendMessage("§f[§gE§f] §aTu as bien acheté le rank mvp");
 				}
 				break;
 			case 2:
 				$price = 2000;
 				if($playerCredit >= $price){
-					$supreme = EloniaCore::getInstance()->getGroups()->getGroup('Suprême');
-					if($supreme instanceof GroupsEntity){
-						EloniaCore::getInstance()->getGroups()->setPlayerGroup($player, $supreme);
-					}
+					$callback = function(Player $player) use ($price){
+						$supreme = EloniaCore::getInstance()->getGroups()->getGroup('Suprême');
+						if($supreme instanceof GroupsEntity){
+							EloniaCore::getInstance()->getGroups()->setPlayerGroup($player, $supreme);
+						}
+						$player->sendMessage("§f[§gE§f] §aTu as bien acheté le rank suprême");
+						Economy::remCreditMember($player->getName(), $price);
+					};
 					$canBuy = true;
-					$player->sendMessage("§f[§gE§f] §aTu as bien acheté le rank suprême");
 				}
 				break;
 
@@ -61,7 +73,7 @@ class RankCategoryBoutiqueForm extends BaseSimpleForm{
 		if(!$canBuy){
 			$player->sendMessage("§f[§gE§f] §cTu n'as pas assez de crédit pour cet achat");
 		} else {
-			Economy::remCreditMember($player->getName(), $price);
+			new ConfirmationBoutiqueForm($player, $callback);
 		}
 	}
 }

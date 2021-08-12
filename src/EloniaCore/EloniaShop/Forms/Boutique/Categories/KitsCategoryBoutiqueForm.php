@@ -5,6 +5,7 @@ namespace EloniaCore\EloniaShop\Forms\Boutique\Categories;
 
 use EloniaCore\EloniaCore;
 use EloniaCore\EloniaEconomy\Economy;
+use EloniaCore\EloniaShop\Forms\Boutique\ConfirmationBoutiqueForm;
 use libs\jojoe77777\FormAPI\SimpleForm;
 use libs\willydugang\SimpleForm\BaseSimpleForm;
 use pocketmine\Player;
@@ -26,14 +27,24 @@ class KitsCategoryBoutiqueForm extends BaseSimpleForm{
 			case 0:
 				$price = 300;
 				if($playerCredit >= $price){
-					$isClaim = $manager->claimKit($player, 'viking');
+					$callback = function(Player $player) use ($price, $manager){
+						$isClaim = $manager->claimKit($player, 'viking');
+						if($isClaim){
+							Economy::remCreditMember($player->getName(), $price);
+						}
+					};
 					$canBuy = true;
 				}
 				break;
 			case 1:
 				$price = 200;
 				if($playerCredit >= $price){
-					$isClaim = $manager->claimKit($player, 'archer');
+					$callback = function(Player $player) use ($price, $manager){
+						$isClaim = $manager->claimKit($player, 'archer');
+						if($isClaim){
+							Economy::remCreditMember($player->getName(), $price);
+						}
+					};
 					$canBuy = true;
 				}
 				break;
@@ -41,7 +52,12 @@ class KitsCategoryBoutiqueForm extends BaseSimpleForm{
 				$price = 200;
 
 				if($playerCredit >= $price){
-					$isClaim = $manager->claimKit($player, 'druide');
+					$callback = function(Player $player) use ($price, $manager){
+						$isClaim = $manager->claimKit($player, 'druide');
+						if($isClaim){
+							Economy::remCreditMember($player->getName(), $price);
+						}
+					};
 					$canBuy = true;
 				}
 				break;
@@ -51,9 +67,7 @@ class KitsCategoryBoutiqueForm extends BaseSimpleForm{
 		if(!$canBuy){
 			$player->sendMessage("§f[§gE§f] §cTu n'as pas assez de crédit pour cet achat");
 		} else {
-			if($isClaim){
-				Economy::remCreditMember($player->getName(), $price);
-			}
+			new ConfirmationBoutiqueForm($player, $callback);
 		}
 	}
 }
