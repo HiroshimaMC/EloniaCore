@@ -10,6 +10,7 @@ use EloniaCore\EloniaChallenge\utils\MineAPI;
 use EloniaCore\EloniaChallenge\utils\NetherAPI;
 use EloniaCore\EloniaCore;
 use libs\xenialdan\apibossbar\DiverseBossBar;
+use pocketmine\level\Level;
 use pocketmine\Player;
 use pocketmine\scheduler\ClosureTask;
 
@@ -44,12 +45,15 @@ class Challenge
         return self::$islandAPI;
     }
 
-    public static function updateBossBar(Player $player): void
+    public static function updateBossBar(Player $player, ?Level $level = null): void
     {
+    	if(!$level){
+    		$level = $player->getLevel();
+		}
         $elonien = EloniaCore::getInstance()->getSkyblock()->getElonienManager()->getElonien($player);
         if ($elonien->getIsland() !== null){
             $island = $elonien->getIsland();
-            if ($player->getLevel()->getName() === "Mine"){
+            if ($level->getName() === "Mine"){
                 if ($island->getMineChallenge() != 0) $chId = explode("-", $island->getMineChallenge())[1]; else return;
                 $ch = $island->getMineChallenge();
                 if ($elonien->getIsland()->getMineChallengeProgression() === 0) $pourcent = 1; else $pourcent = ($elonien->getIsland()->getMineChallengeProgression()/self::getMineAPI()->getCountChallenge($ch))*100;
@@ -73,7 +77,7 @@ class Challenge
                 self::$mineBar->setTitleFor([$player],"§gElonia §f- §gChallenge n°$chId §f- §g{$count}§f/§g$number")->setPercentageFor([$player], $pourcent/100)->setSubTitleFor([$player], $subtitle)->addPlayer($player);
                 return;
             }
-            if ($player->getLevel()->getName() === $island->getNetherLevel()->getName()){
+            if ($level->getName() === $island->getNetherLevel()->getName()){
                 if ($island->getNetherChallenge() != 0) $chId = $island->getNetherChallenge(); else return;
                 $ch = $island->getNetherChallenge();
                 if ($elonien->getIsland()->getNetherChallengeProgression() === 0) $pourcent = 1; else $pourcent = ($elonien->getIsland()->getNetherChallengeProgression()/self::getNetherAPI()->getCountChallenge($ch))*100;
