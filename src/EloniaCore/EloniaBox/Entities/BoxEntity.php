@@ -108,6 +108,7 @@ class BoxEntity extends Human
 			$this->setNameTag($this->getDefaultNameTag());
 		} else {
 			$key = 0;
+			if(!$nearestPlayer->getInventory()) return;
 			foreach($nearestPlayer->getInventory()->getContents() as $item){
 				if($item->getId() . ':' . $item->getDamage() !== $this->getBoxKeyIdMeta()) continue;
 				$key += $item->getCount();
