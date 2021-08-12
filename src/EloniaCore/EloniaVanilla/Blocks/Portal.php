@@ -21,6 +21,9 @@ use pocketmine\Server;
 
 class Portal extends Transparent
 {
+
+	private $teleportationTask = [];
+
     /** @var int $id */
     protected $id = Block::PORTAL;
 
@@ -149,66 +152,31 @@ class Portal extends Transparent
     public function onEntityCollide(Entity $entity): void
     {
         if ($entity instanceof Player) {
-            $elonien = Skyblock::getSkyblock()->getElonienManager()->getElonien($entity);
-            if ($entity->getLevel() instanceof Level && $elonien->hasIsland()) {
+			$elonien = Skyblock::getSkyblock()->getElonienManager()->getElonien($entity);
+			$playerName = $entity->getName();
+			if(isset($this->teleportationTask[$playerName])){
+				if(!$this->teleportationTask[$playerName]->isEnd()){
+					return;
+				}
+			}
+			if ($entity->getLevel() instanceof Level && $elonien->hasIsland()) {
                 if ($entity->getLevel()->getName() != $elonien->getIsland()->getNetherLevel()->getName()) { // OVERWORLD -> NETHER
                     $level = $elonien->getIsland()->getNetherLevel();
-                    $posNether = $level->getSafeSpawn();
-                    $x = (int)ceil($entity->getX() / 8);
-                    $y = (int)ceil($entity->getY() / 8);
-                    $z = (int)ceil($entity->getZ() / 8);
-
-                    if (!$level->getBlockAt($x, $y - 1, $z)->isSolid() ||
-                        $level->getBlockAt($x, $y, $z)->isSolid() ||
-                        $level->getBlockAt($x, $y + 1, $z)->isSolid()
-                    ) {
-                        for ($y2 = 125; $y2 >= 0; $y2--) { // 128 - 3
-                            if ($level->getBlockAt($x, $y2 - 1, $z, true, false)->isSolid() &&
-                                $level->getBlockAt($x, $y2, $z, true, false)->isSolid() &&
-                                $level->getBlockAt($x, $y2 + 1, $z, true, false)->isSolid()
-                            ) {
-                                break; // this leaves us the y value of whatever integer it stopped...
-                            }
-                        }
-                        if ($y2 <= 0) { // if the for loop stopped but didnt find a spot this should be zero...
-                            $y = mt_rand(10, 125);
-                        } else {
-                            $y = $y2;
-                        }
-                    }
-                    $posNether->setComponents($x, $y, $z);
-                    EloniaCore::getInstance()->getScheduler()->scheduleDelayedTask(new netherTeleport($entity, DimensionIds::NETHER, $posNether), 20 * 4);
-                } else {
+                    $posNether = $level->getSpawnLocation();
+					$teleportationTask = new netherTeleport($entity, DimensionIds::NETHER, $posNether);
+					$this->teleportationTask[$playerName] = $teleportationTask;
+					EloniaCore::getInstance()->getScheduler()->scheduleDelayedTask($teleportationTask, 20 * 4);
+				} else {
                     $level = $elonien->getIsland()->getLevel();
-                    $posOverworld = $level->getSafeSpawn();
-                    $x = (int)ceil($entity->getX() * 8);
-                    $y = (int)ceil($entity->getY() * 8);
-                    $z = (int)ceil($entity->getZ() * 8);
-
-                    if (!$level->getBlockAt($x, $y - 1, $z)->isSolid() ||
-                        $level->getBlockAt($x, $y, $z)->isSolid() ||
-                        $level->getBlockAt($x, $y + 1, $z)->isSolid()
-                    ) {
-                        for ($y2 = 0; $y2 <= Level::Y_MAX; $y2++) {
-                            if ($level->getBlockAt($x, $y2 - 1, $z, true, false)->isSolid() &&
-                                $level->getBlockAt($x, $y2, $z, true, false)->isSolid() &&
-                                $level->getBlockAt($x, $y2 + 1, $z, true, false)->isSolid()
-                            ) {
-                                break;
-                            }
-                        }
-                        if ($y2 >= Level::Y_MAX) {
-                            $y = mt_rand(10, Level::Y_MAX);
-                        } else {
-                            $y = $y2;
-                        }
-                    }
-                    $posOverworld->setComponents($x, $y, $z);
-                    EloniaCore::getInstance()->getScheduler()->scheduleDelayedTask(new netherTeleport($entity, DimensionIds::OVERWORLD, $posOverworld), 20 * 4);
-                }
+                    $posOverworld = $level->getSpawnLocation();
+					$teleportationTask = new netherTeleport($entity, DimensionIds::OVERWORLD, $posOverworld);
+					$this->teleportationTask[$playerName] = $teleportationTask;
+					EloniaCore::getInstance()->getScheduler()->scheduleDelayedTask($teleportationTask, 20 * 4);
+				}
             }
         } else {
             $entity->teleport(Server::getInstance()->getDefaultLevel()->getSafeSpawn());
         }
     }
+
 }

@@ -343,6 +343,7 @@ class EloniaCore extends PluginBase implements Listener
 		if($sender->isOp()){
 			if($command->getName() === 'test'){
 				/** @var IslandLimitMain $limit */
+				/**
 				$limit = Server::getInstance()->getPluginManager()->getPlugin('IslandLimit-HiroTeam');
 				$isManager = $limit->getManager();
 				$path = $this->skyblock->getCore()->getDataFolder()."SkyBlock/data/island/";
@@ -365,6 +366,7 @@ class EloniaCore extends PluginBase implements Listener
 					$data->save();
 				}
 				Server::getInstance()->getLogger()->info('Fin de la synchronisation en ' . microtime() - $time . 'ms');
+				*/
 			}
 		}
 		return true;

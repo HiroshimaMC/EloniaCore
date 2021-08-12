@@ -9,6 +9,7 @@ use EloniaCore\EloniaSkyBlock\Entities\island\Island;
 use EloniaCore\EloniaSkyBlock\Forms\Create;
 use EloniaCore\EloniaSkyBlock\Skyblock;
 use pocketmine\level\Level;
+use pocketmine\level\Location;
 use pocketmine\nbt\BigEndianNBTStream;
 use pocketmine\nbt\tag\CompoundTag;
 use pocketmine\Server;
@@ -39,7 +40,10 @@ class IslandFactory
             if (self::copyWorld($BaseWorld, $identifier)) {
                 $server->unloadLevel($BaseWorld);
                 $server->loadLevel($identifier);
-                return $server->getLevelByName($identifier);
+                $loadedWorld = $server->getLevelByName($identifier);
+                // add spawn manually
+                $loadedWorld->setSpawnLocation(new Location(266, 79, 260));
+                return $loadedWorld;
         }
         return null;
     }
@@ -56,8 +60,8 @@ class IslandFactory
         $nbt = new BigEndianNBTStream();
         $levelData = $nbt->readCompressed(file_get_contents($levelPath));
         $levelData = $levelData->getCompoundTag("Data");
-        $oldName = $levelData->getString("LevelName");
         $levelData->setString("LevelName", $name);
+		$oldName = $levelData->getString("LevelName");
         $nbt = new BigEndianNBTStream();
         file_put_contents($levelPath, $nbt->writeCompressed(new CompoundTag("", [$levelData])));
         self::copy_directory($server->getDataPath() . "/worlds/" . $level->getFolderName() . "/region/", $server->getDataPath() . "/worlds/$name/region/");
