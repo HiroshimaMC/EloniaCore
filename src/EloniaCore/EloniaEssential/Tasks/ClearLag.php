@@ -59,6 +59,9 @@ class ClearLag extends Task
                         !($entity instanceof BoxAnimation) and
                         !($entity instanceof EasterEgg) and
                         !($entity instanceof PirateEntity))  {
+						$entity->x = (int) $entity->x;
+						$entity->y = (int) $entity->y;
+						$entity->z = (int) $entity->z;
                         $entity->flagForDespawn();
                         $clear++;
                     }
