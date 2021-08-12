@@ -6,6 +6,7 @@ namespace EloniaCore\EloniaVanilla\Blocks;
 
 use EloniaCore\EloniaCore;
 use EloniaCore\EloniaSkyBlock\Skyblock;
+use EloniaCore\EloniaSkyBlock\Utils\RanksManager;
 use EloniaCore\EloniaVanilla\Tasks\netherTeleport;
 use pocketmine\block\Air;
 use pocketmine\block\Block;
@@ -153,6 +154,10 @@ class Portal extends Transparent
     {
         if ($entity instanceof Player) {
 			$elonien = Skyblock::getSkyblock()->getElonienManager()->getElonien($entity);
+			if(!RanksManager::elonienHasRank($elonien, 'Expert')) {
+				$entity->sendTip('§cRank Expert pour debloquer');
+				return;
+			}
 			$playerName = $entity->getName();
 			if(isset($this->teleportationTask[$playerName])){
 				if(!$this->teleportationTask[$playerName]->isEnd()){

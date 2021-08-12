@@ -31,6 +31,7 @@ use pocketmine\command\Command;
 use pocketmine\command\CommandSender;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerCreationEvent;
+use pocketmine\level\Location;
 use pocketmine\plugin\PluginBase;
 use pocketmine\Server;
 use pocketmine\utils\Config;
@@ -342,6 +343,26 @@ class EloniaCore extends PluginBase implements Listener
 	public function onCommand(CommandSender $sender, Command $command, string $label, array $args) : bool{
 		if($sender->isOp()){
 			if($command->getName() === 'test'){
+				Server::getInstance()->getLogger()->info('Mise à jour des worlds nether en cours...');
+				$path = $this->getServer()->getDataPath() . "/worlds/";
+				$prefix = 'nether-';
+				$i = 0;
+				$startMicro = (int) (microtime(true) * 1000);
+				foreach(scandir($path) as $dirPath){
+					if(substr( $dirPath, 0, strlen($prefix) ) !== $prefix) continue;
+					if(Server::getInstance()->loadLevel($dirPath)){
+						$level = Server::getInstance()->getLevelByName($dirPath);
+						if($level){
+							$level->setSpawnLocation(new Location(266, 79, 260));
+							Server::getInstance()->unloadLevel($level);
+							$i++;
+						}
+					}
+				}
+				$endMicro = (int) (microtime(true) * 1000);
+				$diff = $endMicro - $startMicro;
+				Server::getInstance()->getLogger()->info("Mise à jour de $i worlds nethers sur un nouveau spawn par défaut en $diff ms");
+
 				/** @var IslandLimitMain $limit */
 				/**
 				$limit = Server::getInstance()->getPluginManager()->getPlugin('IslandLimit-HiroTeam');
