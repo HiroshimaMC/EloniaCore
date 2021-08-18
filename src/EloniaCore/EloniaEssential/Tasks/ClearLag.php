@@ -51,7 +51,8 @@ class ClearLag extends Task
             $clear = 0;
             foreach (Server::getInstance()->getLevels() as $level) {
                 foreach ($level->getEntities() as $entity) {
-                    if (($entity instanceof ItemEntity or
+                    if (
+                        ($entity instanceof ItemEntity or
                         $entity instanceof ExperienceOrb) and
                         !($entity instanceof Human) and
                         !($entity instanceof CauldronEntity) and

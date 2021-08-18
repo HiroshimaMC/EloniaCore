@@ -131,7 +131,7 @@ class IslandFactory
 
 		$ally = $island->getAlly();
 		if(count($ally) !== 0){
-			$allyId = $ally['id'];
+			$allyId = isset($ally['id']) ? $ally['id'] : 'non';
 			$allyIsland = Skyblock::getSkyblock()->getIslandManager()->getIsland($allyId);
 			if($allyIsland){
 				$allyIsland->setAlly([]);

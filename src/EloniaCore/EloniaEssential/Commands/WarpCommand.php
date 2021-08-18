@@ -32,7 +32,28 @@ class WarpCommand extends PluginCommand
                     $level = $sender->getLevel()->getName();
                     $name = $args[1];
                     EloniaCore::getInstance()->getEssential()->warps[] = "$name:{$sender->x}:{$sender->y}:{$sender->z}:$level";
-                }else{
+                }
+                elseif($args[0] === 'del'){
+                    if(isset($args[1])){
+                        $isDeleted = false;
+                         foreach (EloniaCore::getInstance()->getEssential()->warps as $index => $warp){
+                             $nameXYZLevel = explode(':', $warp);
+                             if($nameXYZLevel[0] === $args[1]){
+                                 unset(EloniaCore::getInstance()->getEssential()->warps[$index]);
+                                 $isDeleted = true;
+                                 break;
+                             }
+                         }
+                         if($isDeleted){
+                             $sender->sendMessage("§aTu bien supprimés le warp $args[1]");
+                         } else {
+                             $sender->sendMessage("§cLe warp $args[1] n'existe pas");
+                         }
+                    } else {
+                        $sender->sendMessage('§cVeillez inserer le nom du warp à supprimer');
+                    }
+                }
+                else{
                     foreach (EloniaCore::getInstance()->getEssential()->warps as $key => $warp){
                         $explode = explode(":", $warp);
                         if ($explode[0] === $args[1]){
