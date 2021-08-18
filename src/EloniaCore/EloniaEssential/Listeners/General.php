@@ -11,6 +11,9 @@ use EloniaCore\EloniaEssential\Entities\EasterEgg;
 use EloniaCore\EloniaEssential\Entities\PirateEntity;
 use EloniaCore\EloniaEssential\Essential;
 use EloniaCore\EloniaSkyBlock\Utils\RanksManager;
+use EloniaCore\Party\IContent;
+use EloniaCore\Party\Loader;
+use pocketmine\entity\object\FallingBlock;
 use pocketmine\event\block\BlockBreakEvent;
 use pocketmine\event\block\LeavesDecayEvent;
 use pocketmine\event\entity\EntityDamageByEntityEvent;
@@ -147,11 +150,17 @@ class General implements Listener
 
     public function voidDamage(EntityDamageEvent $event): void
     {
-        $player = $event->getEntity();
-        if ($player instanceof Player && $event->getCause() == EntityDamageEvent::CAUSE_VOID){
-            $player->teleport($player->getLevelNonNull()->getSafeSpawn());
-            $player->sendMessage("§f[§gE§f] Vous avez été téléporté au spawn du monde.");
-            $event->setCancelled(true);
+        $entity = $event->getEntity();
+        if($event->getCause() == EntityDamageEvent::CAUSE_VOID){
+            if ($entity instanceof Player){
+                $entity->teleport($entity->getLevelNonNull()->getSafeSpawn());
+                $entity->sendMessage("§f[§gE§f] Vous avez été téléporté au spawn du monde.");
+                $event->setCancelled(true);
+            }
+            if($entity instanceof FallingBlock){
+                $entity->close();
+                $event->setCancelled(true);
+            }
         }
     }
 
@@ -213,7 +222,7 @@ class General implements Listener
 				if($island){
 					$rank = $island->getRank();
 					if(in_array($rank, TreatmentAreaConfig::RANKS_CAN_ACCESS)){
-						if($essentialManager->isOnTreatementArea($player)){
+						if(!$essentialManager->isOnTreatementArea($player)){
 							$essentialManager->joinTreatmentArea($player);
 						}
 						$canJoin = true;
@@ -258,7 +267,9 @@ class General implements Listener
 			$extraDrop = [];
 			foreach($event->getDrops() as $drop) {
 				if(!$inv->canAddItem($drop)){
-					$extraDrop[] = $drop;
+				    if($player->getLevel()->getName() !== Loader::getInstance()->getResourceManager()->getResource(IContent::FARM_PARTY)->get('world')){
+                        $extraDrop[] = $drop;
+                    }
 					$player->sendMessage('§cTon inventaire est plein');
 					return;
 				}
