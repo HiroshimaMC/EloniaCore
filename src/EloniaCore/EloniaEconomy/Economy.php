@@ -117,6 +117,9 @@ class Economy
 
     public static function payMoneyMember(Player $sender, int $num, Player $receiver): void
     {
+        if($num < 0){
+            $num = 0;
+        }
         $SenderName = $sender->getName();
         $ReceiverName = $receiver->getName();
         if ($num <= self::getMoneyMember($sender)) {
@@ -150,6 +153,9 @@ class Economy
 
     public static function remMoneyMember(string $name, int $num): void
     {
+        if($num < 0){
+            $num = 0;
+        }
         $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/money.json", Config::JSON);
         $money = $data->get($name);
         $data->set($name, $money - $num);
@@ -158,6 +164,9 @@ class Economy
 
     public static function addMoneyMember(string $name, float $num): void
     {
+        if($num < 0){
+            $num = 0;
+        }
         $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/money.json", Config::JSON);
         $money = $data->get($name);
         $data->set($name, $money + $num);
@@ -286,6 +295,9 @@ class Economy
 
     public static function setMoneyMember($player, int $num): void
     {
+        if($num < 0){
+            $num = 0;
+        }
         $name = $player;
         $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/money.json", Config::JSON);
         $data->set($name, $num);
@@ -296,6 +308,9 @@ class Economy
 
     public static function remCreditMember($player, int $num): void
     {
+        if($num < 0){
+            $num = 0;
+        }
         $name = $player;
         $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/credit.json", Config::JSON);
         $money = (int)$data->get($name);
@@ -305,6 +320,9 @@ class Economy
 
     public static function addCreditMember(Player $player, int $num): void
     {
+        if($num < 0){
+            $num = 0;
+        }
         $name = $player->getName();
         $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/credit.json", Config::JSON);
         $money = $data->get($name);
@@ -314,6 +332,9 @@ class Economy
 
     public static function setCreditMember($player, int $num): void
     {
+        if($num < 0){
+            $num = 0;
+        }
         $name = $player;
         $data = new Config(EloniaCore::getInstance()->getDataFolder() . "Economy/data/credit.json", Config::JSON);
         $data->set($name, $num);
