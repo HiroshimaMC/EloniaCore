@@ -158,8 +158,7 @@ class General implements Listener
                 $event->setCancelled(true);
             }
             if($entity instanceof FallingBlock){
-                $entity->close();
-                $event->setCancelled(true);
+                $entity->flagForDespawn();
             }
         }
     }
