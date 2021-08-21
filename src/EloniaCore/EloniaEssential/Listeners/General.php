@@ -60,11 +60,13 @@ class General implements Listener
 
     public function onFLy(PlayerToggleFlightEvent $event): void
     {
-        if ($event->getPlayer()->getLevel()->getName() === "Lobby"){
+        $levelName = $event->getPlayer()->getLevel()->getName();
+        if ($levelName === "Lobby" or $levelName === 'Events'){
             if ($event->getPlayer()->getGamemode() !== GameMode::CREATIVE){
                 $event->setCancelled(true);
+                $event->getPlayer()->sendMessage("§cLe fly n'est pas autorisée dans le spawn.");
             }
-            $event->getPlayer()->sendMessage("§cLe fly n'est pas autorisée dans le spawn.");
+
         }
     }
 

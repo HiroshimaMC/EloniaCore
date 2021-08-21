@@ -118,6 +118,10 @@ class IslandListener implements Listener
         $event->setCancelled(true);
     }
 
+    /**
+     * @param BlockPlaceEvent $event
+     * @priority HIGHEST
+     */
     public function onPlace(BlockPlaceEvent $event): void
     {
         $elonien = Skyblock::getSkyblock()->getElonienManager()->getElonien($event->getPlayer());
@@ -164,6 +168,7 @@ class IslandListener implements Listener
 			}
 		}
     }
+
 
     public function onBlockForm(BlockFormEvent $event): void
     {

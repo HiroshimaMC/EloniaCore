@@ -37,8 +37,10 @@ class By1m extends Task
         /** @var VotePartyManager $voteParty */
         $voteParty = $manager->getManager(IContent::VOTEPARTY);
         $voteParty->taskToDo();
-        /** @var FarmPartyManager $farmPartyManager */
-        $farmPartyManager = Loader::getInstance()->getManagerLoader()->getManager(IContent::FARM_PARTY);
-        $farmPartyManager->getFarmParty()->taskToDo();
+        /** @var FarmPartyManager $farmPartyManager
+            Todo desactivé temporairement
+         */
+        //$farmPartyManager = Loader::getInstance()->getManagerLoader()->getManager(IContent::FARM_PARTY);
+        //$farmPartyManager->getFarmParty()->taskToDo();
     }
 }
