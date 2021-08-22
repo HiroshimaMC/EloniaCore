@@ -49,7 +49,12 @@ class ShopForm
         $form = new CustomForm(function (Player $player, $data = null)use($manager, $item){
             if (isset($data[1]) && isset($data[2])) {
             	if(is_numeric($data[2])){
-					$manager->transaction($player, $item, (bool)$data[1], (int)$data[2]);
+            	    if($data[2] > 0){
+                        $manager->transaction($player, $item, (bool)$data[1], (int)$data[2]);
+                    } else {
+                        $player->sendMessage('§cLa quantité doit être supérieur à 0');
+                    }
+
 				} else{
             		$player->sendMessage('§cLa quantité doit être un nombre');
 				}
