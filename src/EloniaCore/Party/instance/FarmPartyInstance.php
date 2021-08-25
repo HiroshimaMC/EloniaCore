@@ -154,10 +154,11 @@ class FarmPartyInstance implements TaskToDo
         $this->playerScore = [];
         $this->restoreAllBlocks();
 
+        /*
         $level = Server::getInstance()->getLevelByName($this->resource->get('world'));
         foreach ($level->getPlayers() as $player){
             Server::getInstance()->dispatchCommand($player, 'hub');
-        }
+        }*/
     }
 
     public function getWorldName(): string{
