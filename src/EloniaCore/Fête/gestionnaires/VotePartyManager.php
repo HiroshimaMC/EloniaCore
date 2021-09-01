@@ -77,6 +77,7 @@ class VotePartyManager implements TaskToDo
         $day = (int) date("d", time());
         if($day === 1){
             $this->setLastVoteAmount(0);
+            return;
         }
         $lastVoteAmount = $this->getLastVoteAmount();
         $replacer = new MessageReplacer();
